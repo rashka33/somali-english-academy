@@ -130,3 +130,121 @@ Each value was checked first:
 - **Harness:** adds three screens: a subject (Mathematical Reasoning), a mini-lesson, and the starting check (Hubinta bilowga) question view.
 - **Gate:** suite 14/14 · p1_checks 109/109 · p2_shots 10/10.
 - **Screenshots:** `reports/phase2/6-ged/` (ged, ged_subject, ged_lesson, ged_check).
+
+## Section 7: Watch + Speaking + the remaining citizenship modes ✅
+
+- **Citizenship modes:** most already looked right with the shared skin from Sections 1–6. Three changes were left:
+  - **Reveal buttons:** "Muuji jawaabta" in the flashcards mode and the interview "Waan jawaabay — i tus jawaabaha" were solid teal buttons. They are now the solid pale-teal reveal card used in Phase 1. The Phase 1 session's own reveal card, which has the same `#czShow` id, is excluded.
+  - **Intro boxes:** the grey intro boxes (`.cz-brief`) in the mock civics test and in "Ilmahaagu ha noqdo sarkaalka" are pale teal.
+  - **Cards:** the citizenship flashcard and "say it" cards get 20 px corners and the Phase 1 shadow.
+- **Watch:** the "Ka bilow halkan" video cards get 20 px corners, the shadow and a teal hover. In the screenshots the thumbnails are blank only because the harness blocks the YouTube image host; real devices show them.
+- **Unchanged:** the topic rings on "Mawduuc mawduuc u baro" keep their own colours (they mark each topic). The N-400 legal notice keeps its gold warning look.
+- **Harness:** the dark-surface check now ignores the two brand teals (`#0E7C66` and `#0A5C4C`). The listen player is a deliberate deep-teal card, not dark-mode leaking through.
+- **Gate:** suite 14/14 · p1_checks 109/109 · p2_shots 34/34 · listen_checks 30/30.
+- **Screenshots:** `reports/phase2/7-watch-speaking-cit/` (watch, speaking, and every citizenship mode, including `cit_audio`, the new listen mode, and `cit_listen_playing`).
+
+## Job 2: citizenship listen-only mode (Dhegeyso) ✅
+
+**Where it is:**
+- **Entry:** a wide "Dhegeyso — dhammaan su’aalaha" row on the Jinsiyadda home, directly under "Wareysi tijaabo ah" in Qaybaha imtixaanka.
+- **Replaces:** "Dhegeyso adigoo mashquul ah", which used the device voice and a shuffled subset. Its row is removed from "Siyaabo kale". The new screen keeps the route name `audio`, so links to the old mode now open the new one.
+
+**What it plays:**
+- **Which questions:** the whole bank for the learner's chosen edition, in bank order: 128 for 2025, 100 for 2008, and the 20 starred questions in 65/20 mode.
+- **For each question:**
+  1. the question clip, played twice (switch: "Su’aasha laba jeer");
+  2. every accepted answer clip from the bank;
+  3. the Somali explanation clip (switch: "Sharaxa Soomaaliga").
+- **Hands-free:** the next question starts by itself, and the mode stops with a short completion line after the last question.
+
+**Controls:**
+- one big play/pause button (88 px), with previous and next buttons (56 px) either side;
+- the two switches above;
+- a counter, "Su’aasha 12 / 128", plus a progress bar;
+- the part being spoken is named in the card ("· Su’aasha / Jawaabta / Sharaxa Soomaaliga"), and the answer or explanation text shows while it plays.
+
+**Position:**
+- the mode remembers its place for each edition and for 65/20, and resumes there;
+- it is saved inside the existing `S.citizenship` store as a new `listen` field (`{explain, twice, pos}`); no storage key was renamed or added.
+
+**Audio:**
+- **Clips only:** it plays only registered clips, always through the strict player (`playRecorded(…, strict=true, opts)`), so it never uses the device voice. If a clip ever failed to play, the mode stops with a message instead of falling back.
+- **Coverage:** every line it can play has a clip (1,143 lines across both banks, checked).
+
+**Screen off:** carries on as far as the web platform allows.
+- **One element, never paused:** a single media element plays the whole session and is not paused between clips. It plays 0.35 s of the bundle's own silence after each clip as a natural gap, then seeks to the next clip. Pausing and restarting an element in the background is what usually stops audio on phones.
+- **Lock-screen controls:** Media Session shows "Su’aasha n / total" with the question on the lock screen, and its play, pause, next and previous buttons drive the mode.
+- **No wake lock:** the old mode requested one; the new mode doesn't, so the screen can turn off.
+- **Limit (honest):** when the next clip is in a different audio file (bundle), the element has to load that file. Chrome on Android normally continues in the background. iOS Safari may hold the audio at a file change until the phone is woken, and only a real-device test can confirm which. A headless browser cannot lock a screen, so I couldn't test this.
+
+**Leaving the screen:** going to another part of the app stops playback.
+
+**Strict-player change (`app/core.js`):**
+- `playRecorded()` takes an optional sixth argument `opts`: `onDone(ok)`, `tail` and `keepPlaying`.
+- `stopRecorded(keep)` / `stopMedia(keep)` can leave the element playing.
+- A seek on an element that is already playing now counts as started, because no new "playing" event fires.
+- Every existing caller passes no `opts` and behaves exactly as before.
+
+**Checks:** `reports/phase2/listen_checks.cjs`, 30/30.
+- **Real audio:**
+  - question 1 plays in exactly the expected clip order (question ×2, then the answers, then the explanation);
+  - every call is strict and uses keepPlaying, and the route is media;
+  - it moves on to question 2 by itself.
+- **Fast full runs:** with the player stubbed so each clip ends instantly, the whole bank plays in the exact expected order and finishes, for:
+  - 2025 (128 questions), 2008 (100) and 65/20 (20);
+  - 2025 with both switches off.
+- **Controls and state:**
+  - pause really pauses the element;
+  - next and previous move the counter;
+  - the position survives a reload;
+  - the Media Session title is set;
+  - leaving the Jinsiyadda view stops playback.
+- **Never:** zero device-voice calls and no page errors.
+
+## Final gate (all sections together)
+
+- suite **14/14**
+- p1_checks **109/109**
+- p2_shots **78/78** (39 screens × phone + wide, device dark mode, learner's saved theme set to dark)
+- listen_checks **30/30**
+- **Screenshots:** `reports/phase2/all/` (every screen in one place); per-section folders as listed above. `reports/phase2/before/` is the starting state.
+
+## FOR ZAMZAM CHECK: new Somali strings (draft, not final)
+
+| Where | Somali | English |
+|---|---|---|
+| Jinsiyadda home row | Dhegeyso — dhammaan su’aalaha | Listen — every question |
+| Listen intro | Dhammaan su’aalaha ayaa si toos ah loo akhrinayaa, midba midka kale: su’aasha, jawaabta, kadibna sharaxa Soomaaliga. | Every question plays by itself, one after another: the question, the answer, then the Somali explanation. |
+| Part label / switch | Sharaxa Soomaaliga | Somali explanation |
+| Switch | Su’aasha laba jeer | Question twice |
+| Button labels (screen readers) | Su’aashii hore / Su’aasha xigta / Jooji | Previous question / Next question / Pause |
+| Error | Codka lama shidi karin. Mar kale taabo Dhegeyso. | The audio could not play. Tap Listen again. |
+| Finished | Waad dhegeysatay dhammaan su’aalaha. Mar kale taabo si aad bilowga uga bilowdo. | You listened to every question. Tap again to start from the beginning. |
+| Screen-off note | Shaashadda waad demin kartaa; codku wuu socdaa inta taleefanku u oggol yahay. | You can turn the screen off; the audio keeps going as far as your phone allows. |
+
+Every other Somali string in Phase 2 already existed.
+
+## Open items / decisions for the owner
+
+1. **About page body:** it never loads (`about.html` has no `#aboutContent`), and this is already the case on live. It's a one-line behaviour fix; say if you want it.
+2. **Background playback across file changes:** needs a real-device test, especially on an iPhone with the screen locked.
+3. **Removed theme setting:** the Iftiin/Mugdi/Aalad choice is gone from Profile → Muuqaalka because of the light lock; the larger-text switch stays.
+4. **Tab icons:** the Dugsiyo tab chips mix drawn icons and emoji depending on the view (existing markup).
+5. **Publishing:** nothing is published or pushed, and `sw.js` is still `sea-f56-phase1`. When the owner decides to publish, bump `sw.js` then.
+
+## Diff summary (from live `0cd6727`, excluding `reports/`)
+
+```
+ PHASE2-REPORT.md |  this report
+ academy-ui.js    |   6 ++-   flag icon registered early; Appearance page without theme choices
+ academy.css      | 158 ++++    Phase 2 skin (shared parts + sections 1–7) and the listen-mode styles
+ academy.html     |   5 +-    light from first paint (data-theme, color-scheme), paper theme-color
+ app/core.js      |  34 +++--  applyPrefs lives in learn.js; core: strict-player sequence options (onDone/tail/keepPlaying)
+ app/design.js    |   2 +-    legacy theme picker hidden
+ app/learn.js     |   4 +-    applyPrefs always light; legacy theme select hidden
+ citizenship.js   | 110 +++-- listen-only mode replaces the device-voice loop; hub entry
+ index.html       |  10 ++--  dark palette removed; paper theme-color in both schemes; full-screen metas
+ manifest.json    |   4 +-    background #FAF5EC, theme #0E7C66
+ tests/ui.cjs     |   2 +-    Appearance: no theme choices, stays light
+ + reports/phase2/ (p2_shots.cjs, listen_checks.cjs, screenshots) and the updated expectation in reports/phase1/p1_checks.cjs
+```

@@ -22,7 +22,8 @@ const SECTIONS = {
     ['ged_lesson', GED, null, async p => { await gedSubj(p); await p.locator('#app .lessonrow .btn').first().click(); await sleep(800); }],
     ['ged_check', GED, null, async p => { await gedSubj(p); await p.click('#gedDiag'); await sleep(800); }]],
   '7-watch-speaking-cit': [['watch', "window.__seaGo('watch')"], ['speaking', "window.__seaGo('practice')"],
-    ...['cards', 'topics', 'mock', 'read', 'write', 'n400', 'interview', 'report', 'mine', 'ear', 'audio', 'wall', 'family'].map(r => ['cit_' + r, cit(r)])],
+    ...['cards', 'topics', 'mock', 'read', 'write', 'n400', 'interview', 'report', 'mine', 'ear', 'audio', 'wall', 'family'].map(r => ['cit_' + r, cit(r)]),
+    ['cit_listen_playing', cit('audio'), null, async p => { await p.click('#lisPlay'); await sleep(6000); }]],
   'phase1': [['home', "window.__seaGo('home')"], ['cit_hub', cit('hub')], ['cit_session', cit('session')]]
 };
 (async () => {
@@ -51,7 +52,9 @@ const SECTIONS = {
           const look = await p.evaluate(() => {
             const lum = c => { const m = c.match(/[\d.]+/g); if (!m || (m[3] !== undefined && +m[3] < .5)) return null; const [r, g, b] = m.slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
             const big = [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width * r.height > innerWidth * innerHeight * 0.25 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; })
-              .map(e => ({ tag: e.tagName + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : ''), l: lum(getComputedStyle(e).backgroundColor) })).filter(x => x.l !== null && x.l < 0.5 && !/^(VIDEO|IFRAME|IMG|CANVAS)/.test(x.tag));
+              .map(e => ({ tag: e.tagName + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : ''), bg: getComputedStyle(e).backgroundColor, l: lum(getComputedStyle(e).backgroundColor) }))
+              // brand teal #0E7C66 / deep teal #0A5C4C cards are the design, not a dark-mode leak
+              .filter(x => x.l !== null && x.l < 0.5 && !/^(VIDEO|IFRAME|IMG|CANVAS)/.test(x.tag) && !/^rgb\((14, 124, 102|10, 92, 76)\)$/.test(x.bg));
             return { theme: document.documentElement.dataset.theme, bg: getComputedStyle(document.body).backgroundColor, darkSurfaces: big.slice(0, 4), hscroll: document.documentElement.scrollWidth > innerWidth + 1, view: window.view };
           });
           ok(id, look.theme === 'light' && look.bg === 'rgb(250, 245, 236)' && !look.darkSurfaces.length && !look.hscroll, look);

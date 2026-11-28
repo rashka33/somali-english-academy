@@ -146,8 +146,8 @@ function getAudioCtx(){
   return _audioCtx;
  }catch(e){return null}
 }
-function stopRecorded(){
- stopMedia();
+function stopRecorded(keep){
+ stopMedia(keep);
  if(_audioCurrent){var cur=_audioCurrent;_audioCurrent=null;try{cur.source.onended=null}catch(e){}try{cur.source.stop()}catch(e){}}
 }
 function getMediaEl(){
@@ -158,17 +158,17 @@ function getMediaEl(){
   _mediaEl=el;return el;
  }catch(e){return null}
 }
-function stopMedia(){
+function stopMedia(keep){
  if(_mediaState){var st=_mediaState;_mediaState=null;try{if(st.cleanup)st.cleanup()}catch(e){}}
- if(_mediaEl){try{_mediaEl.pause()}catch(e){}}
+ if(_mediaEl&&!keep){try{_mediaEl.pause()}catch(e){}}
 }
 function playMediaClip(text,clip,slow,btn,seq){
  var bundleIdx=clip[0],startSec=Number(clip[1])||0,durSec=Number(clip[2])||0;
  var url=_audioReg.bundles[bundleIdx];
  var el=getMediaEl();
  if(!el||!url){try{window.__audioRegistry.lastError="media route unavailable (no element or bundle url)"}catch(e){}playWebAudioClip(text,clip,slow,btn,seq);return}
- var endSec=startSec+durSec,rate=slow?0.72:1;
- var started=false,finished=false,watchdog=null,safety=null;
+ var o=recOpt(seq),endSec=startSec+durSec+((o&&o.tail)||0),rate=slow?0.72:1;
+ var started=false,finished=false,watchdog=null,safety=null,wasPlaying=!el.paused&&_mediaSrc===url;
  function clearBtn(){if(seq===_spkSeq&&_spkBtn){_spkBtn.classList.remove("speaking");_spkBtn=null}}
  function cleanup(){
   try{el.removeEventListener("timeupdate",onTime)}catch(e){}
@@ -182,8 +182,8 @@ function playMediaClip(text,clip,slow,btn,seq){
  }
  function finishOk(){
   if(finished||seq!==_spkSeq)return;finished=true;
-  try{el.pause()}catch(e){}
-  cleanup();clearBtn();
+  if(!(o&&o.keepPlaying)){try{el.pause()}catch(e){}}
+  cleanup();clearBtn();recDone(seq,true);
  }
  function failover(msg){
   if(finished||seq!==_spkSeq)return;finished=true;
@@ -232,6 +232,7 @@ function playMediaClip(text,clip,slow,btn,seq){
   try{el.currentTime=startSec}catch(e){}
   var p=el.play();
   if(p&&typeof p.catch==="function")p.catch(function(err){failover("media play() rejected: "+(err&&(err.name||err.message)||err))});
+  if(wasPlaying)onPlaying();  /* already playing this bundle: a seek fires no new 'playing' event */
  }catch(e){failover("media play() threw: "+(e&&e.message||e))}
 }
 function loadAudioBuffer(ctx,idx){
@@ -250,7 +251,7 @@ function playWebAudioClip(text,clip,slow,btn,seq){
   if(finished||seq!==_spkSeq)return;finished=true;clearTimeout(watchdog);
   try{window.__audioRegistry.lastFallback=text}catch(e){}
   clearBtn();
-  if(_strictSeq===seq){try{window.__audioRegistry.lastRoute="none"}catch(e){}return}
+  if(_strictSeq===seq){try{window.__audioRegistry.lastRoute="none"}catch(e){}recDone(seq,false);return}
   speakDevice(text,slow,btn);
  }
  var watchdog=setTimeout(function(){if(!started)fallback()},_strictSeq===seq?8000:1200);
@@ -263,7 +264,7 @@ function playWebAudioClip(text,clip,slow,btn,seq){
    if(slow)src.playbackRate.value=0.72;
    src.connect(ctx.destination);
    _audioCurrent={source:src,btn:btn,seq:seq};
-   src.onended=function(){if(_audioCurrent&&_audioCurrent.source===src)_audioCurrent=null;if(seq===_spkSeq){finished=true;clearBtn()}};
+   src.onended=function(){if(_audioCurrent&&_audioCurrent.source===src)_audioCurrent=null;if(seq===_spkSeq){finished=true;clearBtn();recDone(seq,true)}};
    src.start(0,startSec,durSec+0.05);
    started=true;clearTimeout(watchdog);
    try{window.__audioRegistry.lastRoute="webaudio";window.__audioRegistry.lastPlayed={text:text,bundle:bundleIdx,start:startSec,dur:durSec,route:"webaudio"}}catch(e){}
@@ -271,10 +272,15 @@ function playWebAudioClip(text,clip,slow,btn,seq){
  }).catch(function(err){try{window.__audioRegistry.lastError="webaudio buffer failed: "+(err&&err.message||err)}catch(e){}fallback()});
 }
 // strict (Phase 1 real-audio rule): wait longer for a cold bundle, never fall back to the device voice
-var _strictSeq=0;
-function playRecorded(text,clip,slow,btn,strict){
- var seq=++_spkSeq;_strictSeq=strict?seq:0;
- stopRecorded();
+var _strictSeq=0,_recOpts=null;
+// opts (sequences, e.g. the citizenship listen mode): onDone(ok) when the clip ends or strict playback fails;
+// tail = seconds of the bundle's own silence to play after the clip; keepPlaying = do not pause the element
+// between clips, so a hands-free sequence keeps its audio session while the screen is off.
+function recOpt(seq){return _recOpts&&_recOpts.seq===seq?_recOpts.o:null}
+function recDone(seq,ok){var o=recOpt(seq);if(!o||!o.onDone)return;_recOpts=null;try{o.onDone(ok)}catch(e){}}
+function playRecorded(text,clip,slow,btn,strict,opts){
+ var seq=++_spkSeq;_strictSeq=strict?seq:0;_recOpts=opts?{seq:seq,o:opts}:null;
+ stopRecorded(!!(opts&&opts.keepPlaying));
  try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}
  if(_spkBtn&&_spkBtn!==btn)_spkBtn.classList.remove("speaking");
  _spkBtn=btn||null;if(_spkBtn)_spkBtn.classList.add("speaking");

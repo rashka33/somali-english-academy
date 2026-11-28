@@ -187,7 +187,7 @@
     h += '</div></details></div>';
     function part(id, icon, label, wide) { return '<button type="button" class="p1-part' + (wide ? ' p1-part-wide' : '') + '" data-go="' + id + '">' + ic(icon) + '<b>' + label + '</b>' + ic('chevron') + '</button>'; }
     h += '<h2 class="cz-h">' + T('Qaybaha imtixaanka', 'The parts of the test') + '</h2><div class="p1-parts">'
-      + part('cards', 'list', T('Su’aalaha', 'Questions')) + part('read', 'book', T('Akhris', 'Reading')) + part('write', 'pen', T('Qoraal', 'Writing')) + part('n400', 'doc', 'N-400') + part('interview', 'mic', T('Wareysi tijaabo ah', 'Mock interview'), true) + '</div>';
+      + part('cards', 'list', T('Su’aalaha', 'Questions')) + part('read', 'book', T('Akhris', 'Reading')) + part('write', 'pen', T('Qoraal', 'Writing')) + part('n400', 'doc', 'N-400') + part('interview', 'mic', T('Wareysi tijaabo ah', 'Mock interview'), true) + part('audio', 'headphones', T('Dhegeyso — dhammaan su’aalaha', 'Listen — every question'), true) + '</div>';
     // every other existing mode stays one tap away, folded below the brief's layout
     function row(id, icon, so, en, sub) { return '<button type="button" class="cz-row" data-go="' + id + '"><span class="cz-row-ic">' + ic(icon) + '</span><span class="cz-row-t"><b>' + T(so, en) + '</b><small>' + sub + '</small></span>' + ic('chevron') + '</button>'; }
     h += '<details class="p1-more"><summary>' + T('Siyaabo kale oo aad ku baran karto', 'More ways to learn') + ic('chevron') + '</summary><div class="cz-rows">'
@@ -195,7 +195,6 @@
       + row('mock', 'check', 'Imtixaan tijaabo ah', 'Mock civics test', (lastMock ? T('Kii ugu dambeeyay: ', 'Last: ') + lastMock.right + '/' + lastMock.asked + ' · ' : '') + rl.asked + T(' su’aalood, gudub ', ' questions, pass ') + rl.pass)
       + row('report', 'award', 'Natiijooyinkayga iyo warbixinta', 'My results and report', c.interviews.length ? T('Warbixintaada waa diyaar', 'Your report is ready') : T('Halkan ayay kaaga muuqan doonaan', 'They will appear here'))
       + row('ear', 'speaker', 'Dhegeyso oo garo', 'Listen and recognise', T('Su’aasha maqal, ha akhrin — sida wareysiga', 'Hear the question, do not read it — like the interview'))
-      + row('audio', 'play', 'Dhegeyso adigoo mashquul ah', 'Listen while you are busy', T('Gacmo la’aan: jikada, baska, shaqada', 'Hands-free: kitchen, bus, work break'))
       + row('family', 'user', 'Ilmahaagu ha noqdo sarkaalka', 'Let your child be the officer', T('Laba qof, hal taleefan', 'Two people, one phone'))
       + row('mine', 'pen', 'Jawaabahayga', 'My answers', c.mine && c.mine.state ? esc(c.mine.state) + (mineStale() ? ' · ' + T('dib u hubi', 'check again') : '') : T('Gobolkaaga, guddoomiyahaaga, senator-kaaga', 'Your state, governor, senator'))
       + row('wall', 'layers', 'Darbiga su’aalaha', 'The wall of questions', known + ' / ' + r.tot + ' ' + T('leben', 'bricks'))
@@ -493,31 +492,92 @@
     var nx = document.getElementById('czEarNext'); if (nx) nx.onclick = function () { e.i++; e.pick = null; e.text = false; e.opts = null; if (e.i >= e.qs.length) e.done = true; paint(); if (!e.done) speak(e.qs[e.i].q); window.scrollTo({ top: 0, behavior: 'instant' }); };
     if (e.i === 0 && e.pick === null && !e.started) { e.started = true; speak(q2.q); }
   }
-  function say(text, done) {
-    var fired = false, fin = function () { if (fired) return; fired = true; if (done) done(); };
-    try { if (!('speechSynthesis' in window)) throw 0; var u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.9; u.onend = fin; u.onerror = fin; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); setTimeout(fin, 3000 + text.length * 120); }
-    catch (e) { setTimeout(fin, 1500 + text.length * 60); }
+  // Listen-only mode (owner, Nov 28; replaces "Dhegeyso adigoo mashquul ah"): the whole bank of the learner's edition,
+  // in order, hands-free. Per question: the question clip (twice if chosen), every accepted answer, then the Somali
+  // explanation (if chosen). Registered clips only, through the strict player — never the device voice. One media
+  // element keeps playing between clips (keepPlaying + the bundle's own 0.35 s of silence), so playback carries on
+  // with the screen off where the browser allows it; the lock screen gets play/pause/next/previous via Media Session.
+  var SKIP = { prev: '<path d="M6 5v14M19 6l-9 6 9 6z"/>', next: '<path d="M18 5v14M5 6l9 6-9 6z"/>' };
+  function skipIc(d) { return '<svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true">' + SKIP[d] + '</svg>'; }
+  function lisPrefs() { var c = cz(); if (!c.listen) c.listen = { explain: true, twice: true, pos: {} }; if (!c.listen.pos) c.listen.pos = {}; return c.listen; }
+  function lisKey() { var c = cz(); return c.edition + (c.senior ? '-65' : ''); }
+  function lisParts(q) {
+    var o = lisPrefs(), a = [{ t: q.q, k: 'q' }];
+    if (o.twice) a.push({ t: q.q, k: 'q' });
+    q.answers.forEach(function (x) { a.push({ t: x, k: 'a' }); });
+    if (o.explain && q.explain_so) a.push({ t: q.explain_so, k: 'so' });
+    return a;
   }
-  function spoken(q) { var v = mineVal(q); if (v) return v; if (q.changes) return 'Check the current answer before your interview.'; return q.answers[0].replace(/\[[^\]]*\]/g, '').replace(/[()“”"]/g, '').trim(); }
-  function stopLoop() { var l = C.loop; if (!l) return; l.token++; l.playing = false; clearTimeout(l.timer); try { window.speechSynthesis.cancel(); } catch (e) { } if (l.lock) { try { l.lock.release(); } catch (e) { } l.lock = null; } }
-  function loopStep() {
-    var l = C.loop, tk = ++l.token, q = l.list[l.i]; l.phase = 'q'; if (C.route === 'audio') paint();
-    say(q.q, function () { if (tk !== l.token) return; l.phase = 'wait'; if (C.route === 'audio') paint();
-      l.timer = setTimeout(function () { if (tk !== l.token) return; l.phase = 'a'; if (C.route === 'audio') paint();
-        say(spoken(q), function () { if (tk !== l.token) return; l.timer = setTimeout(function () { if (tk !== l.token) return; l.i = (l.i + 1) % l.list.length; l.count++; loopStep(); }, 1600); }); }, l.pause * 1000); });
+  function lisState() {
+    var key = lisKey(), list = pool(cz().edition), L = C.lis;
+    if (!L || L.key !== key) { stopLoop(); L = C.lis = { key: key, list: list, i: Math.min(lisPrefs().pos[key] || 0, list.length - 1), part: 0, playing: false, tok: 0, kind: '', text: '', err: false, done: false }; }
+    return L;
+  }
+  function stopLoop() { var L = C.lis; if (!L) return; L.tok++; if (L.playing) { L.playing = false; try { stopRecorded(); } catch (e) { } } lisSession(); }
+  window.__czListenStop = stopLoop;
+  function lisSession() {
+    var ms = navigator.mediaSession, L = C.lis; if (!ms || !L) return;
+    try {
+      var q = L.list[L.i];
+      if (window.MediaMetadata && q) ms.metadata = new MediaMetadata({ title: T('Su’aasha ', 'Question ') + (L.i + 1) + ' / ' + L.list.length, artist: q.q, album: T('Jinsiyadda', 'Citizenship') + ' · Somali English Academy', artwork: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] });
+      ms.playbackState = L.playing ? 'playing' : 'paused';
+      ms.setActionHandler('play', function () { lisToggle(true); });
+      ms.setActionHandler('pause', function () { lisToggle(false); });
+      ms.setActionHandler('nexttrack', function () { lisJump(1); });
+      ms.setActionHandler('previoustrack', function () { lisJump(-1); });
+    } catch (e) { }
+  }
+  function lisSavePos() { var L = C.lis; lisPrefs().pos[L.key] = L.i; save(); }
+  function lisRefresh() { if (view === 'cit' && C.route === 'audio') paint(); }
+  function lisStep() {
+    var L = C.lis; if (!L || !L.playing) return;
+    var q = L.list[L.i];
+    if (!q) { L.playing = false; L.done = true; L.i = 0; L.part = 0; lisSavePos(); try { stopRecorded(); } catch (e) { } lisSession(); lisRefresh(); return; }
+    var parts = lisParts(q);
+    if (L.part >= parts.length) { L.i++; L.part = 0; if (L.i >= L.list.length) { L.i = L.list.length; } else lisSavePos(); lisSession(); return lisStep(); }
+    var p = parts[L.part], clip = clipFor(p.t);
+    if (!clip) { L.part++; return lisStep(); }  // every bank line has a registered clip; never fill a gap with the device voice
+    L.kind = p.k; L.text = p.t; lisRefresh();
+    var tk = ++L.tok;
+    playRecorded(p.t, clip, false, null, true, { keepPlaying: true, tail: 0.35, onDone: function (ok) {
+      if (tk !== L.tok || !L.playing) return;
+      if (!ok) { L.playing = false; L.err = true; lisSession(); lisRefresh(); return; }
+      L.part++; lisStep();
+    } });
+  }
+  function lisToggle(on) {
+    var L = lisState(); if (on === L.playing) return;
+    if (on) { L.playing = true; L.err = false; L.done = false; lisSession(); if (!_audioReg.loaded) { loadAudioRegistry().then(lisStep); } else lisStep(); }
+    else { stopLoop(); L.part = 0; lisRefresh(); }
+  }
+  function lisJump(d) {
+    var L = lisState(), was = L.playing; stopLoop();
+    L.i = Math.max(0, Math.min(L.list.length - 1, L.i + d)); L.part = 0; L.done = false; lisSavePos();
+    if (was) { L.playing = true; lisSession(); lisStep(); } else { lisSession(); lisRefresh(); }
   }
   function audio() {
-    var ed = cz().edition, st = cz().civ[ed];
-    if (!C.loop) { var todo = pool(ed).filter(function (q) { return !st.known[q.n]; }); C.loop = { list: shuffled(todo.length >= 5 ? todo : pool(ed)), i: 0, phase: 'idle', playing: false, pause: 5, token: 0, count: 0, timer: null, lock: null }; }
-    var l = C.loop, q = l.list[l.i], lab = { idle: T('Diyaar', 'Ready'), q: T('Su’aasha', 'The question'), wait: T('Adiga ayaa jawaabaya…', 'Your turn to answer…'), a: T('Jawaabta', 'The answer') }[l.phase];
-    app.innerHTML = '<div class="cz">' + back() + '<h1>' + T('Dhegeyso adigoo mashquul ah', 'Listen while you are busy') + '</h1><p class="simple-intro">' + T('Jikada, baska, ama nasashada shaqada: taleefanku wuxuu akhrinayaa su’aasha, wuu ku sugayaa inta aad cod ku jawaabayso, kadibna jawaabta ayuu kuu sheegayaa.', 'In the kitchen, on the bus, on a work break: the phone reads the question, waits while you answer aloud, then tells you the answer.') + '</p>'
-      + '<article class="cz-card cz-loop ' + l.phase + '"><p class="hero-eyebrow">' + lab + ' · ' + (l.i + 1) + ' / ' + l.list.length + '</p><h2 class="cz-q" lang="en">' + esc(q.q) + '</h2>' + (l.phase === 'wait' ? '<div class="cz-wait" style="--wait:' + l.pause + 's"><i></i></div>' : '') + (l.phase === 'a' ? '<div class="cz-reveal">' + answersHTML(q) + '</div>' : '')
-      + '<div class="cz-two"><button type="button" class="btn secondary" id="czLoopSkip">' + T('Ka bood', 'Skip') + '</button><button type="button" class="btn" id="czLoopPlay">' + ic(l.playing ? 'close' : 'play') + (l.playing ? T('Jooji', 'Pause') : T('Bilow dhegeysiga', 'Start listening')) + '</button></div></article>'
-      + '<h2 class="cz-h">' + T('Intee ayaan ku sugaa jawaabtaada?', 'How long should I wait for your answer?') + '</h2><div class="cz-chips">' + [3, 5, 8].map(function (s) { return '<button type="button" class="chipbtn' + (l.pause === s ? ' sel' : '') + '" data-pause="' + s + '">' + s + ' ' + T('ilbiriqsi', 'seconds') + '</button>'; }).join('') + '</div><p class="small muted">' + T('Codku waa kan aaladdaada. Shaashadda ha damin inta uu socdo.', 'The voice is your device’s own. Keep the screen on while it plays.') + '</p></div>';
-    wireBack(function () { stopLoop(); C.loop = null; go('hub'); });
-    document.getElementById('czLoopPlay').onclick = function () { if (l.playing) { stopLoop(); l.phase = 'idle'; paint(); } else { l.playing = true; try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (k) { l.lock = k; }).catch(function () { }); } catch (e) { } loopStep(); } };
-    document.getElementById('czLoopSkip').onclick = function () { var was = l.playing; stopLoop(); l.i = (l.i + 1) % l.list.length; if (was) { l.playing = true; loopStep(); } else { l.phase = 'idle'; paint(); } };
-    app.querySelectorAll('[data-pause]').forEach(function (b) { b.onclick = function () { l.pause = +b.dataset.pause; if (!l.playing) paint(); else b.parentNode.querySelectorAll('.chipbtn').forEach(function (x) { x.classList.toggle('sel', x === b); }); }; });
+    var L = lisState(), o = lisPrefs(), q = L.list[Math.min(L.i, L.list.length - 1)], tot = L.list.length, n = Math.min(L.i + 1, tot);
+    var now = !L.playing ? '' : L.kind === 'q' ? T('Su’aasha', 'The question') : L.kind === 'a' ? T('Jawaabta', 'The answer') : T('Sharaxa Soomaaliga', 'Somali explanation');
+    var sw = function (id, on, so, en) { return '<label class="simple-toggle p1-lis-sw"><span>' + T(so, en) + '</span><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '></label>'; };
+    app.innerHTML = '<div class="cz p1-cz p1-lis"><div class="p1-cz-top"><button type="button" class="p1-back" id="czBack">' + ic('back') + '<span>' + T('Jinsiyadda', 'Citizenship') + '</span></button><span class="p1-count" id="lisCount">' + T('Su’aasha ', 'Question ') + n + ' / ' + tot + '</span></div>'
+      + '<h1 class="p1-cz-title">' + T('Dhegeyso', 'Listen') + '</h1><p class="p1-lis-intro">' + T('Dhammaan su’aalaha ayaa si toos ah loo akhrinayaa, midba midka kale: su’aasha, jawaabta, kadibna sharaxa Soomaaliga.', 'Every question plays by itself, one after another: the question, the answer, then the Somali explanation.') + '</p>'
+      + '<section class="p1-lis-card' + (L.playing ? ' is-playing' : '') + '" aria-live="polite"><p class="p1-eyebrow">' + esc(secName(q.section)) + (now ? ' · ' + now : '') + '</p>'
+      + '<h2 class="p1-lis-q" lang="en">' + esc(q.q) + '</h2>'
+      + (L.playing && L.kind !== 'q' ? '<p class="p1-lis-now"' + (L.kind === 'so' ? ' lang="so"' : ' lang="en"') + '>' + esc(L.text) + '</p>' : '')
+      + '<div class="p1-lis-ctrl"><button type="button" class="p1-lis-skip" id="lisPrev" aria-label="' + T('Su’aashii hore', 'Previous question') + '"' + (L.i <= 0 ? ' disabled' : '') + '>' + skipIc('prev') + '</button>'
+      + '<button type="button" class="p1-lis-play" id="lisPlay" aria-pressed="' + L.playing + '" aria-label="' + (L.playing ? T('Jooji', 'Pause') : T('Dhegeyso', 'Listen')) + '">' + ic(L.playing ? 'pause' : 'play') + '</button>'
+      + '<button type="button" class="p1-lis-skip" id="lisNext" aria-label="' + T('Su’aasha xigta', 'Next question') + '"' + (L.i >= tot - 1 ? ' disabled' : '') + '>' + skipIc('next') + '</button></div>'
+      + '<div class="p1-lis-bar" role="progressbar" aria-label="' + n + ' / ' + tot + '" aria-valuemin="1" aria-valuemax="' + tot + '" aria-valuenow="' + n + '"><i style="width:' + (n / tot * 100).toFixed(1) + '%"></i></div></section>'
+      + (L.err ? '<p class="p1-lis-msg" role="alert">' + T('Codka lama shidi karin. Mar kale taabo Dhegeyso.', 'The audio could not play. Tap Listen again.') + '</p>' : '')
+      + (L.done ? '<p class="p1-lis-msg">' + T('Waad dhegeysatay dhammaan su’aalaha. Mar kale taabo si aad bilowga uga bilowdo.', 'You listened to every question. Tap again to start from the beginning.') + '</p>' : '')
+      + '<div class="p1-lis-set">' + sw('lisExplain', o.explain, 'Sharaxa Soomaaliga', 'Somali explanation') + sw('lisTwice', o.twice, 'Su’aasha laba jeer', 'Question twice') + '</div>'
+      + '<p class="p1-lis-note">' + T('Shaashadda waad demin kartaa; codku wuu socdaa inta taleefanku u oggol yahay.', 'You can turn the screen off; the audio keeps going as far as your phone allows.') + '</p></div>';
+    wireBack(function () { stopLoop(); C.route = 'hub'; paint(); });
+    document.getElementById('lisPlay').onclick = function () { lisToggle(!L.playing); };
+    document.getElementById('lisPrev').onclick = function () { lisJump(-1); };
+    document.getElementById('lisNext').onclick = function () { lisJump(1); };
+    document.getElementById('lisExplain').onchange = function () { o.explain = this.checked; save(); };
+    document.getElementById('lisTwice').onchange = function () { o.twice = this.checked; save(); };
   }
   function wall() {
     var c = cz(), ed = c.edition, st = c.civ[ed], p = pool(ed), kn = p.filter(function (q) { return st.known[q.n]; }).length;
