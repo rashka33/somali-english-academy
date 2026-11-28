@@ -68,49 +68,16 @@ function uiIcon(name,cls){return '<svg class="ui-ic'+(cls?" "+cls:"")+'" viewBox
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function norm(s){return String(s||"").toLowerCase().trim().replace(/[.,!?;:'"]/g,"").replace(/\s+/g," ")}
 function shuffle(a,seed){var arr=a.slice();var s=seed||7;for(var i=arr.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor((s/233280)*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t}return arr}
-var _spkSeq=0,_spkBtn=null,_spkToastAt=0,_voicesCache=[];
-function refreshVoices(){try{if("speechSynthesis" in window){var v=speechSynthesis.getVoices();if(v&&v.length)_voicesCache=v}}catch(e){}return _voicesCache}
-function voiceScore(v){
- var n=(" "+String(v.name||"").toLowerCase()+" "),lang=String(v.lang||"").replace("_","-").toLowerCase(),s=0;
- if(/^en-us/.test(lang))s+=55;else if(/^en-gb/.test(lang))s+=50;else if(/^en/.test(lang))s+=15;else return -999;
- if(n.indexOf(" google us english ")>=0||n.trim()==="google us english")s+=130;
- else if(n.indexOf("google uk english female")>=0)s+=125;
- else if(n.indexOf("google")>=0&&n.indexOf("english")>=0)s+=105;
- if(n.indexOf("microsoft")>=0&&(n.indexOf("natural")>=0||n.indexOf("online")>=0||n.indexOf("neural")>=0))s+=120;
- else if(n.indexOf("natural")>=0||n.indexOf("neural")>=0)s+=90;
- if(n.indexOf("samantha")>=0)s+=95;
- if(n.indexOf("karen")>=0||n.indexOf("moira")>=0||n.indexOf("daniel")>=0||n.indexOf("serena")>=0||n.indexOf("kate")>=0||n.indexOf("fiona")>=0||n.indexOf("tessa")>=0||n.indexOf("alex")>=0)s+=70;
- if(n.indexOf("premium")>=0||n.indexOf("enhanced")>=0)s+=65;
- if(n.indexOf("zira")>=0||n.indexOf("aria")>=0||n.indexOf("jenny")>=0||n.indexOf("guy")>=0||n.indexOf("david")>=0||n.indexOf("hazel")>=0||n.indexOf("susan")>=0)s+=45;
- if(v.default)s+=8;
- if(n.indexOf("compact")>=0)s-=110;
- if(n.indexOf("eloquence")>=0||n.indexOf("espeak")>=0||n.indexOf("pico")>=0)s-=90;
- if(/ (fred|albert|zarvox|whisper|bells|cellos|bubbles|bad news|good news|boing|trinoids|hysterical|deranged|bahh|organ|superstar|junior|ralph|kathy|princess|bruce|agnès|agnes) /.test(n))s-=160;
- return s;
-}
-function sortedVoices(){var vs=refreshVoices().filter(function(v){return /^en/i.test(v.lang||"")});return vs.slice().sort(function(a,b){return voiceScore(b)-voiceScore(a)})}
-function isIOSDevice(){try{var ua=String(navigator.userAgent||"");if(/iP(hone|ad|od)/i.test(ua))return true;if(String(navigator.platform||"")==="MacIntel"&&(navigator.maxTouchPoints||0)>1)return true}catch(e){}return false}
-function voiceLang(v){return String((v&&v.lang)||"").replace("_","-").toLowerCase()}
-function hasVoiceForLang(prefix){prefix=String(prefix||"").toLowerCase();var vs=refreshVoices();for(var i=0;i<vs.length;i++){var l=voiceLang(vs[i]);if(l===prefix||l.indexOf(prefix+"-")===0)return true}return false}
-function pickVoice(prof){
- var vs=refreshVoices();if(!vs.length)return null;
- if(isIOSDevice())return null;
- var en=vs.filter(function(v){return /^en/i.test(v.lang||"")});if(!en.length)return null;
- if(prof&&prof.voiceURI){for(var i=0;i<en.length;i++){if(en[i].voiceURI===prof.voiceURI&&(en[i].default||en[i].localService))return en[i]}}
- for(var d=0;d<en.length;d++){if(en[d].default)return en[d]}
- var local=en.filter(function(v){return !!v.localService});
- if(local.length){local.sort(function(a,b){return voiceScore(b)-voiceScore(a)});return local[0]}
- return null;
-}
-function safeUtterLang(chosen){
- if(chosen&&chosen.lang)return chosen.lang;
- var vs=refreshVoices();
- for(var i=0;i<vs.length;i++){if(voiceLang(vs[i])==="en-us")return vs[i].lang}
- for(var j=0;j<vs.length;j++){if(/^en/i.test(vs[j].lang||""))return vs[j].lang}
- if(vs.length&&vs[0].lang)return vs[0].lang;
- return "en-US";
-}
-function speakToast(){var now=Date.now();if(now-_spkToastAt<8000)return;_spkToastAt=now;var t=document.getElementById("spkToast");if(!t){t=document.createElement("div");t.id="spkToast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent="🔊 Codku ma bilaaban. Hubi in codka telefoonku furan yahay, aamusku (silent) dansan yahay, kadib mar kale taabo. / The voice did not start. Check the phone volume, turn silent mode off, then tap again.";t.classList.add("show");clearTimeout(window.__spkT);window.__spkT=setTimeout(function(){t.classList.remove("show")},6000)}
+var _spkSeq=0,_spkBtn=null,_spkToastAt=0,_audioEpoch=0;
+// Audio notices (owner, Nov 28): one small status line that clears itself after 4 s and on every screen change.
+function audioNotice(msg){var t=document.getElementById("spkToast");if(!t){t=document.createElement("div");t.id="spkToast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;t.classList.add("show");clearTimeout(window.__spkT);window.__spkT=setTimeout(function(){t.classList.remove("show")},4000)}
+function hideAudioNotice(){clearTimeout(window.__spkT);var t=document.getElementById("spkToast");if(t)t.classList.remove("show")}
+function speakToast(){var now=Date.now();if(now-_spkToastAt<8000)return;_spkToastAt=now;audioNotice("🔊 Codku ma bilaaban. Hubi in codka telefoonku furan yahay, aamusku (silent) dansan yahay, kadib mar kale taabo. / The voice did not start. Check the phone volume, turn silent mode off, then tap again.")}
+// A text with no recorded clip plays nothing (no device voice anywhere in the academy) and says so.
+function noClip(btn){try{window.__audioRegistry.lastRoute="none";window.__audioRegistry.lastError="no recorded clip"}catch(e){}if(_spkBtn){_spkBtn.classList.remove("speaking");_spkBtn=null}if(btn)try{btn.classList.remove("speaking")}catch(e){}audioNotice("Codka su’aashan weli lama diyaarin.")}
+// One sound at a time: stop whatever plays or is about to start; the epoch lets delayed callers notice a screen change.
+function stopAllAudio(){try{if(window.__dictionaryAudio)window.__dictionaryAudio.pause()}catch(e){}_audioEpoch++;++_spkSeq;_recOpts=null;try{stopRecorded()}catch(e){}try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}if(_spkBtn){_spkBtn.classList.remove("speaking");_spkBtn=null}hideAudioNotice()}
+function audioEpoch(){return _audioEpoch}
 var _audioReg={loaded:false,failed:false,loading:null,bundles:[],map:{},normMap:{},clips:0};
 var _audioCtx=null,_audioBuffers={},_audioBufferPromises={},_audioCurrent=null;
 var _mediaEl=null,_mediaState=null,_mediaSrc=null;
@@ -225,7 +192,7 @@ function playMediaClip(text,clip,slow,btn,seq){
  el.addEventListener("ended",onEnded);
  el.addEventListener("error",onError);
  el.addEventListener("loadedmetadata",onMeta);
- var wait=_strictSeq===seq?5000:1200;watchdog=setTimeout(function(){if(!started)failover("media did not start within "+wait+"ms")},wait);
+ var wait=5000;watchdog=setTimeout(function(){if(!started)failover("media did not start within "+wait+"ms")},wait);
  try{
   if(_mediaSrc!==url){_mediaSrc=url;el.src=url}
   try{el.playbackRate=rate}catch(e){}
@@ -251,10 +218,10 @@ function playWebAudioClip(text,clip,slow,btn,seq){
   if(finished||seq!==_spkSeq)return;finished=true;clearTimeout(watchdog);
   try{window.__audioRegistry.lastFallback=text}catch(e){}
   clearBtn();
-  if(_strictSeq===seq){try{window.__audioRegistry.lastRoute="none"}catch(e){}recDone(seq,false);return}
-  speakDevice(text,slow,btn);
+  try{window.__audioRegistry.lastRoute="none"}catch(e){}
+  recDone(seq,false);speakToast();
  }
- var watchdog=setTimeout(function(){if(!started)fallback()},_strictSeq===seq?8000:1200);
+ var watchdog=setTimeout(function(){if(!started)fallback()},8000);
  var ctx=getAudioCtx();
  if(!ctx){try{window.__audioRegistry.lastError="webaudio route unavailable (no AudioContext)"}catch(e){}fallback();return}
  loadAudioBuffer(ctx,bundleIdx).then(function(buf){
@@ -280,6 +247,7 @@ function recOpt(seq){return _recOpts&&_recOpts.seq===seq?_recOpts.o:null}
 function recDone(seq,ok){var o=recOpt(seq);if(!o||!o.onDone)return;_recOpts=null;try{o.onDone(ok)}catch(e){}}
 function playRecorded(text,clip,slow,btn,strict,opts){
  var seq=++_spkSeq;_strictSeq=strict?seq:0;_recOpts=opts?{seq:seq,o:opts}:null;
+ try{if(window.__dictionaryAudio)window.__dictionaryAudio.pause()}catch(e){}
  stopRecorded(!!(opts&&opts.keepPlaying));
  try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}
  if(_spkBtn&&_spkBtn!==btn)_spkBtn.classList.remove("speaking");
@@ -290,51 +258,12 @@ function speak(text,slow,btn){
  text=String(text==null?"":text).trim();if(!text)return;
  var clip=null;try{clip=lookupAudioClip(text)}catch(e){clip=null}
  if(clip){playRecorded(text,clip,slow,btn);return}
- if(!_audioReg.loaded&&!_audioReg.failed){try{loadAudioRegistry()}catch(e){}}
- stopRecorded();
- speakDevice(text,slow,btn);
+ var seq=++_spkSeq,ep=_audioEpoch;stopRecorded();
+ if(!_audioReg.loaded&&!_audioReg.failed){
+  // the clip list is still loading: play once it arrives, unless something else started or the screen changed
+  try{loadAudioRegistry().then(function(){if(seq!==_spkSeq||ep!==_audioEpoch)return;var c2=null;try{c2=lookupAudioClip(text)}catch(e){}if(c2)playRecorded(text,c2,slow,btn);else noClip(btn)})}catch(e){noClip(btn)}
+  return;
+ }
+ noClip(btn);
 }
 try{loadAudioRegistry()}catch(e){}
-function speakDevice(text,slow,btn){
- text=String(text==null?"":text).trim();if(!text)return;
- try{window.__audioRegistry.lastRoute="tts"}catch(e){}
- if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){try{window.__audioRegistry.lastError="device voice unavailable (no speechSynthesis)"}catch(e){}speakToast();return}
- var ss=window.speechSynthesis,seq=++_spkSeq;
- var prof=(typeof S!=="undefined"&&S&&S.profile)?S.profile:{};
- if(_spkBtn&&_spkBtn!==btn)_spkBtn.classList.remove("speaking");
- _spkBtn=btn||null;if(_spkBtn)_spkBtn.classList.add("speaking");
- var started=false,attempts=0,keepAlive=null;
- function clearBtn(){if(seq===_spkSeq){if(keepAlive){clearInterval(keepAlive);keepAlive=null}if(_spkBtn){_spkBtn.classList.remove("speaking");_spkBtn=null}}}
- function fail(){if(seq!==_spkSeq)return;clearBtn();speakToast()}
- function build(){
-  var u=new SpeechSynthesisUtterance(text);u.pitch=1.02;
-  u.rate=slow?0.68:(prof.voiceSpeed==="slow"?0.76:0.9);
-  var chosen=null;try{chosen=pickVoice(prof)}catch(e){}
-  if(chosen){try{u.voice=chosen}catch(e){}}
-  u.lang=safeUtterLang(chosen);
-  try{window.__lastSpeak={text:text,lang:u.lang,voiceName:chosen?String(chosen.name||""):null,voiceURI:chosen?String(chosen.voiceURI||""):null,voiceLocal:chosen?!!chosen.localService:null,voiceDefault:chosen?!!chosen.default:null,isIOS:isIOSDevice(),hasEnVoice:hasVoiceForLang("en"),hasSoVoice:hasVoiceForLang("so")}}catch(e){}
-  return u;
- }
- function go(){
-  if(seq!==_spkSeq)return;attempts++;
-  var u;try{u=build()}catch(e){fail();return}
-  u.onstart=function(){if(seq===_spkSeq){started=true;
-   if(keepAlive)clearInterval(keepAlive);keepAlive=setInterval(function(){if(seq!==_spkSeq){clearInterval(keepAlive);keepAlive=null;return}try{if(ss.paused)ss.resume()}catch(e){}},4000)}};
-  u.onend=function(){if(seq===_spkSeq)clearBtn()};
-  u.onerror=function(ev){if(seq!==_spkSeq)return;if(ev&&ev.error==="interrupted")return;if(attempts<3)setTimeout(go,180);else fail()};
-  try{ss.resume()}catch(e){}
-  try{ss.speak(u)}catch(e){if(attempts<3)setTimeout(go,180);else fail();return}
-  var myAttempt=attempts;
-  setTimeout(function(){
-   if(seq!==_spkSeq||started||attempts!==myAttempt)return;
-   var active=false;try{active=!!(ss.speaking||ss.pending)}catch(e){}
-   if(active){started=true;return}
-   if(attempts<3)go();else fail();
-  },1600);
- }
- refreshVoices();
- try{if(ss.speaking||ss.pending)ss.cancel()}catch(e){}
- go();
-}
-if("speechSynthesis" in window){try{refreshVoices();if(typeof speechSynthesis.addEventListener==="function")speechSynthesis.addEventListener("voiceschanged",function(){refreshVoices()});if(typeof speechSynthesis.onvoiceschanged!=="undefined")speechSynthesis.onvoiceschanged=function(){refreshVoices()}}catch(e){}
-try{document.addEventListener("pointerdown",function(){refreshVoices()},{once:true});document.addEventListener("touchend",function(){refreshVoices()},{once:true})}catch(e){}}

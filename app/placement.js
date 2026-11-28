@@ -173,7 +173,16 @@ function lesNavAfter(){
   if(step>0){step--;renderLesson();window.scrollTo(0,0)}
   else{if(guestMode){exitGuest();return}setNav("home");render()}
  });
- var nx=document.getElementById("lesNext");if(nx)nx.addEventListener("click",function(){
+ var nx=document.getElementById("lesNext");
+ if(nx&&(step===4||step===6)&&!guestMode){
+  // owner, Nov 28: speaking and writing need an answer before "Sii wad"; "Ka bood" is the visible way past
+  var skip=document.createElement("button");skip.type="button";skip.className="btn ghost navskip";skip.id="lesSkip";skip.textContent=lng("Ka bood","Skip");
+  nx.parentNode.insertBefore(skip,nx);nx.disabled=true;
+  skip.addEventListener("click",function(){step++;renderLesson();window.scrollTo(0,0)});
+  if(step===6){var tw=document.getElementById("lessonWrite");if(tw){var syncW=function(){nx.disabled=!tw.value.trim()};tw.addEventListener("input",syncW);syncW()}}
+  else{var log0=(S.skillLog||[]).length,so=document.getElementById("speechOut");var syncS=function(){nx.disabled=!((S.skillLog||[]).length>log0)};if(so&&window.MutationObserver)new MutationObserver(syncS).observe(so,{childList:true,characterData:true,subtree:true});var smk=document.getElementById("selfMark");if(smk)smk.addEventListener("click",function(){setTimeout(syncS,0)})}
+ }
+ if(nx)nx.addEventListener("click",function(){
   if(step===10){var fb=document.getElementById("finishBtn");if(fb){fb.click();return}finishLesson();return}
   if(step===9&&guidedPending&&!guidedShown){guidedShown=true;renderLesson();window.scrollTo(0,0);return}
   if(step===8){step=9;renderLesson();window.scrollTo(0,0);return}

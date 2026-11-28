@@ -1,0 +1,172 @@
+{
+ "audio.noDeviceVoiceInCode": {
+  "pass": true,
+  "detail": []
+ },
+ "audio.noClip.message": {
+  "pass": true,
+  "detail": {
+   "show": true,
+   "text": "Codka su’aashan weli lama diyaarin."
+  }
+ },
+ "audio.noClip.nothingPlays": {
+  "pass": true
+ },
+ "audio.toast.autoDismiss": {
+  "pass": true
+ },
+ "audio.toast.clearedOnNavigation": {
+  "pass": true
+ },
+ "audio.toast.noTaps": {
+  "pass": true
+ },
+ "audio.oneAtATime": {
+  "pass": true,
+  "detail": "I understand. Today is sunny."
+ },
+ "no.pageErrors.audio": {
+  "pass": true,
+  "detail": []
+ },
+ "audio.navigationCancelsPending": {
+  "pass": true,
+  "detail": {
+   "lp": null,
+   "paused": true
+  }
+ },
+ "audio.clipFails.stopAndMessage": {
+  "pass": true,
+  "detail": {
+   "toast": "🔊 Codku ma bilaaban. Hubi in codka tele",
+   "route": "none"
+  }
+ },
+ "check.noRepeats.all1000": {
+  "pass": true,
+  "detail": []
+ },
+ "check.sizes": {
+  "pass": true,
+  "detail": {
+   "5": 995,
+   "20": 5
+  }
+ },
+ "check.instructionMatchesType": {
+  "pass": true,
+  "detail": []
+ },
+ "check.hintedNotReasked": {
+  "pass": true,
+  "detail": [
+   "d",
+   "e",
+   "f",
+   "the sun is hot",
+   "a"
+  ]
+ },
+ "writing.continueNeedsInput": {
+  "pass": true,
+  "detail": {
+   "start": true,
+   "afterText": true,
+   "blankAgain": true
+  }
+ },
+ "writing.skipVisible": {
+  "pass": true
+ },
+ "writing.skipMovesOn": {
+  "pass": true
+ },
+ "speaking.continueNeedsInput": {
+  "pass": true,
+  "detail": true
+ },
+ "no.pageErrors.lesson": {
+  "pass": true,
+  "detail": []
+ },
+ "n400.33unique": {
+  "pass": true,
+  "detail": {
+   "n": 33,
+   "unique": 33,
+   "torture": 1
+  }
+ },
+ "review.anywayOffered": {
+  "pass": true
+ },
+ "review.anywayOpensCards": {
+  "pass": true
+ },
+ "review.anyway.knowKeepsSchedule": {
+  "pass": true,
+  "detail": {
+   "before": [
+    [
+     2,
+     1796339518637
+    ],
+    [
+     2,
+     1796339518638
+    ],
+    [
+     2,
+     1796339518639
+    ]
+   ],
+   "after": [
+    [
+     2,
+     1796339518637
+    ],
+    [
+     2,
+     1796339518638
+    ],
+    [
+     2,
+     1796339518639
+    ]
+   ]
+  }
+ },
+ "review.anyway.againReschedules": {
+  "pass": true
+ },
+ "dict.localFirst.immediate": {
+  "pass": true,
+  "detail": {
+   "ms": 118
+  }
+ },
+ "dict.localEntry.layout": {
+  "pass": true
+ },
+ "dict.local.noExternalCall": {
+  "pass": true,
+  "detail": 0
+ },
+ "dict.external.onlyWithoutLocalHit": {
+  "pass": true,
+  "detail": 2
+ },
+ "dict.external.timeout6s": {
+  "pass": true,
+  "detail": {
+   "ms": 6106,
+   "text": "Qaamuuska lama xiriiri karo. Isku day mar kale.\n\nMar kale"
+  }
+ },
+ "no.pageErrors.dict": {
+  "pass": true,
+  "detail": []
+ }
+}

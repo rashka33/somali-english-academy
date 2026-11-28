@@ -42,7 +42,7 @@
     var signal = options && options.signal;
     function cancel() { controller.abort(); }
     if (signal) { if (signal.aborted) cancel(); else signal.addEventListener('abort', cancel, { once: true }); }
-    var timer = setTimeout(cancel, 9000);
+    var timer = setTimeout(cancel, 6000);  // owner, Nov 28: the external dictionary gets 6 s, then the offline/unavailable path
     try {
       var url = language === 'so' ? 'https://en.wiktionary.org/api/rest_v1/page/definition/' + encodeURIComponent(word) : 'https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word);
       var response = await root.fetch(url, { signal: controller.signal });

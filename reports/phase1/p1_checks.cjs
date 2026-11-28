@@ -36,8 +36,12 @@ const small = p => p.evaluate(() => [...document.querySelectorAll('#app button, 
     let [c, p] = await learner(b, vp, true);
     // Screen 1
     ok(tag + ' home.greeting', (await txt(p, '.p1-greet h1')) === 'Salaan, Abdirashid.', await txt(p, '.p1-greet h1'));
-    ok(tag + ' home.ring', (await txt(p, '.p1-ring b')) === '24' && (await p.getAttribute('.p1-ring', 'aria-label')) === '24 / 128', await p.getAttribute('.p1-ring', 'aria-label'));
-    ok(tag + ' home.journey', (await p.locator('.p1-steps .is-now').count()) === 1 && /Baro/.test(await txt(p, '.p1-steps .is-now')), await txt(p, '.p1-steps .is-now'));
+    // bug-fix Nov 28: the ring counts completed English lessons (of 1,000); citizenship keeps its own count on its card
+    ok(tag + ' home.ring', (await txt(p, '.p1-ring b')) === '3' && (await p.getAttribute('.p1-ring', 'aria-label')) === '3 / 1000', await p.getAttribute('.p1-ring', 'aria-label'));
+    ok(tag + ' home.citizenshipCount', /24 \/ 128/.test(await txt(p, '#p1CzCount')), await txt(p, '#p1CzCount'));
+    // the journey follows English: lessons started in this stage (Baro done), no review cards yet (Ku celceli now)
+    ok(tag + ' home.journey', (await p.locator('.p1-steps .is-now').count()) === 1 && /Ku celceli/.test(await txt(p, '.p1-steps .is-now')) && /Baro/.test(await txt(p, '.p1-steps .is-done')), await txt(p, '.p1-steps .is-now'));
+    ok(tag + ' home.nextLesson', /casharka 4/i.test(await txt(p, '#p1Next')) && (await txt(p, '#p1Next')).includes(await p.evaluate(() => LESSONS[3].titleSo)), await txt(p, '#p1Next'));
     const navs = await p.locator('#mainNav button:visible').allInnerTexts();
     ok(tag + ' nav.destinations', ['Hoyga', 'Casharro', 'Jinsiyadda', 'Ku celceli', 'Qaamuus', 'Wax kale'].every((n, i) => navs[i] === n), navs);
     if (vp.width === 390) {
@@ -59,9 +63,13 @@ const small = p => p.evaluate(() => [...document.querySelectorAll('#app button, 
     await p.click('[data-lang="en"]'); await sleep(200);
     ok(tag + ' lang.toggle', (await txt(p, '.p1-greet h1')) === 'Hello, Abdirashid.' && (await p.getAttribute('[data-lang="en"]', 'aria-pressed')) === 'true', await txt(p, '.p1-greet h1'));
     await p.click('[data-lang="so"]'); await sleep(200);
-    for (const [id, want] of [['academyContinue', () => view === 'lesson' && cur.n === 4], ['p1Talk', () => view === 'practice'], ['p1Forms', () => view === 'acad' && acadTab === 'forms'], ['p1Ged', () => view === 'acad' && acadTab === 'ged'], ['p1Watch', () => view === 'watch'], ['p1Dict', () => view === 'dict']]) {
+    for (const [id, want] of [['p1Next', () => view === 'lesson' && cur.n === 4], ['academyContinue', () => view === 'lesson' && cur.n === 4], ['p1Talk', () => view === 'practice'], ['p1Forms', () => view === 'acad' && acadTab === 'forms'], ['p1Ged', () => view === 'acad' && acadTab === 'ged'], ['p1Watch', () => view === 'watch'], ['p1Dict', () => view === 'dict']]) {
       await home(p); await sleep(250); await p.click('#' + id); await sleep(500);
       ok(tag + ' home.route.' + id, await p.evaluate(want), await p.evaluate(() => view));
+    }
+    for (const [stepId, want, label] of [['learn', () => view === 'lesson' && cur.n === 4 && step === 0, 'next lesson'], ['review', () => view === 'review', 'English review'], ['check', () => view === 'lesson' && cur.n === 3 && step === 9 && !!document.querySelector('#app .opt, #app #exInput, #app [data-chip]'), 'check of the latest finished lesson in the stage']]) {
+      await home(p); await sleep(250); await p.click('[data-step="' + stepId + '"]'); await sleep(500);
+      ok(tag + ' home.journey.' + stepId, await p.evaluate(want), { want: label, view: await p.evaluate(() => view + ' ' + (window.cur ? cur.n : '') + ' step ' + step) });
     }
     await home(p); await sleep(250); await p.click('#p1Tutor'); await sleep(600);
     ok(tag + ' home.route.p1Tutor', await p.evaluate(() => view === 'lesson' && !!document.getElementById('academyTutor') && document.getElementById('academyTutor').open), await p.evaluate(() => view));
@@ -125,7 +133,7 @@ const small = p => p.evaluate(() => [...document.querySelectorAll('#app button, 
     }
     // returning learner after a refresh: progress persists and feeds Home
     await p.reload(); await sleep(1600); await p.evaluate(() => { setNav('home'); render(); }); await sleep(400);
-    ok(tag + ' persist.ring.afterRefresh', (await txt(p, '.p1-ring b')) === '27', await txt(p, '.p1-ring b'));
+    ok(tag + ' persist.ring.afterRefresh', (await txt(p, '.p1-ring b')) === '3' && /27 \/ 128/.test(await txt(p, '#p1CzCount')), [await txt(p, '.p1-ring b'), await txt(p, '#p1CzCount')]);
     ok(tag + ' no.pageErrors', !p.errs.length, p.errs);
     await c.close();
   }

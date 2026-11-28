@@ -137,22 +137,33 @@
     var c = S.citizenship || {}, ed = c.edition === '2008' ? '2008' : '2025', st = (c.civ || {})[ed] || {}, tot = c.senior ? 20 : ed === '2025' ? 128 : 100;
     return { k: Math.min(tot, Object.keys(st.known || {}).length), tot: tot, mocks: st.mocks || [] };
   }
+  // "Is tijaabi": the check (Hubin) of the learner's latest finished lesson in the current stage, or of the current lesson
+  function openStageCheck(lesson) {
+    var st = STAGES12[stage12Of(lesson.n)], n = lesson.n;
+    for (var k = lesson.n - 1; k >= st[2]; k--) { if (S.completed['L' + k]) { n = k; break; } }
+    openLesson(n);
+    if (view === 'lesson' && cur && cur.n === n) { step = 9; qIdx = 0; qCorrect = 0; renderLesson(); }
+  }
   function openCit(route) { if (typeof openCitizenship === 'function') openCitizenship(route); else { window.__czRoute = route; go('cit'); } }
   renderHome = function () {
-    var lesson = nextLesson(), first = String(S.profile.name || '').trim().split(/\s+/)[0], c = citizenshipState(), part = c.tot ? c.k / c.tot : 0;
-    var passed = c.mocks.some(function (m) { return m.ok; });
-    var steps = [['session', 'book', t('Baro', 'Learn'), part >= 0.5], ['cards', 'target', t('Ku celceli', 'Practise'), part >= 0.9], ['mock', 'flag', t('Is tijaabi', 'Test yourself'), passed]];
+    var lesson = nextLesson(), first = String(S.profile.name || '').trim().split(/\s+/)[0], c = citizenshipState();
+    // English drives the journey and the ring (owner, Nov 28); citizenship keeps its own card
+    var done = Object.keys(S.completed || {}).filter(function (k) { return /^L\d+$/.test(k); }).length, part = LESSONS.length ? done / LESSONS.length : 0;
+    var si = stage12Of(lesson.n), due = typeof dueCards === 'function' ? dueCards().length : 0;
+    var steps = [['learn', 'book', t('Baro', 'Learn'), stageDone(si) > 0], ['review', 'target', t('Ku celceli', 'Practise'), !!(S.srs && S.srs.length) && !due], ['check', 'flag', t('Is tijaabi', 'Test yourself'), stageComplete(si)]];
     var now = steps.findIndex(function (s) { return !s[3]; });
     var r = 46, len = 2 * Math.PI * r, art = window.__p1Art;
     app.innerHTML = '<div class="p1-home">'
       + '<header class="p1-greet"><h1>' + (first ? t('Salaan, ', 'Hello, ') + esc(first) + '.' : t('Salaan.', 'Hello.')) + '</h1><p>' + t('Tallaabo yar maanta. Kalsooni badan berri.', 'A small step today. More confidence tomorrow.') + '</p></header>'
+      + '<button type="button" class="p1-next" id="p1Next"><span class="p1-eyebrow">' + t('Xiga', 'Next') + ' · ' + t('Casharka ', 'Lesson ') + lesson.n + '</span><b>' + esc(title(lesson)) + '</b><span class="p1-next-cta">' + t('Sii wad barashada', 'Continue learning') + icon('arrow') + '</span></button>'
       + '<section class="p1-hero"><div class="p1-hero-text"><p class="p1-eyebrow">' + t('Qorshaha maanta', 'Today’s plan') + '</p><h2>' + t('U diyaargarow jinsiyadda.', 'Prepare for citizenship.') + '</h2><p>' + t('10 daqiiqo. Hal tallaabo oo kuu dhow.', '10 minutes. One step closer.') + '</p>'
-      + '<button type="button" class="p1-primary" id="p1Today">' + t('Sii wad barashada', 'Continue learning') + icon('arrow') + '</button></div>' + art('capitol', 'p1-hero-art') + '</section>'
+      + '<p class="p1-cz-count" id="p1CzCount"><b>' + c.k + ' / ' + c.tot + '</b> ' + t('su’aalood oo aad baratay', 'questions learned') + '</p>'
+      + '<button type="button" class="p1-outline" id="p1Today">' + t('Bilow', 'Start') + icon('arrow') + '</button></div>' + art('capitol', 'p1-hero-art') + '</section>'
       + '<div class="p1-two"><section class="p1-card p1-journey"><h2>' + t('Safarkaaga', 'Your journey') + '</h2><ol class="p1-steps">' + steps.map(function (s, i) {
           var state = s[3] ? 'is-done' : i === now ? 'is-now' : 'is-later';
-          return '<li class="' + state + '"><button type="button" data-czgo="' + s[0] + '"' + (i === now ? ' aria-current="step"' : '') + '><span class="p1-step-ic">' + icon(s[3] ? 'check' : s[1]) + '</span><span>' + s[2] + '</span></button></li>';
+          return '<li class="' + state + '"><button type="button" data-step="' + s[0] + '"' + (i === now ? ' aria-current="step"' : '') + '><span class="p1-step-ic">' + icon(s[3] ? 'check' : s[1]) + '</span><span>' + s[2] + '</span></button></li>';
         }).join('') + '</ol></section>'
-      + '<section class="p1-card p1-progress"><h2>' + t('Horumarkaaga', 'Your progress') + '</h2><div class="p1-ring-row"><div class="p1-ring" role="img" aria-label="' + c.k + ' / ' + c.tot + '"><svg viewBox="0 0 108 108" aria-hidden="true"><circle class="bg" cx="54" cy="54" r="' + r + '"/><circle class="fg" cx="54" cy="54" r="' + r + '" stroke-dasharray="' + len.toFixed(1) + '" stroke-dashoffset="' + (len * (1 - part)).toFixed(1) + '"/></svg><b>' + c.k + '</b></div><p>' + t('su’aalood oo aad baratay', 'questions learned') + '</p></div></section></div>'
+      + '<section class="p1-card p1-progress"><h2>' + t('Horumarkaaga', 'Your progress') + '</h2><div class="p1-ring-row"><div class="p1-ring" role="img" aria-label="' + done + ' / ' + LESSONS.length + '"><svg viewBox="0 0 108 108" aria-hidden="true"><circle class="bg" cx="54" cy="54" r="' + r + '"/><circle class="fg" cx="54" cy="54" r="' + r + '" stroke-dasharray="' + len.toFixed(1) + '" stroke-dashoffset="' + (len * (1 - Math.max(part, done ? 0.01 : 0))).toFixed(1) + '"/></svg><b>' + done + '</b></div><p>' + t('cashir oo la dhammeeyay', 'completed lessons') + '<small> / ' + LESSONS.length.toLocaleString('en-US') + '</small></p></div></section></div>'
       + '<h2 class="p1-h">' + t('Wax aad maanta baran karto', 'What you can learn today') + '</h2><div class="p1-grid">' + [
           ['academyContinue', 'books', t('Ingiriisi', 'English'), t('Casharro maalinle ah', 'Daily lessons')],
           ['p1Talk', 'headset', t('Hadal & Dhegeysi', 'Speaking & listening'), t('Wada hadal ku tababar', 'Practise conversation')],
@@ -161,8 +172,10 @@
         ].map(function (x) { return '<button type="button" class="p1-tile" id="' + x[0] + '">' + art(x[1], 'p1-tile-art') + '<span class="p1-tile-t"><b>' + x[2] + '</b><small>' + x[3] + '</small></span>' + icon('chevron') + '</button>'; }).join('') + '</div>'
       + '<nav class="p1-strip" aria-label="' + t('Xiriirro degdeg ah', 'Quick links') + '"><button type="button" id="p1Watch">' + icon('video') + t('Muuqaallo', 'Videos') + '</button><button type="button" id="p1Dict">' + icon('az') + t('Qaamuus', 'Dictionary') + '</button><button type="button" id="p1Tutor">' + icon('sparkle') + t('Macallinka AI', 'AI tutor') + '</button></nav></div>';
     var on = function (id, fn) { document.getElementById(id).onclick = fn; };
+    on('p1Next', function () { openLesson(lesson.n); });
     on('p1Today', function () { openCit('session'); });
-    app.querySelectorAll('[data-czgo]').forEach(function (b) { b.onclick = function () { openCit(b.dataset.czgo); }; });
+    var stepGo = { learn: function () { openLesson(lesson.n); }, review: function () { go('review'); }, check: function () { openStageCheck(lesson); } };
+    app.querySelectorAll('[data-step]').forEach(function (b) { b.onclick = stepGo[b.dataset.step]; });
     on('academyContinue', function () { openLesson(lesson.n); });
     on('p1Talk', function () { go('practice'); });
     on('p1Forms', function () { acadTab = 'forms'; go('acad'); });
@@ -210,6 +223,12 @@
       + '<p class="dictionary-part">' + esc(first.part || '') + '</p><p class="dictionary-definition" lang="en">' + esc(first.text) + '</p>' + (first.example ? '<blockquote lang="en">' + esc(first.example) + '</blockquote>' : '')
       + (definitions.length > 1 ? '<details class="simple-details"><summary>' + t('Macnayaal kale', 'More meanings') + '</summary><ol>' + definitions.slice(1, 12).map(function (d) { return '<li lang="en">' + esc(d.text) + (d.example ? '<p class="muted">' + esc(d.example) + '</p>' : '') + '</li>'; }).join('') + '</ol></details>' : '') + attribution(e) + '</article>';
   }
+  // a local dictionary word in the same entry layout as a live definition
+  function localEntryHTML(e) {
+    return '<article class="live-entry local-entry"><div class="dictionary-entry-head"><div><h2 lang="en">' + esc(e.en) + '</h2>' + (e.lesson ? '<p class="phonetic">' + t('Casharka ', 'Lesson ') + e.lesson + '</p>' : '') + '</div><div class="dictionary-actions">' + saveButton(e.en) + listenButton(e.en) + '</div></div>'
+      + '<p class="dictionary-translation" lang="so">' + esc(e.so) + '</p>'
+      + (e.exEn ? '<blockquote lang="en">' + esc(e.exEn) + (e.exSo ? '<br><span class="muted" lang="so">' + esc(e.exSo) + '</span>' : '') + '</blockquote>' : '') + '</article>';
+  }
   function courseHTML(entries) {
     return '<div class="dictionary-course-list">' + entries.slice(0, 8).map(function (e) {
       return '<div class="dictionary-course-row"><button type="button" class="dictionary-course-word" data-define="' + esc(e.en) + '"><strong lang="en">' + esc(e.en) + '</strong><span lang="so">' + esc(e.so) + '</span></button>' + listenButton(e.en) + saveButton(e.en) + '</div>';
@@ -230,6 +249,10 @@
     var hits = localHits();
     if (!norm(query)) box.innerHTML = discoverHTML();
     else if (loading) box.innerHTML = '<p class="dictionary-status" role="status">' + t('Raadin…', 'Looking up…') + '</p>';
+    else if (live && live.status === 'local') {
+      var exact = hits.find(function (e) { return norm(e.en) === norm(query) || norm(e.so) === norm(query); });
+      box.innerHTML = (exact ? localEntryHTML(exact) : '') + courseHTML(exact ? hits.filter(function (e) { return e !== exact; }) : hits);
+    }
     else if (live && live.status === 'success') {
       var primary = live.entries.find(function (e) { return e.language === 'so' && norm(e.word) === norm(query); }) || live.entries[0];
       box.innerHTML = (live.cached ? '<p class="dictionary-status" role="status">' + t('Qeexid kaydsan', 'Saved definition · offline') + '</p>' : '') + definitionHTML(primary)
@@ -254,13 +277,15 @@
       save(); updateSaveButtons(); var status = document.getElementById('dictionarySaveStatus'); if (status) status.textContent = t('Kaydka waa la beddelay.', 'Saved words updated.'); if (view === 'profile' && profilePage === 'saved') renderProfile();
     }; });
     root.querySelectorAll('[data-audio-url]').forEach(function (b) { b.onclick = function () {
-      try { if (window.__dictionaryAudio) window.__dictionaryAudio.pause(); stopRecorded(); var a = new Audio(b.dataset.audioUrl); window.__dictionaryAudio = a; a.play().catch(function () { speak(b.dataset.audioWord, false, b); }); }
+      try { if (typeof stopAllAudio === 'function') stopAllAudio(); else { if (window.__dictionaryAudio) window.__dictionaryAudio.pause(); stopRecorded(); } var a = new Audio(b.dataset.audioUrl); window.__dictionaryAudio = a; a.play().catch(function () { speak(b.dataset.audioWord, false, b); }); }
       catch (_) { speak(b.dataset.audioWord, false, b); }
     }; });
   }
   async function searchLive() {
     var token = ++sequence; if (request) request.abort();
     var word = query.trim(); if (!word) { loading = false; live = null; paintDictionary(); return; }
+    // the academy's own dictionary first, shown at once; the external dictionary only when there is no local hit
+    if (localHits().length) { loading = false; live = { status: 'local', entries: [] }; request = null; paintDictionary(); return; }
     var match = dictUnified().find(function (e) { return norm(e.so) === norm(word); });
     loading = true; live = null; request = new AbortController(); paintDictionary();
     var results = await Promise.all([AcademyDictionary.lookup(match ? match.en : word, { signal: request.signal }), AcademyDictionary.lookupSomali(word, { signal: request.signal })]);
@@ -360,6 +385,9 @@
     }
   };
   render = function () {
+    // one sound at a time: a new screen (view, lesson step or question) cancels everything playing or pending
+    var screenKey = view + (view === 'lesson' && typeof cur !== 'undefined' && cur ? '|' + cur.n + '|' + step + '|' + qIdx + '|' + exIdx : '');
+    if (render._ak !== screenKey) { render._ak = screenKey; if (typeof stopAllAudio === 'function') stopAllAudio(); }
     if (window.__dictionaryAudio) window.__dictionaryAudio.pause();
     if (view !== 'dict') { sequence++; if (request) request.abort(); loading = false; }
     if (ROOT && profileId !== ROOT.activeId) { profileId = ROOT.activeId; profilePage = ''; unit = null; }

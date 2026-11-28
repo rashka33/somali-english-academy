@@ -587,11 +587,16 @@ function buildC(){
  }}
  LESSONS.sort(function(a,b){return a.n-b.n});
 }
+// A check never asks the same thing twice (owner, Nov 28): items are keyed by the answer they test, duplicates dropped, and the check topped up from the lesson's other exercises in a fixed order.
+function quizKey(q){return norm(String(q.ans||"")).replace(/[.,!?;:]/g,"")}
+function quizUnique(cands,max){var seen={},out=[];for(var i=0;i<cands.length&&out.length<max;i++){var q=cands[i];if(!q)continue;var k=quizKey(q);if(seen[k])continue;seen[k]=1;out.push(q)}return out}
 function quizList(les){
- if(les.n===250||les.n===400||les.n===600||les.n===800||les.n===1000){var out=[];var offs=[3,0,5,1,4,2];for(var i=0;i<offs.length&&out.length<20;i++){exercisesFor(les,true,offs[i]).forEach(function(q){if(out.length<20)out.push(q)})}return out.slice(0,20)}
- return exercisesFor(les,true,3);
+ var big=(les.n===250||les.n===400||les.n===600||les.n===800||les.n===1000),c=[],offs=big?[3,0,5,1,4,2]:[3,0,1,2,4,5,6];
+ for(var x=0;big&&x<les.vocab.length;x++)if(offs.indexOf(x)<0)offs.push(x);  // assessments draw on every lesson word
+ offs.forEach(function(o,i){c=c.concat(exercisesFor(les,true,o));if(i===0||big)c=c.concat(exercisesFor(les,false,o).slice(5))});
+ return quizUnique(c,big?20:5);
 }
-function quizTotal(les){return les&&(les.n===250||les.n===400||les.n===600||les.n===800||les.n===1000)?20:5}
+function quizTotal(les){return les?quizList(les).length:5}
 function mkHint(frame,text,ans){
  if(text==null)text="";
  text=String(text).trim();

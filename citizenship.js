@@ -123,7 +123,7 @@
   window.__CZ = { READ: READ, WRITE: WRITE, GL: GL, N4: N4ALL, chips: chips };
   function back(label, fn) { return '<button type="button" class="simple-back" id="czBack">' + ic('back') + esc(label || T('Jinsiyadda', 'Citizenship')) + '</button>'; }
   function wireBack(fn) { var b = document.getElementById('czBack'); if (b) b.onclick = fn || function () { C.route = 'hub'; paint(); }; }
-  function go(route) { C.route = route; C.show = false; paint(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+  function go(route) { if (typeof stopAllAudio === 'function') stopAllAudio(); C.route = route; C.show = false; paint(); window.scrollTo({ top: 0, behavior: 'instant' }); }
   function bar(done, total, label) { return '<div class="progress cz-bar" role="progressbar" aria-label="' + esc(label || '') + '" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '"><i style="width:' + (total ? Math.round(done / total * 100) : 0) + '%"></i></div>'; }
   function changesHTML(q, mv) {
     return q.changes ? '<p class="cz-check">' + ic('refresh') + '<span>' + T('Jawaabtani way is beddeli kartaa. Hubi jawaabta hadda ka hor wareysigaaga: ', 'This answer can change. Check the current answer before your interview: ') + '<a href="' + UPDATES + '" target="_blank" rel="noopener noreferrer">uscis.gov/citizenship/testupdates</a></span></p>' + (mineDef(q) ? '<p><button type="button" class="simple-text-button" data-mine="1">' + ic('pen') + (mv ? T('Beddel jawaabtayda', 'Change my answer') : T('Halkan ku qor jawaabtaada si aad u xusuusato', 'Write your own answer here so you remember it')) + '</button></p>' : '') : '';

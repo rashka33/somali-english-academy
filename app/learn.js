@@ -151,7 +151,7 @@ function voiceLeadHTML(text){return '<button type="button" class="voice-lead" da
 function waveHTML(){return '<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>'}
 function speakBtn(text,slow){return '<button type="button" class="iconbtn voice-btn" data-speak="'+esc(text)+'" data-slow="'+(slow?1:0)+'" aria-label="'+lng('Dhegeyso','Listen')+'">'+waveHTML()+'</button>'}
 function audioBtn(text,slow){return '<button type="button" class="audio-btn'+(slow?' is-slow':'')+'" data-speak="'+esc(text)+'" data-slow="'+(slow?1:0)+'">'+(slow?uiIcon("slow"):waveHTML())+'<span class="spin" aria-hidden="true"></span><span class="audio-label">'+(slow?lng('Tartiib dhegeyso','Slow'):lng('Dhegeyso','Listen'))+'</span></button>'}
-function audioPlaying(){try{if(typeof _mediaEl!=="undefined"&&_mediaEl&&!_mediaEl.paused&&_mediaEl.currentTime>0)return true}catch(e){}try{if(typeof _audioCurrent!=="undefined"&&_audioCurrent)return true}catch(e){}try{if(window.speechSynthesis&&speechSynthesis.speaking)return true}catch(e){}return false}
+function audioPlaying(){try{if(typeof _mediaEl!=="undefined"&&_mediaEl&&!_mediaEl.paused&&_mediaEl.currentTime>0)return true}catch(e){}try{if(typeof _audioCurrent!=="undefined"&&_audioCurrent)return true}catch(e){}return false}
 function watchAudio(b){
  if(!b.classList.contains("audio-btn")&&!b.classList.contains("voice-lead"))return;
  b.classList.add("is-loading");b.classList.remove("is-playing");b.setAttribute("aria-busy","true");var t0=Date.now();
@@ -222,7 +222,7 @@ function exerciseHTML(ex,idx,total,kind){
  if(ex.type==="translate"&&ex.targetEn)h+='<div class="picprompt"><p class="u-mt-0 u-mb-2 small muted">'+lng('Eraygan Af-Soomaali ku qor','Write this word in Somali:')+'</p><div class="u-row u-a-center u-j-center u-wrap"><span class="u-t-xl u-bold" lang="en">'+esc(ex.targetEn)+'</span>'+audioBtn(ex.targetEn)+visHTML(ex.targetEn)+'</div></div>';
  if(ex.type==="translate2"&&ex.targetSo)h+='<div class="picprompt"><p class="u-mt-0 u-mb-2 small muted">'+lng('Eraygan Ingiriisi ku qor','Write this in English:')+'</p><div class="u-t-xl u-bold" lang="so">'+esc(ex.targetSo)+'</div></div>';
  if(ex.type==="dictation")h+=listenBtnsHTML(ex.speak);
- if(ex.type==="piclisten")h+='<p class="u-ta-center small muted">'+lng('Dhegeyso erayga, kadib taabo sawirka saxda ah.','Listen to the word, then tap the correct picture.')+'</p>'+listenBtnsHTML(ex.speak);
+ if(ex.type==="piclisten")h+='<p class="u-ta-center small muted">'+lng('Dhegeyso erayga, kadib taabo sawirka saxda ah.','Listen to the word, then tap the correct picture.')+'</p><div class="audio-row u-mt-3 u-mb-3">'+audioBtn(ex.speak)+audioBtn(ex.speak,true)+'</div>';
  if(ex.type==="picword")h+='<div class="picprompt">'+visHTML(ex.picFor)+'<p class="u-mt-1 u-mb-0 small muted">'+lng('Sawirka eeg — erayga saxda ah dooro.','Look at the picture — choose the correct word.')+'</p></div>';
  if(ex.type==="order"){h+='<div class="wordchips" id="chips">'+ex.words.map(function(w){return '<button class="chipbtn" data-chip="'+esc(w)+'">'+esc(w)+'</button>'}).join("")+'</div><p><strong>Jumladdaada:</strong> <span id="built"></span></p><button class="btn secondary" id="clearBuilt">Tirtir</button> <button class="btn" id="checkEx">Hubi</button>'}
  else if(ex.opts&&ex.type==="piclisten"){h+='<div class="opts">'+ex.opts.map(function(o){return '<div class="optrow"><button class="opt picopt" data-opt="'+esc(o)+'" aria-label="'+esc(o)+'">'+visHTML(o)+'</button>'+audioBtn(o)+'</div>'}).join("")+'</div>'}
@@ -296,7 +296,7 @@ function gradeCurrent(val,btn){
  function finish(okFinal,revealed){
   exDone=true;
   try{if(!repeatMode&&typeof setLog!=="undefined")setLog.push({kind:step===8?"ex":"quiz",first:!!(okFinal&&exAttempts===0),second:!!(okFinal&&exAttempts>0),ok:!!okFinal,q:ex.q,ans:ex.ans,why:ex.why||""})}catch(e){}
-  if(hintUsed&&okFinal&&!repeatMode&&cur&&cur.n<=HINTS_UP_TO)hintQueue.push(ex);
+  if(hintUsed&&okFinal&&!repeatMode&&step===8&&cur&&cur.n<=HINTS_UP_TO)hintQueue.push(ex);
   if(btn){app.querySelectorAll("[data-opt]").forEach(function(b){if(norm(b.dataset.opt)===norm(ex.ans))b.classList.add("correct")})}
   if(okFinal){fb.innerHTML='<div class="feedback good"><strong>'+uiIcon("check")+' Sax! Correct!</strong>'+(exAttempts>0?'<br><span>Waad saxday isku-dayga '+(exAttempts+1)+lng('-aad — sidaas ayaa wax loo bartaa!','You got it on try')+' '+(exAttempts+1)+' — that is how learning works!</span>':"")+'<br>'+esc(ex.why||"")+picFb+'<br><button class="u-mt-3 btn" id="exNext">'+lng('Sii wad','Continue →')+'</button></div>'}
   else{var ew=explainWrong(ex,val);fb.innerHTML='<div class="feedback bad"><strong>'+uiIcon("close")+' Ma saxna. Not quite.</strong><br><strong>'+lng('Jawaabta saxda ah','Correct answer:')+'</strong> '+esc(ex.ans)+picFb+'<br><strong>Sababta / Why (Soomaali):</strong> '+esc(ew.so)+'<br><strong>'+esc(ew.en)+'</strong><br><span class="small">'+lng('Jawaabtan dib ayaad ugu soo noqon doontaa Dib-u-eegistaada.','You will meet this answer again in your Review.')+'</span><br><button class="u-mt-3 btn" id="exNext">'+lng('Waan fahmay, sii wad','I understand, continue →')+'</button></div>'}
@@ -372,12 +372,17 @@ function coachHTML(t){
  return '<div class="feedback bad"><strong>Baro oo hagaaji / Learn &amp; fix ('+iss.length+'):</strong>'+iss.map(function(i){return '<p>• <strong>'+esc(i.en)+'</strong><br><span>'+esc(i.so)+'</span>'+(i.fix?' <em>'+esc(i.fix)+'</em>':"")+'</p>'}).join("")+'<p class="small">Tallaabada xigta: adigu hagaaji qoraalkaaga, kadib mar kale “Hubi” taabo. Hagaajintu waa meesha waxbarashadu ka dhacdo.</p></div>';
 }
 function renderReview(){
- var due=dueCards();
+ rvAnyway=false;var due=dueCards();
  var h='<h1>'+uiIcon("repeat")+' '+lng('Dib-u-eegis','Review')+'</h1><p class="muted">Dib-u-eegista waqtiga kala fog (spaced repetition) waxay erayada u gudbisaa xusuusta dheer. Kaar kasta: ka fikir jawaabta, kadib muuji, kadib qiimee.</p>'+((S.mistakes||[]).length?'<div class="u-mb-4 card"><h2>'+uiIcon("tools")+' '+lng('Sax khaladaadkayga','Fix my mistakes')+'</h2><p><strong>'+S.mistakes.length+' '+lng('khalad oo furan','open mistakes')+'</strong> '+lng('— waxay baxaan marka si sax ah looga jawaabo 2 maalmood oo kala duwan.','They clear when answered correctly on 2 different days.')+'</p><button class="btn amber" id="rvFix">'+lng('Bilow hagaajinta','Start fixing')+'</button></div>':"");
  if(!S.srs.length){var rvN=1;while(rvN<LESSONS.length&&S.completed["L"+rvN])rvN++;h+='<div class="card empty-state">'+uiIcon("repeat")+'<h2>'+lng('Wali kaarar ma jiraan','No words to review yet')+'</h2><p>'+lng('Cashir dhammee si kaarar erayo ah loo sameeyo.','Finish Lesson '+rvN+' and its words will appear here for review.')+'</p><button class="btn" id="rvGo" data-n="'+rvN+'">'+lng('Bilow Casharka '+rvN,'Start Lesson '+rvN)+'</button></div>'}
- else if(!due.length)h+='<div class="card empty-state">'+uiIcon("check")+'<h2>'+lng('Ma jiraan wax maanta ku sugaya','Nothing to review today')+'</h2><p>'+lng(S.srs.length+' kaar baad haysataa, dhammaan waa jadwalaysan yihiin. Berri soo noqo!','You have '+S.srs.length+' cards, all scheduled for later days. The next ones are due tomorrow or after.')+'</p></div>';
+ else if(!due.length)h+='<div class="card empty-state" id="rvEmpty">'+uiIcon("check")+'<h2>'+lng('Ma jiraan wax maanta ku sugaya','Nothing to review today')+'</h2><p>'+lng(S.srs.length+' kaar baad haysataa, dhammaan waa jadwalaysan yihiin. Berri soo noqo!','You have '+S.srs.length+' cards, all scheduled for later days. The next ones are due tomorrow or after.')+'</p><button class="btn" id="rvAnyway">'+lng('Ku celceli erayada','Review your words')+'</button></div>';
  else{h+='<div class="card"><p class="pill">'+lng(due.length+' kaar baa ku sugaya',due.length+' cards to review')+'</p><div id="srsBox"></div></div>'}
- app.innerHTML=h;var g=document.getElementById("rvGo");if(g)g.addEventListener("click",function(){openLesson(+g.dataset.n||1)});var rf=document.getElementById("rvFix");if(rf)rf.addEventListener("click",function(){startMistakeSession()});
+ app.innerHTML=h;
+ var ra=document.getElementById("rvAnyway");if(ra)ra.addEventListener("click",function(){
+  // the learner's existing cards, soonest-due first, in the same card player
+  var list=S.srs.slice().sort(function(a,b){return a.due-b.due}).slice(0,20);rvAnyway=true;
+  document.getElementById("rvEmpty").outerHTML='<div class="card"><p class="pill">'+list.length+' / '+S.srs.length+'</p><div id="srsBox"></div></div>';showCard(list,0)});
+ var g=document.getElementById("rvGo");if(g)g.addEventListener("click",function(){openLesson(+g.dataset.n||1)});var rf=document.getElementById("rvFix");if(rf)rf.addEventListener("click",function(){startMistakeSession()});
  if(due.length)showCard(due,0);
 }
 function showCard(due,i){
@@ -557,7 +562,7 @@ function renderProfile(){
  '<label>'+lng('Hadafka ugu weyn','Main goal')+'</label><select id="pfMainGoal">'+Object.keys(GOALS).map(function(k){return '<option value="'+k+'" '+(S.profile.mainGoal===k?"selected":"")+'>'+esc(GOALS[k][0])+' — '+esc(GOALS[k][1])+'</option>'}).join("")+'</select>'+
  '<label>Hadaf maalintii (cashirro) / Daily goal (lessons)</label><select id="pfGoal"><option value="1" '+(S.profile.goal===1?"selected":"")+'>1</option><option value="2" '+(S.profile.goal===2?"selected":"")+'>2</option><option value="3" '+(S.profile.goal===3?"selected":"")+'>3</option></select>'+
  '<label>'+lng('Waqtiga barashada maalintii','Daily study time')+'</label><select id="pfMinutes">'+[5,10,20,30].map(function(m){return '<option value="'+m+'" '+((S.profile.studyMinutes||10)===m?"selected":"")+'>'+m+' '+lng('daqiiqo','minutes')+'</option>'}).join("")+'</select>'+
- '<label>'+lng('Codka aad doorbidayso','Preferred voice')+'</label><select id="pfVoice">'+voiceOptions(S.profile.voiceURI||"")+'</select>'+
+ '<label hidden>'+lng('Codka aad doorbidayso','Preferred voice')+'</label><select id="pfVoice" hidden>'+voiceOptions(S.profile.voiceURI||"")+'</select>'+
  '<label>'+lng('Xawaaraha codka','Voice speed')+'</label><select id="pfSpeed"><option value="slow" '+(S.profile.voiceSpeed==="slow"?"selected":"")+'>'+lng('Tartii','Slow')+'</option><option value="normal" '+(S.profile.voiceSpeed!=="slow"?"selected":"")+'>'+lng('Caadi','Normal')+'</option></select>'+
  '<label>'+lng('Asalka akhriskaaga','Reading background')+'</label><select id="pfLit">'+Object.keys(LITERACY).map(function(k){return '<option value="'+k+'" '+(S.profile.literacy===k?"selected":"")+'>'+esc(LITERACY[k][0])+' — '+esc(LITERACY[k][1])+'</option>'}).join("")+'</select>'+
  '<label>'+lng('Midabka astaanta','Avatar color')+'</label><div class="u-row u-wrap">'+avColors.map(function(c){return '<button class="swatch '+((S.profile.avatarColor||"#0e7c66")===c?"sel":"")+'" data-avc="'+c+'" style="background:'+c+'" aria-label="Midab / Color '+c+'"></button>'}).join("")+'</div>'+
