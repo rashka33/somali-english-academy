@@ -1,0 +1,70 @@
+{
+ "3-dictionary dictionary 390": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "dict"
+  }
+ },
+ "3-dictionary dictionary_search 390": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "dict"
+  }
+ },
+ "3-dictionary dictionary_entry 390": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "dict"
+  }
+ },
+ "pageErrors 390": {
+  "pass": true,
+  "detail": []
+ },
+ "3-dictionary dictionary 1280": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "dict"
+  }
+ },
+ "3-dictionary dictionary_search 1280": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "dict"
+  }
+ },
+ "3-dictionary dictionary_entry 1280": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "dict"
+  }
+ },
+ "pageErrors 1280": {
+  "pass": true,
+  "detail": []
+ }
+}

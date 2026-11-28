@@ -69,3 +69,14 @@ Each value was checked first:
 - **Harness:** `p2_shots` now seeds three due flashcards in the same `{en, so, box, due}` shape the lessons write, and scrolls the answer into view for the answer shot.
 - **Gate:** suite 14/14 · p1_checks 109/109 · p2_shots 8/8.
 - **Screenshots:** `reports/phase2/2-review/` (review_empty, review_card, review_answer).
+
+## Section 3: Dictionary (Qaamuus) ✅
+
+- **Search:** the search bar is a white 20 px card that turns teal when it has focus. "Raadi" is a 44 px teal button.
+- **Clear button:** the browser's own blue clear "×" is replaced with a teal one. It is the same native control, restyled.
+- **Tiles:** the course-word tiles ("Erayada casharrada") are 20 px cards with the Phase 1 shadow and 750-weight words.
+- **Results:** search results sit together in one white card, divided by lines.
+- **Icons:** the listen and save icon buttons are teal across the app, with a pale-teal hover.
+- **Definition view:** the full definition is a white card with the Somali translation in teal.
+- **Gate:** suite 14/14 · p1_checks 109/109 · p2_shots 8/8.
+- **Screenshots:** `reports/phase2/3-dictionary/` (dictionary, dictionary_search, dictionary_entry).
