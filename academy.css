@@ -1818,3 +1818,17 @@ body.p1-focus #app{max-width:640px;margin:0 auto;padding-top:max(16px,env(safe-a
 #app .simple-profile-rows>.simple-foot{margin:0 -16px;padding:16px;border-top:1px solid var(--line)}
 #app .simple-toggle,#app .simple-options button{min-height:56px;border-radius:14px}
 #app .about-ded{border-radius:var(--p1-r);box-shadow:var(--p1-shadow)}
+
+/* 5. Forms — and the shared Dugsiyo tab chips + list rows (GED uses them too) */
+#app .chipbtn{min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:600;box-shadow:none}
+#app .chipbtn:hover{border-color:var(--p1-teal);background:var(--surface)}
+#app .chipbtn.sel,#app .chipbtn[aria-pressed="true"]{background:var(--p1-teal);border-color:var(--p1-teal);color:#fff}
+#app .chipbtn.sel .ui-ic{color:#fff}
+#app .lessonrow{min-height:72px;padding:14px 16px;gap:14px;border:1px solid var(--line);border-radius:var(--p1-r);background:var(--surface);box-shadow:var(--p1-shadow)}
+#app .lessonrow:hover{border-color:var(--p1-teal);background:var(--surface)}
+#app .lessonrow .num{display:inline-flex;align-items:center;justify-content:center;flex:0 0 48px;width:48px;height:48px;border-radius:14px;background:var(--accent-soft);color:var(--p1-teal);border:0}
+#app .lessonrow>.ui-ic:last-child,#app .lessonrow>svg:last-child{color:var(--p1-teal)}
+#app .card.u-bg-soft{background:var(--accent-soft);border-color:transparent}
+#app .card input[type=text],#app .card input:not([type]),#app .card input[type=email],#app .card input[type=tel]{min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface)}
+#app .card input:focus{outline:3px solid color-mix(in srgb,var(--p1-teal) 30%,transparent);outline-offset:1px;border-color:var(--p1-teal)}
+#formBack{border-radius:999px}

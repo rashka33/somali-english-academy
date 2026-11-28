@@ -102,3 +102,17 @@ Each value was checked first:
 - **Found, not fixed — About page body:** `renderAbout()` looks for `#aboutContent` in `about.html`, but `about.html` has no element with that id. So the in-app About screen always shows only the dedication and the "needs internet" line, even when online. This is already the case on live. It's a behaviour fix rather than a skin change, so I've left it for your call (a one-line fix).
 - **Gate:** suite 14/14 · p1_checks 109/109 · p2_shots 8/8.
 - **Screenshots:** `reports/phase2/4-more-profile-about/` (more, profile, about).
+
+## Section 5: Forms ✅
+
+- **Shared tabs and rows:** this section restyles the shared Dugsiyo tab chips and list rows. GED (Section 6) inherits them.
+  - The active tab chip is teal (it was black); the other chips are white 44 px pills.
+  - Each form is a white 20 px card row with a 48 px pale-teal icon tile and a teal play arrow.
+- **Inside a form:**
+  - the fictional sample card (`.card.u-bg-soft`) is pale teal;
+  - fields are 52 px, with 14 px corners and a teal focus ring;
+  - "← Foomamka" is an outlined pill.
+- **Unchanged:** the "Practice only" safety text, the field hints and the checking behaviour.
+- **Harness:** adds two screens, an opened form and its fields, and returns to the form list first when a form is already open.
+- **Gate:** suite 14/14 · p1_checks 109/109 · p2_shots 8/8.
+- **Screenshots:** `reports/phase2/5-forms/` (forms, form_open, form_fields).

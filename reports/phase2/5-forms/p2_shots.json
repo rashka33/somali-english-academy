@@ -1,0 +1,70 @@
+{
+ "5-forms forms 390": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "acad"
+  }
+ },
+ "5-forms form_open 390": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "acad"
+  }
+ },
+ "5-forms form_fields 390": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "acad"
+  }
+ },
+ "pageErrors 390": {
+  "pass": true,
+  "detail": []
+ },
+ "5-forms forms 1280": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "acad"
+  }
+ },
+ "5-forms form_open 1280": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "acad"
+  }
+ },
+ "5-forms form_fields 1280": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "acad"
+  }
+ },
+ "pageErrors 1280": {
+  "pass": true,
+  "detail": []
+ }
+}
