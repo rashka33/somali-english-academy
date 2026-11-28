@@ -239,7 +239,7 @@ Every other Somali string in Phase 2 already existed.
  academy-ui.js    |   6 ++-   flag icon registered early; Appearance page without theme choices
  academy.css      | 158 ++++    Phase 2 skin (shared parts + sections 1–7) and the listen-mode styles
  academy.html     |   5 +-    light from first paint (data-theme, color-scheme), paper theme-color
- app/core.js      |  34 +++--  applyPrefs lives in learn.js; core: strict-player sequence options (onDone/tail/keepPlaying)
+ app/core.js      |  34 +++--  strict-player sequence options (onDone / tail / keepPlaying)
  app/design.js    |   2 +-    legacy theme picker hidden
  app/learn.js     |   4 +-    applyPrefs always light; legacy theme select hidden
  citizenship.js   | 110 +++-- listen-only mode replaces the device-voice loop; hub entry
