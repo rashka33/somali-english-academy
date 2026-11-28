@@ -5,9 +5,12 @@ const { chromium } = require('playwright'); const fs = require('fs'), path = req
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const [out, port = '8780', only = 'all'] = process.argv.slice(2);
 const cit = r => `window.__czRoute = ${JSON.stringify(r)}; window.__seaGo("cit")`;
+// three due flashcards (same {en, so, box, due} shape the lessons write)
+const SRS = "S.srs = [['water','biyo'],['thank you','mahadsanid'],['house','guri']].map(w => ({ en: w[0], so: w[1], box: 0, due: 0 })); ";
 const SECTIONS = {
   '1-lessons': [['lessons', "window.__seaGo('simpleLessons')"], ['lesson', 'openLesson(4)'], ['lesson_mid', 'openLesson(4)', '#lesNav .btn:not(.secondary), .lesnav .btn:not(.secondary)']],
-  '2-review': [['review', "window.__seaGo('review')"]],
+  '2-review': [['review_empty', "S.srs = []; window.__seaGo('review')"],
+    ['review_card', SRS + "window.__seaGo('review')"], ['review_answer', SRS + "window.__seaGo('review')", '#showAns', null, '#ansBox']],
   '3-dictionary': [['dictionary', "window.__seaGo('dict')"], ['dictionary_search', "window.__seaGo('dict')", null, async p => { await p.fill('#dictionaryQuery', 'water'); await sleep(600); }]],
   '4-more-profile-about': [['more', "window.__seaGo('more')"], ['profile', "window.__seaGo('profile')"], ['about', "window.__seaGo('about')"]],
   '5-forms': [['forms', "acadTab='forms'; window.__seaGo('acad')"]],
@@ -31,14 +34,14 @@ const SECTIONS = {
     await p.reload(); await sleep(1500);
     for (const [sec, screens] of Object.entries(SECTIONS)) {
       if (only !== 'all' && only !== sec) continue;
-      for (const [name, nav, click, after] of screens) {
+      for (const [name, nav, click, after, focus] of screens) {
         const id = sec + ' ' + name + ' ' + w;
         try {
           await p.evaluate(() => { window.__seaGo('home'); }); await sleep(250);
           await p.evaluate(nav); await sleep(1300);
           if (click) { for (let i = 0; i < 3; i++) { const btn = p.locator(click).first(); if (await btn.count() && await btn.isVisible()) { await btn.click().catch(() => {}); await sleep(450); } } }
           if (after) await after(p);
-          await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await sleep(300);
+          await p.evaluate(f => { const e = f && document.querySelector(f); if (e) e.scrollIntoView({ block: 'center', behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' }); }, focus || null); await sleep(300);
           const look = await p.evaluate(() => {
             const lum = c => { const m = c.match(/[\d.]+/g); if (!m || (m[3] !== undefined && +m[3] < .5)) return null; const [r, g, b] = m.slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
             const big = [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width * r.height > innerWidth * innerHeight * 0.25 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; })

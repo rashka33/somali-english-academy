@@ -1,0 +1,70 @@
+{
+ "2-review review_empty 390": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "review"
+  }
+ },
+ "2-review review_card 390": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "review"
+  }
+ },
+ "2-review review_answer 390": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "review"
+  }
+ },
+ "pageErrors 390": {
+  "pass": true,
+  "detail": []
+ },
+ "2-review review_empty 1280": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "review"
+  }
+ },
+ "2-review review_card 1280": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "review"
+  }
+ },
+ "2-review review_answer 1280": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "review"
+  }
+ },
+ "pageErrors 1280": {
+  "pass": true,
+  "detail": []
+ }
+}

@@ -58,3 +58,14 @@ Each value was checked first:
   - the bottom bar (Dib / Qayb n / Sii wad) is a white 20 px card with the new buttons.
 - **Gate:** suite 14/14 · p1_checks 109/109 · p2_shots 8/8.
 - **Screenshots:** `reports/phase2/1-lessons/` (lessons, lesson, lesson_mid; phone + wide; device dark).
+
+## Section 2: Review (Ku celceli) + flashcards ✅
+
+- **Ratings:** "Ma aqaan" (`.btn.amber`) is now outlined, so the screen has one primary rating ("Waan aqaanaa") and two outlined ones. All three sit in an even row on phones and stack below 360 px.
+- **Card:** the card count is a pale-teal chip, and the prompt word is set at 36 px, weight 750.
+- **"Muuji jawaabta":** a solid pale-teal reveal card (96 px), like Phase 1.
+- **Answer:** sits in a pale-teal card with a 32 px answer; the key explaining the ratings is now small text.
+- **Unchanged:** the empty states ("Wali kaarar ma jiraan" and "Ma jiraan wax maanta ku sugaya") just pick up the shared card and button skin.
+- **Harness:** `p2_shots` now seeds three due flashcards in the same `{en, so, box, due}` shape the lessons write, and scrolls the answer into view for the answer shot.
+- **Gate:** suite 14/14 · p1_checks 109/109 · p2_shots 8/8.
+- **Screenshots:** `reports/phase2/2-review/` (review_empty, review_card, review_answer).

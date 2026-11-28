@@ -1767,3 +1767,19 @@ body.p1-focus #app{max-width:640px;margin:0 auto;padding-top:max(16px,env(safe-a
 #app .les-track{margin-top:12px}
 #app .stepbar span.on{background:var(--accent-soft);color:var(--p1-deep);font-weight:700}
 .lesnav-in,body .lesnav .lesnav-in,body.inLesson .lesnav .lesnav-in{border:1px solid var(--line);border-radius:var(--p1-r);background:var(--surface);box-shadow:var(--p1-shadow)}
+
+/* 2. Review + flashcards: one primary rating ("Waan aqaanaa"), the others outlined, Phase 1 reveal + answer cards */
+#app .btn.amber{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:none}
+#app .btn.amber:hover{background:var(--accent-soft);border-color:var(--p1-teal)}
+#app .card>.pill{background:var(--accent-soft);color:var(--p1-deep);font-weight:700;border:0}
+#srsBox{display:flex;flex-direction:column;gap:12px}
+#srsBox>h2{margin:4px 0;font-size:2.25rem!important;font-weight:750;letter-spacing:-.02em;line-height:1.1}
+#srsBox #showAns{width:100%;min-height:96px;border:0;border-radius:var(--p1-r);background:var(--accent-soft);color:var(--p1-deep);font-size:1.125rem;box-shadow:var(--p1-shadow)}
+#srsBox #showAns:hover{background:color-mix(in srgb,var(--accent-soft) 92%,var(--p1-teal))}
+#ansBox:not(:empty){display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:var(--p1-r);background:var(--accent-soft)}
+#ansBox>p{margin:0}
+#ansBox .u-t-lg strong{font-size:2rem;font-weight:750;letter-spacing:-.02em}
+#ansBox .u-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#ansBox .u-row .btn{width:100%;margin:0;padding:0 6px;font-size:.9375rem}
+@media (max-width:359px){#ansBox .u-row{grid-template-columns:1fr}}
+#ansBox>p.small{font-size:.8125rem;line-height:1.5}
