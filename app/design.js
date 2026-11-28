@@ -130,7 +130,7 @@ function fScrVoice(){
  +'<div class="card"><label for="fVoice">'+lng('Codka aad doorbidayso','Preferred voice')+'</label><select id="fVoice">'+voiceOptions(S.profile.voiceURI||"")+'</select>'
  +'<p class="u-mt-3 small">'+uiIcon("mute")+' '+SND_SO+'<br><span lang="en">'+SND_EN+'</span></p>'
  +'<label>'+lng('Xawaaraha codka','Voice speed')+'</label><div class="u-row u-wrap">'+chips("fspeed",[["slow","🐢 Tartii / Slow"],["normal","▶ Caadi / Normal"]],S.profile.voiceSpeed||"normal")+'</div>'
- +'<label>'+lng('Muuqaalka','Theme')+'</label><div class="u-row u-wrap">'+chips("ftheme",[["system","Nidaamka / System"],["light","Iftiin / Light"],["dark","Madow / Dark"]],th)+'</div>'
+ +'<label hidden>'+lng('Muuqaalka','Theme')+'</label><div class="u-row u-wrap" hidden>'+chips("ftheme",[["system","Nidaamka / System"],["light","Iftiin / Light"],["dark","Madow / Dark"]],th)+'</div>'
  +'<label>'+lng('Qoraal weyn','Large text')+'</label><div class="u-row u-wrap">'+chips("flarge",[["0","Caadi / Normal"],["1","Weyn / Large"]],S.profile.largeText?"1":"0")+'</div>'
  +'<label>Qaabka Ingiriisi-keliya / English-only (immersion)</label><div class="u-row u-wrap">'+chips("fimm",[["0","Soomaali waa muuqataa / Somali shown"],["1","Ingiriisi keliya / English only"]],S.profile.immersion?"1":"0")+'</div>'
  +'<label>'+lng('Codka jawaabaha','Answer sounds')+'</label><div class="u-row u-wrap">'+chips("fsnd",[["1","Shidan / On"],["0","Dansan / Off"]],ensureStageH(S).sound?"1":"0")+'</div>'

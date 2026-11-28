@@ -8,6 +8,8 @@
     if (root && root.querySelector('.simple-welcome, .p1-home, .p1-cz')) { de.dataset.theme = 'light'; de.style.colorScheme = 'light'; de.dataset.p1Light = '1'; }
     else if (de.dataset.p1Light) { delete de.dataset.p1Light; if (typeof applyPrefs === 'function') applyPrefs(); }
   };
+  // More shows the citizenship flag before citizenship.js (which defines it) has loaded
+  if (typeof UI_ICONS === 'object' && !UI_ICONS.flag) UI_ICONS.flag = '<path d="M5 21V4m0 1h12l-2.5 4 2.5 4H5"/>';
   window.__p1Art = function (name, cls) { return '<span class="p1-art ' + (cls || '') + '" aria-hidden="true"><img src="phase1-images/web/' + IMG[name] + '" alt="" decoding="async"' + (name === 'capitol' ? '' : ' loading="lazy"') + '></span>'; };
 })();
 (function () {
@@ -322,7 +324,7 @@
         app.insertAdjacentHTML('beforeend', '<h1>' + t('Luqadda', 'Language') + '</h1><div class="simple-options">' + [['so', 'Soomaali'], ['en', 'English']].map(function (o) { return '<button type="button" data-language="' + o[0] + '" aria-pressed="' + (S.profile.ui === o[0]) + '">' + o[1] + (S.profile.ui === o[0] ? icon('check') : '') + '</button>'; }).join('') + '</div>');
         app.querySelectorAll('[data-language]').forEach(function (b) { b.onclick = function () { setPreference('ui', b.dataset.language); }; });
       } else if (profilePage === 'appearance') {
-        app.insertAdjacentHTML('beforeend', '<h1>' + t('Muuqaalka', 'Appearance') + '</h1><div class="simple-options">' + [['system', t('Aaladda raac', 'Use device setting')], ['light', t('Iftiin', 'Light')], ['dark', t('Mugdi', 'Dark')]].map(function (o) { return '<button type="button" data-theme-option="' + o[0] + '" aria-pressed="' + (S.profile.theme === o[0]) + '">' + o[1] + (S.profile.theme === o[0] ? icon('check') : '') + '</button>'; }).join('') + '</div><label class="simple-toggle"><span>' + t('Qoraal weyn', 'Larger text') + '</span><input type="checkbox" id="simpleLargeText"' + (S.profile.largeText ? ' checked' : '') + '></label>');
+        app.insertAdjacentHTML('beforeend', '<h1>' + t('Muuqaalka', 'Appearance') + '</h1><label class="simple-toggle"><span>' + t('Qoraal weyn', 'Larger text') + '</span><input type="checkbox" id="simpleLargeText"' + (S.profile.largeText ? ' checked' : '') + '></label>');
         app.querySelectorAll('[data-theme-option]').forEach(function (b) { b.onclick = function () { setPreference('theme', b.dataset.themeOption); }; }); document.getElementById('simpleLargeText').onchange = function () { setPreference('largeText', this.checked); };
       } else if (profilePage === 'progress') {
         var done = Object.keys(S.completed).length;
@@ -335,7 +337,7 @@
     }
     app.innerHTML = '<h1>' + t('Boggaaga', 'Profile') + '</h1><div class="simple-person"><span class="simple-avatar">' + esc(name.charAt(0).toUpperCase()) + '</span><div><h2>' + esc(name) + '</h2><p>' + t('Wax ku baro xawaarahaaga.', 'Progress saves on this device.') + '</p></div></div><div class="simple-profile-rows">'
       + row('simpleEditName', t('Magacaaga', 'Your name'), 'user', S.profile.name || t('Weli lama qorin', 'Not set')) + row('simpleProgress', t('Horumarkaaga', 'Your progress'), 'progress') + row('simpleSaved', t('Erayada kaydsan', 'Saved words'), 'bookmark') + row('simpleTools', t('Tababar iyo muuqaal', 'Practice & videos'), 'play') + row('simpleLanguageRow', t('Luqadda', 'Language'), 'language', english() ? 'English' : 'Soomaali')
-      + row('simpleAppearance', t('Muuqaalka', 'Appearance'), 'moon', { light: t('Iftiin', 'Light'), dark: t('Mugdi', 'Dark'), system: t('Aalad', 'Device') }[S.profile.theme || 'system']) + row('simpleMore', t('Dejimo kale', 'More settings'), 'settings') + '</div><p class="simple-device-note">' + t('Horumarku wuxuu ku kaydsan yahay aaladdan.', 'Progress is stored on this device.') + '</p>';
+      + row('simpleAppearance', t('Muuqaalka', 'Appearance'), 'moon') + row('simpleMore', t('Dejimo kale', 'More settings'), 'settings') + '</div><p class="simple-device-note">' + t('Horumarku wuxuu ku kaydsan yahay aaladdan.', 'Progress is stored on this device.') + '</p>';
     [['simpleEditName', 'name'], ['simpleProgress', 'progress'], ['simpleSaved', 'saved'], ['simpleTools', 'tools'], ['simpleLanguageRow', 'language'], ['simpleAppearance', 'appearance'], ['simpleMore', 'advanced']].forEach(function (r) { document.getElementById(r[0]).onclick = function () { if (r[1] === 'advanced') fProfScreen = null; profilePage = r[1]; render(); }; });
   };
   var legacyFrom = 'tools';

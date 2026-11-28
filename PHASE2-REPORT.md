@@ -80,3 +80,25 @@ Each value was checked first:
 - **Definition view:** the full definition is a white card with the Somali translation in teal.
 - **Gate:** suite 14/14 · p1_checks 109/109 · p2_shots 8/8.
 - **Screenshots:** `reports/phase2/3-dictionary/` (dictionary, dictionary_search, dictionary_entry).
+
+## Section 4: More (Wax kale) + Profile + About ✅
+
+- **More:**
+  - each group is one white 20 px card;
+  - each row has a 48 px pale-teal icon tile and a 700-weight title, with a pale-teal hover;
+  - group labels are small teal capitals (CASHARRO, DIYAARGAROW, …).
+- **Missing icon fixed:** the Jinsiyadda row on More showed a blank icon, because the `flag` icon was only defined once `citizenship.js` lazy-loads. `academy-ui.js` now registers the same icon up front, but only if it is missing.
+- **Profile:**
+  - the name block is a pale-teal hero card with a solid teal avatar;
+  - the settings rows sit in one white card with teal icons;
+  - the footer (with the Capitol photo credit) sits inside that card.
+- **Appearance under the light lock:**
+  - the Appearance page no longer offers the Iftiin / Mugdi / Aalad theme choices, which would now do nothing; the larger-text switch is still there and works;
+  - the Profile row reads just "Muuqaalka" and no longer shows "Mugdi";
+  - the two legacy theme pickers ("Dejimo kale" in `app/learn.js` and the settings sheet in `app/design.js`) are marked `hidden` instead of removed, so their save code keeps working;
+  - the stored `S.profile.theme` value is untouched;
+  - `tests/ui.cjs` now checks that no theme choice is offered and that the page stays light.
+- **About:** the dedication card picks up the Phase 1 corners and shadow.
+- **Found, not fixed — About page body:** `renderAbout()` looks for `#aboutContent` in `about.html`, but `about.html` has no element with that id. So the in-app About screen always shows only the dedication and the "needs internet" line, even when online. This is already the case on live. It's a behaviour fix rather than a skin change, so I've left it for your call (a one-line fix).
+- **Gate:** suite 14/14 · p1_checks 109/109 · p2_shots 8/8.
+- **Screenshots:** `reports/phase2/4-more-profile-about/` (more, profile, about).

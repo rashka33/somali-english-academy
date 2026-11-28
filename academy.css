@@ -1800,3 +1800,21 @@ body.p1-focus #app{max-width:640px;margin:0 auto;padding-top:max(16px,env(safe-a
 #app .live-entry{padding:20px;border:1px solid var(--line);border-radius:var(--p1-r);background:var(--surface);box-shadow:var(--p1-shadow)}
 #app .live-entry h2{font-weight:750}
 #app .dictionary-translation{color:var(--p1-teal);font-weight:700}
+
+/* 4. More (Wax kale) + Profile + About */
+#app .home-door-list{border:1px solid var(--line);border-radius:var(--p1-r);background:var(--surface);box-shadow:var(--p1-shadow);overflow:hidden}
+#app .home-door{min-height:76px;padding:16px;gap:14px}
+#app .home-door:hover{background:var(--accent-soft)}
+#app .home-door .door-ic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 48px;width:48px;height:48px;border-radius:14px;background:var(--accent-soft);color:var(--p1-teal)}
+#app .home-door .door-ic .ui-ic{width:24px;height:24px}
+#app .home-door .door-copy b{font-size:1.0625rem;font-weight:700}
+#app .more-group>h2,#app .more-group>.more-h{font-size:.8125rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p1-teal)}
+#app .simple-person{padding:18px;border:1px solid var(--line);border-radius:var(--p1-r);background:linear-gradient(120deg,var(--accent-soft) 0,color-mix(in srgb,var(--accent-soft) 45%,var(--surface)) 100%);box-shadow:var(--p1-shadow)}
+#app .simple-avatar{background:var(--p1-teal);color:#fff;font-weight:700}
+#app .simple-person h2{font-weight:750}
+#app .simple-profile-rows{padding:4px 16px;border:1px solid var(--line);border-radius:var(--p1-r);background:var(--surface);box-shadow:var(--p1-shadow)}
+#app .simple-profile-rows .simple-row:last-of-type{border-bottom:0}
+#app .simple-profile-rows .simple-row>.simple-icon:first-child,#app .simple-profile-rows .simple-row>svg:first-child{color:var(--p1-teal)}
+#app .simple-profile-rows>.simple-foot{margin:0 -16px;padding:16px;border-top:1px solid var(--line)}
+#app .simple-toggle,#app .simple-options button{min-height:56px;border-radius:14px}
+#app .about-ded{border-radius:var(--p1-r);box-shadow:var(--p1-shadow)}
