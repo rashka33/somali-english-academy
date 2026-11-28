@@ -1,0 +1,70 @@
+{
+ "1-lessons lessons 390": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "simpleLessons"
+  }
+ },
+ "1-lessons lesson 390": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "lesson"
+  }
+ },
+ "1-lessons lesson_mid 390": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "lesson"
+  }
+ },
+ "pageErrors 390": {
+  "pass": true,
+  "detail": []
+ },
+ "1-lessons lessons 1280": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "simpleLessons"
+  }
+ },
+ "1-lessons lesson 1280": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "lesson"
+  }
+ },
+ "1-lessons lesson_mid 1280": {
+  "pass": true,
+  "detail": {
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)",
+   "darkSurfaces": [],
+   "hscroll": false,
+   "view": "lesson"
+  }
+ },
+ "pageErrors 1280": {
+  "pass": true,
+  "detail": []
+ }
+}

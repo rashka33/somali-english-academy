@@ -150,7 +150,7 @@
  },
  "390px audio.questionClipPlays.ms": {
   "pass": true,
-  "detail": 589
+  "detail": 603
  },
  "390px audio.questionClipPlays": {
   "pass": true,
@@ -353,7 +353,7 @@
  },
  "1280px audio.questionClipPlays.ms": {
   "pass": true,
-  "detail": 38
+  "detail": 59
  },
  "1280px audio.questionClipPlays": {
   "pass": true,
@@ -503,11 +503,11 @@
    "bg": "rgb(250, 245, 236)"
   }
  },
- "dark otherScreens.followDevice": {
+ "dark otherScreens.light": {
   "pass": true,
   "detail": {
-   "theme": "dark",
-   "bg": "rgb(22, 21, 17)"
+   "theme": "light",
+   "bg": "rgb(250, 245, 236)"
   }
  },
  "dark no.pageErrors": {

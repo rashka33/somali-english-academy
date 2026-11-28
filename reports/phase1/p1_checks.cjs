@@ -165,7 +165,7 @@ const small = p => p.evaluate(() => [...document.querySelectorAll('#app button, 
     l = await look(); ok('dark practice.light', l.theme === 'light' && l.bg === PAPER && (await p.locator('.p1-session').count()) === 1, l);
     await p.click('#czBack'); await sleep(300);
     await p.click('[data-view="dict"]:visible'); await sleep(600);
-    l = await look(); ok('dark otherScreens.followDevice', l.theme === 'dark', l);
+    l = await look(); ok('dark otherScreens.light', l.theme === 'light' && l.bg === PAPER, l);  // Phase 2: light locked on every screen
     ok('dark no.pageErrors', !p.errs.length, p.errs);
     await c.close();
   }

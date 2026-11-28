@@ -1,0 +1,60 @@
+# Phase 2: full-site restyle + citizenship listen-only mode
+
+Running report, updated after each section. Workspace: `~/Projects/sea-f56-phase2`. It is a fresh clone of live `main` at `0cd6727` (sea-f56-phase1), on branch `phase2`. **Not published.** The clone's push URL is set to `DISABLED-no-publish`, so a push can't happen by accident, and `sw.js` is not bumped.
+
+**Gate after every section:**
+- the full suite (`node --test tests/*.cjs`);
+- `reports/phase1/p1_checks.cjs`;
+- `reports/phase2/p2_shots.cjs <section>`. This opens every screen in the section as a returning learner whose *saved theme is "dark"*, at 390 px and 1280 px, with the **device in dark mode**. It saves a screenshot and asserts:
+  - `<html data-theme="light">`;
+  - a paper `#FAF5EC` body;
+  - no large dark surface (no element covering at least 25% of the viewport with luminance below 0.5);
+  - no horizontal scroll.
+
+## Light look locked app-wide (done first, before the sections)
+
+- **`app/learn.js`:** `applyPrefs()` always applies light. The learner's stored `S.profile.theme` is kept as it is; it is just no longer applied. Large text still works.
+- **`academy.html`:** the `<html>` tag starts as `data-theme="light"` with `color-scheme:light`, plus `<meta name="color-scheme" content="light">`. This stops a dark flash before the app's code runs. The theme-color meta is now paper (it was `#faf7f1`).
+- **`academy.css`:** the two device-dark rules that weren't guarded (`.opt.wrong` and `.creditlink`) are now guarded like the rest, so no device-dark rule can apply.
+- **`index.html` (the door page):** the dark palette block is removed, and so is `color-scheme: light dark`.
+- **Result:** before any restyling, all 29 screens already passed the dark-mode checks (see `reports/phase2/before/`).
+
+## App-install colours (addendum)
+
+Each value was checked first:
+
+| File | Was | Now |
+|---|---|---|
+| `manifest.json` `background_color` | `#12294D` (old navy) | `#FAF5EC` |
+| `manifest.json` `theme_color` | `#1B3A6B` (old navy) | `#0E7C66` |
+| `index.html` theme-color, light | `#faf5ec` | `#FAF5EC` |
+| `index.html` theme-color, dark | `#161511` (dark tint) | `#FAF5EC` |
+| `index.html` `mobile-web-app-capable` / `apple-mobile-web-app-capable` | missing | added (`yes`) |
+
+`academy.html` already had both full-screen metas, and `manifest.json` already has `"display": "standalone"`.
+
+## Expectations updated by the lock (intended)
+
+- **`tests/ui.cjs`:** choosing "Dark" under Appearance now leaves `data-theme="light"`. It used to expect `dark`.
+- **`p1_checks.cjs`:** `dark otherScreens.followDevice` becomes `dark otherScreens.light`. Every screen now stays light.
+
+## Section 1: Lessons list + lesson player ✅
+
+- **Shared parts:** this section also adds the Phase 2 versions of the shared parts that later sections use too:
+  - page titles at 30 px (36 px wide), weight 750;
+  - `.card` as a white 20 px card with the Phase 1 shadow;
+  - `.btn` as the teal primary (48 px, 14 px corners, soft shadow), with `.secondary` and `.ghost` as outline buttons;
+  - folded `<details>` sections as white cards;
+  - listen pills (`.audio-btn`) in pale teal, and 14 px corners on form fields.
+- **Lessons list:**
+  - the unit header and the lesson list are white cards;
+  - done lessons get a pale-teal check instead of the stage colour;
+  - the next lesson is a solid teal row;
+  - the double outline ring around the current unit is gone.
+- **Lesson player:**
+  - on phones the brand no longer wraps onto two lines in the header (it is hidden below 520 px, as on the Phase 1 screens);
+  - "Ka bax casharka" and "Weydii macallinka" are outlined pills with space before the title;
+  - the current-step chip is pale teal;
+  - the bottom bar (Dib / Qayb n / Sii wad) is a white 20 px card with the new buttons.
+- **Gate:** suite 14/14 · p1_checks 109/109 · p2_shots 8/8.
+- **Screenshots:** `reports/phase2/1-lessons/` (lessons, lesson, lesson_mid; phone + wide; device dark).

@@ -75,7 +75,7 @@ body{font-size:1rem;padding-bottom:88px}
 .opt.wrong{border-color:var(--amber2);background:var(--gold-soft);color:var(--warn)}
 .opt.correct{font-weight:600}
 :root[data-theme="dark"] .opt.wrong{background:#3a2c07;color:#fde68a}
-@media (prefers-color-scheme:dark){.opt.wrong{background:var(--gold-soft);color:var(--gold-soft)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .opt.wrong{background:var(--gold-soft);color:var(--gold-soft)}}
 .chipbtn{min-height:48px}
 .iconbtn{min-width:48px;min-height:48px}
 .lessonrow{min-height:64px}
@@ -97,7 +97,7 @@ html.largetext input[type=text],html.largetext textarea,html.largetext select{fo
 @keyframes sfshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .lessonfoot{position:sticky;bottom:calc(96px + env(safe-area-inset-bottom));z-index:6;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:10px;box-shadow:var(--shadow)}
 .ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.creditcard{text-align:center}.creditcard .cname{font-size:1.25rem;font-weight:600;color:var(--ink)}.creditlink{color:var(--teal);font-weight:600;text-decoration:underline}:root[data-theme="dark"] .creditlink{color:#7cc4ea}@media (prefers-color-scheme:dark){.creditlink{color:var(--st6)}}
+.creditcard{text-align:center}.creditcard .cname{font-size:1.25rem;font-weight:600;color:var(--ink)}.creditlink{color:var(--teal);font-weight:600;text-decoration:underline}:root[data-theme="dark"] .creditlink{color:#7cc4ea}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .creditlink{color:var(--st6)}}
 .sfmodal{position:fixed;inset:0;background:rgba(4,20,30,.5);display:flex;align-items:center;justify-content:center;z-index:80;padding:16px}
 .sfmodal .box{background:var(--card);color:var(--ink);border-radius:var(--r-md);padding:20px;max-width:430px;width:100%;box-shadow:var(--shadow)}
 .nav button{display:flex;align-items:center;justify-content:center;gap:6px}
@@ -1729,3 +1729,41 @@ body.p1-focus #app{max-width:640px;margin:0 auto;padding-top:max(16px,env(safe-a
 .simple-welcome .welcome-benefit h2{font-size:1.0625rem;font-weight:700}
 .simple-welcome .welcome-benefit p{font-size:.875rem}
 @media(min-width:860px){.simple-welcome{padding:32px 40px 56px}.simple-welcome .welcome-lead{padding:40px;column-gap:48px}.simple-welcome .welcome-benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.simple-welcome .welcome-inside{grid-column:1/-1;padding:0;border:0}}
+
+/* ===== Phase 2 (owner, Nov 28): every remaining screen in the Phase 1 design system. Skin only. ===== */
+/* shared parts: cards, buttons, folded sections, listen pills, headings */
+#app>h1{font-size:1.875rem;font-weight:750;line-height:1.15;letter-spacing:-.02em}
+@media (min-width:1024px){#app>h1{font-size:2.25rem}}
+#app .card{border:1px solid var(--line);border-radius:var(--p1-r);background:var(--surface);box-shadow:var(--p1-shadow)}
+#app .btn,.lesnav .btn,body.inLesson .lesnav .btn{min-height:48px;border-radius:14px;border:1.5px solid var(--p1-teal);background:var(--p1-teal);color:#fff;font-weight:700;box-shadow:0 6px 16px -10px rgba(14,124,102,.7)}
+#app .btn:hover,.lesnav .btn:hover{background:var(--p1-deep);border-color:var(--p1-deep)}
+#app .btn:active,.lesnav .btn:active,body.inLesson .lesnav .btn:active{transform:translateY(1px);box-shadow:none}
+#app .btn.secondary,.lesnav .btn.secondary,body.inLesson .lesnav .btn.secondary{background:var(--surface);color:var(--ink);border-color:var(--p1-deep);box-shadow:none}
+#app .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:none}
+#app .btn.secondary:hover,#app .btn.ghost:hover,.lesnav .btn.secondary:hover{background:var(--accent-soft);border-color:var(--p1-teal);color:var(--ink)}
+#app .simple-details{margin:12px 0 0;border:1px solid var(--line);border-radius:var(--p1-r);background:var(--surface);box-shadow:var(--p1-shadow);overflow:hidden}
+#app .simple-details+.simple-details{margin-top:12px;border-top:1px solid var(--line)}
+#app .simple-details>summary{min-height:56px;padding:16px 18px;font-weight:700}
+#app .simple-details[open]>summary{color:var(--p1-teal)}
+#app .simple-details>:not(summary){margin-left:18px;margin-right:18px}
+#app .audio-btn{min-height:48px;border:0;border-radius:999px;background:var(--accent-soft);color:var(--p1-deep);font-weight:700}
+#app .audio-btn:hover{background:color-mix(in srgb,var(--accent-soft) 85%,var(--p1-teal))}
+#app select,#app input[type=text],#app input[type=search],#app input[type=date],#app textarea{border-radius:14px}
+
+/* 1. Lessons list */
+@media (max-width:519px){body.inLesson .topbar .brand{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+#app .stage-head{padding:18px;border:1px solid var(--line);border-radius:var(--p1-r);background:var(--surface);box-shadow:var(--p1-shadow)}
+#app .simple-lesson-list{padding:6px;border:1px solid var(--line);border-radius:var(--p1-r);background:var(--surface);box-shadow:var(--p1-shadow)}
+#app .simple-lesson-list{display:flex;flex-direction:column;gap:4px}
+#app .simple-lesson-list.is-current-unit{border-color:var(--line);outline:0;box-shadow:var(--p1-shadow)}
+#app .simple-lesson-list .simple-lesson{min-height:64px;margin:0;border:0;border-radius:14px;box-shadow:none;background:transparent}
+#app .simple-lesson-list .simple-lesson:hover:not(:disabled):not(.is-next){background:var(--accent-soft)}
+#app .simple-lesson.is-done .simple-lesson-index{background:var(--accent-soft);color:var(--p1-teal);border-color:transparent}
+#app .simple-lesson-list .simple-lesson.is-next{background:var(--p1-teal);color:#fff;border-color:transparent;box-shadow:0 6px 16px -8px rgba(14,124,102,.7)}
+#app .unit-here{color:var(--p1-teal);font-weight:700}
+/* 1. Lesson player */
+#app .les-top{margin-bottom:16px}
+#app .les-top .btn.ghost{min-height:44px;border-radius:999px;font-size:.9375rem}
+#app .les-track{margin-top:12px}
+#app .stepbar span.on{background:var(--accent-soft);color:var(--p1-deep);font-weight:700}
+.lesnav-in,body .lesnav .lesnav-in,body.inLesson .lesnav .lesnav-in{border:1px solid var(--line);border-radius:var(--p1-r);background:var(--surface);box-shadow:var(--p1-shadow)}
