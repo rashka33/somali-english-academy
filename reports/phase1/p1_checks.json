@@ -150,7 +150,7 @@
  },
  "390px audio.questionClipPlays.ms": {
   "pass": true,
-  "detail": 1380
+  "detail": 593
  },
  "390px audio.questionClipPlays": {
   "pass": true,
@@ -353,7 +353,7 @@
  },
  "1280px audio.questionClipPlays.ms": {
   "pass": true,
-  "detail": 64
+  "detail": 61
  },
  "1280px audio.questionClipPlays": {
   "pass": true,

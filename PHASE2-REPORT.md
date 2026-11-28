@@ -248,3 +248,17 @@ Every other Somali string in Phase 2 already existed.
  tests/ui.cjs     |   2 +-    Appearance: no theme choices, stays light
  + reports/phase2/ (p2_shots.cjs, listen_checks.cjs, screenshots) and the updated expectation in reports/phase1/p1_checks.cjs
 ```
+
+## Publish step (owner-approved, Nov 28)
+
+1. **About fix:**
+   - **Change:** `about.html` gains `<div id="aboutContent">` around its body sections, from "Waa maxay Somali English Academy?" down to the hidden placeholders, so `renderAbout()` now loads the About text in the app. The standalone page is unaffected: none of its CSS depends on those sections being direct children of `<main>`.
+   - **Why not on `<main>`:** the id goes around the body only, not on `<main>`, so the in-app screen doesn't repeat the hero dedication or its "Open the academy" link.
+   - **Seen once it loaded, not changed:** the in-app About shows both languages, so each bilingual heading runs together (for example "…Academy?What is Somali English Academy?"). That comes from `about.html`'s own markup, which the standalone page handles with its language toggle. A one-line CSS fix is available if wanted.
+2. **Games unlinked (owner's order):**
+   - **Links removed:** the More row "Ku celceli & ciyaar / Review & Play" (`#morePlay`) and its click handler; the welcome page's "Ku celceli & ciyaar" item in "Waxa aad baran karto" (this is the third games link, the same label and route as the More row); and "ciyaar / games" from the home "Wax kale" line.
+   - **Kept:** the games code and data (`games.js`, `world.js`, the `play` route) stay in the repo, unlinked. Nothing was deleted.
+   - **Tests:** `tests/ui.cjs` now expects four welcome items, checks that More has no games row, and opens the games by route for its game tests. The games are still tested, just not reached through a link.
+3. **Gates:** suite 14/14 · p1_checks 109/109 · p2_shots 82/82 · listen_checks 30/30.
+   - **New `p2_shots` checks:** About must show its body ("Waa maxay Somali English Academy?") at both widths, and More must show no games row.
+4. **Service worker:** cache bumped `sea-f56-phase1` → `sea-f57-phase2`.

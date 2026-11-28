@@ -34,8 +34,8 @@ const server=createServer(async(req,res)=>{
   assert.equal(await page.locator('#app input').count(),0,'First visit should not ask for a name');
   assert.equal(await page.evaluate(()=>document.activeElement===document.body),true,'First visit should not autofocus a control');
   assert.match(page.url(),/academy\.html/,'The landing page hands visitors to the single in-app welcome');
-  assert.equal(await page.locator('.welcome-benefit').count(),5,'First visit shows five ranked doors');
-  assert.deepEqual(await page.locator('.welcome-benefit h2').allTextContents(),['Casharro','Ku celceli & ciyaar','Jinsiyadda','Foomamka','GED'],'Doors are ranked Lessons, Review, Citizenship, Forms, GED; no Baro AI');
+  assert.equal(await page.locator('.welcome-benefit').count(),4,'First visit shows four ranked doors (games unlinked, owner Nov 28)');
+  assert.deepEqual(await page.locator('.welcome-benefit h2').allTextContents(),['Casharro','Jinsiyadda','Foomamka','GED'],'Doors are ranked Lessons, Review, Citizenship, Forms, GED; no Baro AI');
   assert.match(await page.locator('.welcome-benefit').last().innerText(),/Xisaab: koorso buuxa · maadooyinka kale: hubin diyaargarow/,'GED is described honestly');
   assert.equal(await page.locator('#welcomeSay').count(),1,'The welcome headline has a speaker button');
   assert.match(await page.locator('.welcome-benefit').first().innerText(),/1,000 cashir/,'Welcome states the true lesson count');
@@ -98,7 +98,7 @@ const server=createServer(async(req,res)=>{
    await ai.locator('[data-ai-answer="right"]').click();await ai.locator('#aiCheck').click();await ai.locator('#aiFinish').click();await ai.getByText('Marxaladda 1 waa dhammaatay',{exact:true}).waitFor();
    await ai.reload();await ai.locator('#aiStage1').waitFor();assert.match(await ai.locator('#aiStage1').innerText(),/Dhammaatay/,'Stage 1 completion persists on this device');
    await ai.close();}
-  await homeTool('homePlay');await page.waitForFunction(()=>window.__GM&&typeof window.renderPlay==='function');
+  await page.evaluate(()=>{setNav('more');render()});assert.equal(await page.locator('#morePlay').count(),0,'Games are not linked from More');/* the games stay in the repo, reachable only by route */await page.evaluate(()=>window.__seaGo('play'));await page.waitForFunction(()=>window.__GM&&typeof window.renderPlay==='function');
   await page.evaluate(()=>{setNav('play');render()});await page.waitForFunction(()=>window.__GM&&window.__GM.P);await page.evaluate(()=>{window.__GM.P.game='run';window.__GM.P.route='levels';render()});
   assert.equal((await page.locator('.gmh .hero-eyebrow').innerText()).toLowerCase(),'word town 3d');
   await page.locator('[data-l="1"]').click();await page.locator('.gm-town canvas').waitFor();
@@ -158,7 +158,7 @@ const server=createServer(async(req,res)=>{
   await page.locator('#simpleLanguage').click();assert.equal(await page.locator('#p1Today').innerText(),'Continue learning');
   await page.locator('[data-view="profile"]:visible').click();await page.locator('#simpleAppearance').click();assert.equal(await page.locator('[data-theme-option]').count(),0);assert.equal(await page.locator('html').getAttribute('data-theme'),'light');/* Phase 2: light look locked app-wide, theme choices removed */await page.locator('#simpleLargeText').check();assert.equal(await page.locator('html').getAttribute('class').then(x=>x.includes('largetext')),true);
   await page.setViewportSize({width:320,height:740});for(const destination of ['home','simpleLessons','cit','review','dict','more','profile']){await page.locator('[data-view="'+destination+'"]:visible').click();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)}
-  for(const id of ['homePlay','homeWatch','homeDict','moreCit','moreForms','moreGed']){await homeTool(id);await page.waitForTimeout(300);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)}
+  for(const id of ['homeWatch','homeDict','moreCit','moreForms','moreGed']){await homeTool(id);await page.waitForTimeout(300);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)}
   await page.locator('[data-view="profile"]:visible').click();
   await page.screenshot({path:'/tmp/minimal-profile-dark-small.png',fullPage:false});
   await page.evaluate(()=>{S.profile.largeText=false;S.profile.theme='light';render()});

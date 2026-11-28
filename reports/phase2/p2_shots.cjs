@@ -15,7 +15,8 @@ const SECTIONS = {
     ['review_card', SRS + "window.__seaGo('review')"], ['review_answer', SRS + "window.__seaGo('review')", '#showAns', null, '#ansBox']],
   '3-dictionary': [['dictionary', "window.__seaGo('dict')"], ['dictionary_search', "window.__seaGo('dict')", null, async p => { await p.fill('#dictionaryQuery', 'water'); await sleep(600); }],
     ['dictionary_entry', "window.__seaGo('dict')", null, async p => { await p.fill('#dictionaryQuery', 'water'); await sleep(500); await p.locator('.dictionary-course-word').first().click(); await sleep(2500); }]],
-  '4-more-profile-about': [['more', "window.__seaGo('more')"], ['profile', "window.__seaGo('profile')"], ['about', "window.__seaGo('about')"]],
+  '4-more-profile-about': [['more', "window.__seaGo('more')", null, null, null, { absent: '#morePlay', absentText: 'Ku celceli & ciyaar' }], ['profile', "window.__seaGo('profile')"],
+    ['about', "window.__seaGo('about')", null, async p => { await p.waitForSelector('#app .about-page .about-block h2', { timeout: 8000 }).catch(() => {}); }, null, { present: '#app .about-page .about-block h2', text: 'Waa maxay Somali English Academy?' }]],
   '5-forms': [['forms', "acadTab='forms'; window.__seaGo('acad')", null, async p => { if (await p.locator('#formBack').count()) { await p.click('#formBack'); await sleep(500); } }], ['form_open', "acadTab='forms'; window.__seaGo('acad')", null, async p => { if (await p.locator('#formBack').count()) { await p.click('#formBack'); await sleep(500); } await p.locator('#app .lessonrow').first().click(); await sleep(700); }],
     ['form_fields', "acadTab='forms'; window.__seaGo('acad')", null, async p => { if (await p.locator('#formBack').count()) { await p.click('#formBack'); await sleep(500); } await p.locator('#app .lessonrow').first().click(); await sleep(700); }, '#ff_name']],
   '6-ged': [['ged', GED], ['ged_subject', GED, null, gedSubj],
@@ -41,7 +42,7 @@ const SECTIONS = {
     await p.reload(); await sleep(1500);
     for (const [sec, screens] of Object.entries(SECTIONS)) {
       if (only !== 'all' && only !== sec) continue;
-      for (const [name, nav, click, after, focus] of screens) {
+      for (const [name, nav, click, after, focus, must] of screens) {
         const id = sec + ' ' + name + ' ' + w;
         try {
           await p.evaluate(() => { window.__seaGo('home'); }); await sleep(250);
@@ -58,6 +59,11 @@ const SECTIONS = {
             return { theme: document.documentElement.dataset.theme, bg: getComputedStyle(document.body).backgroundColor, darkSurfaces: big.slice(0, 4), hscroll: document.documentElement.scrollWidth > innerWidth + 1, view: window.view };
           });
           ok(id, look.theme === 'light' && look.bg === 'rgb(250, 245, 236)' && !look.darkSurfaces.length && !look.hscroll, look);
+          if (must) {  // content checks for a screen: an element that must render, or a link that must be gone
+            const m = await p.evaluate(m => ({ present: !m.present || !!document.querySelector(m.present), text: !m.text || document.getElementById('app').innerText.includes(m.text),
+              absent: !m.absent || !document.querySelector(m.absent), absentText: !m.absentText || !document.getElementById('app').innerText.includes(m.absentText) }), must);
+            ok(id + ' content', m.present && m.text && m.absent && m.absentText, m);
+          }
           await p.screenshot({ path: path.join(out, `${name}_${w === 390 ? 'phone' : 'wide'}_dark.png`) });
         } catch (e) { ok(id, false, String(e.message).slice(0, 200)); }
       }

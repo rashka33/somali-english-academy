@@ -279,7 +279,6 @@
     document.body.classList.add('welcome-entry');
     var benefits = [
       ['book', 'Casharro', '1,000 cashir oo Soomaali lagu sharaxay, bilow ilaa heer sare', 'home'],
-      ['repeat', 'Ku celceli & ciyaar', 'Erayada ku celceli adigoo ciyaaraya', 'play'],
       ['flag', 'Jinsiyadda', 'U diyaargarow imtixaanka jinsiyadda Maraykanka', 'cit'],
       ['form', 'Foomamka', 'Tababar foomamka nolosha dhabta ah', 'forms'],
       ['cap', 'GED', 'Xisaab: koorso buuxa · maadooyinka kale: hubin diyaargarow', 'ged']
@@ -2257,7 +2256,7 @@ window.ACADEMY_TUTOR_URL = 'https://somali-academy-tutor.rashkaa33.workers.dev';
       + door('homeTutor', 'chat', T('Weydii macallinka', 'Ask your tutor'), T('Caawinta AI way qaldami kartaa.', 'AI help can make mistakes.')) + '</div>';
     var journey = box.querySelector('.journey'), foot = document.getElementById('simpleFoot');
     var more = document.createElement('p'); more.className = 'home-more-link';
-    more.innerHTML = '<button type="button" class="simple-text-button" id="homeMoreLink">' + T('Wax kale: jinsiyadda, foomamka, GED, muuqaallo, ciyaar', 'More: citizenship, forms, GED, videos, games') + ic('chevron') + '</button>';
+    more.innerHTML = '<button type="button" class="simple-text-button" id="homeMoreLink">' + T('Wax kale: jinsiyadda, foomamka, GED, muuqaallo', 'More: citizenship, forms, GED, videos') + ic('chevron') + '</button>';
     Array.prototype.slice.call(box.children).forEach(function (el) { if (el !== hero && !/^H1$/.test(el.tagName) && !el.classList.contains('simple-intro') && el !== journey && el !== foot) el.remove(); });
     [doors, journey, more, foot].forEach(function (el) { if (el) box.appendChild(el); });
     document.getElementById('homeReview').onclick = function () { goTo('review'); };
@@ -2401,7 +2400,6 @@ window.ACADEMY_TUTOR_URL = 'https://somali-academy-tutor.rashkaa33.workers.dev';
         row('moreGed', 'cap', 'GED', T('Xisaab: koorso buuxa · maadooyinka kale: hubin diyaargarow', 'GED Math — full course · other subjects — readiness check'), '')])
       + group(T('Tababar', 'Practice'), [
         row('morePractice', 'mic', T('Tababar hadal iyo qoraal', 'Speaking and writing practice'), T('Doorka-ciyaar iyo tababarro gaagaaban', 'Role-plays and short drills'), status('practice')),
-        row('morePlay', 'puzzle', T('Ku celceli & ciyaar', 'Review & Play'), T('Erayada ku celceli adigoo ciyaaraya', 'Review words through games'), status('practice')),
         row('moreDict', 'book', T('Qaamuus', 'Dictionary'), T('Ingiriisi iyo Soomaali, erayo cod leh', 'English and Somali, with audio'), '')])
       + group(T('Caawimaad', 'Help'), [
         row('moreTutor', 'sparkle', T('Macallinka AI', 'AI Tutor'), T('Caawinta AI way qaldami kartaa.', 'AI help can make mistakes.'), ''),
@@ -2415,7 +2413,6 @@ window.ACADEMY_TUTOR_URL = 'https://somali-academy-tutor.rashkaa33.workers.dev';
     on('moreForms', function () { acadTab = 'forms'; go('acad'); });
     on('moreGed', function () { acadTab = 'ged'; gedView = 'home'; gedSubj = null; go('acad'); });
     on('morePractice', function () { go('practice'); });
-    on('morePlay', function () { go('play'); });
     on('moreDict', function () { go('dict'); });
     on('moreTutor', function () { if (window.__seaTutor) window.__seaTutor(); });
     on('morePlacement', function () { plBegin('profile'); });

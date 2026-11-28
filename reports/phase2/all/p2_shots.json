@@ -99,6 +99,15 @@
    "view": "more"
   }
  },
+ "4-more-profile-about more 390 content": {
+  "pass": true,
+  "detail": {
+   "present": true,
+   "text": true,
+   "absent": true,
+   "absentText": true
+  }
+ },
  "4-more-profile-about profile 390": {
   "pass": true,
   "detail": {
@@ -117,6 +126,15 @@
    "darkSurfaces": [],
    "hscroll": false,
    "view": "about"
+  }
+ },
+ "4-more-profile-about about 390 content": {
+  "pass": true,
+  "detail": {
+   "present": true,
+   "text": true,
+   "absent": true,
+   "absentText": true
   }
  },
  "5-forms forms 390": {
@@ -483,6 +501,15 @@
    "view": "more"
   }
  },
+ "4-more-profile-about more 1280 content": {
+  "pass": true,
+  "detail": {
+   "present": true,
+   "text": true,
+   "absent": true,
+   "absentText": true
+  }
+ },
  "4-more-profile-about profile 1280": {
   "pass": true,
   "detail": {
@@ -501,6 +528,15 @@
    "darkSurfaces": [],
    "hscroll": false,
    "view": "about"
+  }
+ },
+ "4-more-profile-about about 1280 content": {
+  "pass": true,
+  "detail": {
+   "present": true,
+   "text": true,
+   "absent": true,
+   "absentText": true
   }
  },
  "5-forms forms 1280": {
