@@ -1831,4 +1831,13 @@ body.p1-focus #app{max-width:640px;margin:0 auto;padding-top:max(16px,env(safe-a
 #app .card.u-bg-soft{background:var(--accent-soft);border-color:transparent}
 #app .card input[type=text],#app .card input:not([type]),#app .card input[type=email],#app .card input[type=tel]{min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface)}
 #app .card input:focus{outline:3px solid color-mix(in srgb,var(--p1-teal) 30%,transparent);outline-offset:1px;border-color:var(--p1-teal)}
-#formBack{border-radius:999px}
+
+
+/* 6. GED — and the shared back pills, chips, progress bars and answer options its practice uses */
+#app #gedBack,#app #formBack{min-height:44px;margin:0 0 12px;border-radius:999px}
+#app .pill{background:var(--accent-soft);color:var(--p1-deep);font-weight:700;border-color:transparent}
+#app .progress{background:var(--line)}
+#app .progress:not(.stage-head .progress)>i{background:var(--p1-teal)}
+#app .opt{border-radius:14px;border:1.5px solid var(--line);background:var(--surface)}
+#app .opt:hover:not(:disabled){border-color:var(--p1-teal);background:var(--surface)}
+#app .opt:focus-visible{outline:3px solid color-mix(in srgb,var(--p1-teal) 35%,transparent);outline-offset:1px}

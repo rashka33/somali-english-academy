@@ -7,6 +7,8 @@ const [out, port = '8780', only = 'all'] = process.argv.slice(2);
 const cit = r => `window.__czRoute = ${JSON.stringify(r)}; window.__seaGo("cit")`;
 // three due flashcards (same {en, so, box, due} shape the lessons write)
 const SRS = "S.srs = [['water','biyo'],['thank you','mahadsanid'],['house','guri']].map(w => ({ en: w[0], so: w[1], box: 0, due: 0 })); ";
+const GED = "acadTab='ged'; gedView='home'; gedSubj=null; window.__seaGo('acad')";
+const gedSubj = async p => { await p.locator('#app .u-stack .card .btn').nth(1).click(); await sleep(700); };  // Mathematical Reasoning
 const SECTIONS = {
   '1-lessons': [['lessons', "window.__seaGo('simpleLessons')"], ['lesson', 'openLesson(4)'], ['lesson_mid', 'openLesson(4)', '#lesNav .btn:not(.secondary), .lesnav .btn:not(.secondary)']],
   '2-review': [['review_empty', "S.srs = []; window.__seaGo('review')"],
@@ -16,7 +18,9 @@ const SECTIONS = {
   '4-more-profile-about': [['more', "window.__seaGo('more')"], ['profile', "window.__seaGo('profile')"], ['about', "window.__seaGo('about')"]],
   '5-forms': [['forms', "acadTab='forms'; window.__seaGo('acad')", null, async p => { if (await p.locator('#formBack').count()) { await p.click('#formBack'); await sleep(500); } }], ['form_open', "acadTab='forms'; window.__seaGo('acad')", null, async p => { if (await p.locator('#formBack').count()) { await p.click('#formBack'); await sleep(500); } await p.locator('#app .lessonrow').first().click(); await sleep(700); }],
     ['form_fields', "acadTab='forms'; window.__seaGo('acad')", null, async p => { if (await p.locator('#formBack').count()) { await p.click('#formBack'); await sleep(500); } await p.locator('#app .lessonrow').first().click(); await sleep(700); }, '#ff_name']],
-  '6-ged': [['ged', "acadTab='ged'; gedView='home'; gedSubj=null; window.__seaGo('acad')"]],
+  '6-ged': [['ged', GED], ['ged_subject', GED, null, gedSubj],
+    ['ged_lesson', GED, null, async p => { await gedSubj(p); await p.locator('#app .lessonrow .btn').first().click(); await sleep(800); }],
+    ['ged_check', GED, null, async p => { await gedSubj(p); await p.click('#gedDiag'); await sleep(800); }]],
   '7-watch-speaking-cit': [['watch', "window.__seaGo('watch')"], ['speaking', "window.__seaGo('practice')"],
     ...['cards', 'topics', 'mock', 'read', 'write', 'n400', 'interview', 'report', 'mine', 'ear', 'audio', 'wall', 'family'].map(r => ['cit_' + r, cit(r)])],
   'phase1': [['home', "window.__seaGo('home')"], ['cit_hub', cit('hub')], ['cit_session', cit('session')]]

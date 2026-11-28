@@ -116,3 +116,17 @@ Each value was checked first:
 - **Harness:** adds two screens, an opened form and its fields, and returns to the form list first when a form is already open.
 - **Gate:** suite 14/14 · p1_checks 109/109 · p2_shots 8/8.
 - **Screenshots:** `reports/phase2/5-forms/` (forms, form_open, form_fields).
+
+## Section 6: GED ✅
+
+- **Inherited:** GED picks up the Section 5 tabs and rows and the shared card and button skin.
+- **New in this section:**
+  - The "← Dugsiga GED" and "← <subject>" back buttons are outlined pills with space before the card (Forms' "← Foomamka" too).
+  - Question chips such as "Su'aal 1 / 10" are pale teal.
+  - Progress bars fill teal instead of orange, except the lesson-unit header, which keeps its stage colour next to the stage dot.
+  - Answer options get 14 px corners with a teal hover and focus ring.
+- **Unchanged:** the "Tababar aan rasmi ahayn" (unofficial practice) notice keeps its gold warning look on purpose.
+- **Noted, not changed:** the Dugsiyo tab chips show drawn icons on some GED views and emoji (📚 ✍️ 🏙️ 🧩) on others, because two different renderers draw them. That's existing markup, so I left it.
+- **Harness:** adds three screens: a subject (Mathematical Reasoning), a mini-lesson, and the starting check (Hubinta bilowga) question view.
+- **Gate:** suite 14/14 · p1_checks 109/109 · p2_shots 10/10.
+- **Screenshots:** `reports/phase2/6-ged/` (ged, ged_subject, ged_lesson, ged_check).
