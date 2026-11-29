@@ -251,8 +251,9 @@ function playWebAudioClip(text,clip,slow,btn,seq){
   if(finished||seq!==_spkSeq)return;finished=true;clearTimeout(watchdog);
   try{window.__audioRegistry.lastFallback=text}catch(e){}
   clearBtn();
-  if(_strictSeq===seq){try{window.__audioRegistry.lastRoute="none"}catch(e){}recDone(seq,false);return}
-  speakDevice(text,slow,btn);
+  try{window.__audioRegistry.lastRoute="none";window.__audioRegistry.lastMissing=text}catch(e){}
+  if(_strictSeq===seq){recDone(seq,false);return}
+  recDone(seq,false);speakToast();
  }
  var watchdog=setTimeout(function(){if(!started)fallback()},_strictSeq===seq?8000:1200);
  var ctx=getAudioCtx();
@@ -291,50 +292,18 @@ function speak(text,slow,btn){
  var clip=null;try{clip=lookupAudioClip(text)}catch(e){clip=null}
  if(clip){playRecorded(text,clip,slow,btn);return}
  if(!_audioReg.loaded&&!_audioReg.failed){try{loadAudioRegistry()}catch(e){}}
- stopRecorded();
- speakDevice(text,slow,btn);
+ noClip(text,btn);
+}
+// no recorded clip (or it could not play): silence, clear the button, the existing toast once, and record the gap.
+// The device voice is never used: every voice on the site is a recorded clip.
+function noClip(text,btn){
+ ++_spkSeq;try{stopRecorded()}catch(e){}
+ try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}
+ if(_spkBtn){_spkBtn.classList.remove("speaking");_spkBtn=null}
+ if(btn){try{btn.classList.remove("speaking")}catch(e){}}
+ try{window.__audioRegistry.lastRoute="none";window.__audioRegistry.lastMissing=text}catch(e){}
+ speakToast();
 }
 try{loadAudioRegistry()}catch(e){}
-function speakDevice(text,slow,btn){
- text=String(text==null?"":text).trim();if(!text)return;
- try{window.__audioRegistry.lastRoute="tts"}catch(e){}
- if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){try{window.__audioRegistry.lastError="device voice unavailable (no speechSynthesis)"}catch(e){}speakToast();return}
- var ss=window.speechSynthesis,seq=++_spkSeq;
- var prof=(typeof S!=="undefined"&&S&&S.profile)?S.profile:{};
- if(_spkBtn&&_spkBtn!==btn)_spkBtn.classList.remove("speaking");
- _spkBtn=btn||null;if(_spkBtn)_spkBtn.classList.add("speaking");
- var started=false,attempts=0,keepAlive=null;
- function clearBtn(){if(seq===_spkSeq){if(keepAlive){clearInterval(keepAlive);keepAlive=null}if(_spkBtn){_spkBtn.classList.remove("speaking");_spkBtn=null}}}
- function fail(){if(seq!==_spkSeq)return;clearBtn();speakToast()}
- function build(){
-  var u=new SpeechSynthesisUtterance(text);u.pitch=1.02;
-  u.rate=slow?0.68:(prof.voiceSpeed==="slow"?0.76:0.9);
-  var chosen=null;try{chosen=pickVoice(prof)}catch(e){}
-  if(chosen){try{u.voice=chosen}catch(e){}}
-  u.lang=safeUtterLang(chosen);
-  try{window.__lastSpeak={text:text,lang:u.lang,voiceName:chosen?String(chosen.name||""):null,voiceURI:chosen?String(chosen.voiceURI||""):null,voiceLocal:chosen?!!chosen.localService:null,voiceDefault:chosen?!!chosen.default:null,isIOS:isIOSDevice(),hasEnVoice:hasVoiceForLang("en"),hasSoVoice:hasVoiceForLang("so")}}catch(e){}
-  return u;
- }
- function go(){
-  if(seq!==_spkSeq)return;attempts++;
-  var u;try{u=build()}catch(e){fail();return}
-  u.onstart=function(){if(seq===_spkSeq){started=true;
-   if(keepAlive)clearInterval(keepAlive);keepAlive=setInterval(function(){if(seq!==_spkSeq){clearInterval(keepAlive);keepAlive=null;return}try{if(ss.paused)ss.resume()}catch(e){}},4000)}};
-  u.onend=function(){if(seq===_spkSeq)clearBtn()};
-  u.onerror=function(ev){if(seq!==_spkSeq)return;if(ev&&ev.error==="interrupted")return;if(attempts<3)setTimeout(go,180);else fail()};
-  try{ss.resume()}catch(e){}
-  try{ss.speak(u)}catch(e){if(attempts<3)setTimeout(go,180);else fail();return}
-  var myAttempt=attempts;
-  setTimeout(function(){
-   if(seq!==_spkSeq||started||attempts!==myAttempt)return;
-   var active=false;try{active=!!(ss.speaking||ss.pending)}catch(e){}
-   if(active){started=true;return}
-   if(attempts<3)go();else fail();
-  },1600);
- }
- refreshVoices();
- try{if(ss.speaking||ss.pending)ss.cancel()}catch(e){}
- go();
-}
 if("speechSynthesis" in window){try{refreshVoices();if(typeof speechSynthesis.addEventListener==="function")speechSynthesis.addEventListener("voiceschanged",function(){refreshVoices()});if(typeof speechSynthesis.onvoiceschanged!=="undefined")speechSynthesis.onvoiceschanged=function(){refreshVoices()}}catch(e){}
 try{document.addEventListener("pointerdown",function(){refreshVoices()},{once:true});document.addEventListener("touchend",function(){refreshVoices()},{once:true})}catch(e){}}
