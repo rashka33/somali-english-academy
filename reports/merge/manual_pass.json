@@ -1,0 +1,96 @@
+{
+ "L1.first.applePicture": {
+  "pass": true,
+  "detail": [
+   {
+    "word": "apple",
+    "loaded": true
+   }
+  ]
+ },
+ "L1.words.pictureCards": {
+  "pass": true,
+  "detail": [
+   "apple",
+   "book",
+   "cat",
+   "dog",
+   "egg",
+   "fish"
+  ]
+ },
+ "home.nextLessonButton": {
+  "pass": true,
+  "detail": "XIGA · CASHARKA 1 Alifbeetada A ilaa F Sii wad barashada"
+ },
+ "L92.coatPhoto": {
+  "pass": true,
+  "detail": [
+   "snow",
+   "coat",
+   "dress"
+  ]
+ },
+ "dict.coatPhoto": {
+  "pass": true,
+  "detail": [
+   "coat"
+  ]
+ },
+ "7c.tutorOpensItself": {
+  "pass": true,
+  "detail": {
+   "view": "tutor",
+   "lesson": false,
+   "textarea": true,
+   "lessonHelp": false,
+   "h1": "Macallinka AI"
+  }
+ },
+ "7c.tutorAnswers": {
+  "pass": true
+ },
+ "7c.backToHome": {
+  "pass": true
+ },
+ "7a.aboutHeadingsSeparated": {
+  "pass": true,
+  "detail": [
+   {
+    "text": "Waa maxay Somali English Academy? | What is Somali English Academy?",
+    "enBelow": true
+   },
+   {
+    "text": "Yaa sameeyay? | Who created it?",
+    "enBelow": true
+   },
+   {
+    "text": "Yaa loogu talagalay? | Who is it for?",
+    "enBelow": true
+   },
+   {
+    "text": "Cod Soomaali ah — af-Soomaali, waa la hubiyay | How the voice was made",
+    "enBelow": true
+   },
+   {
+    "text": "Su’aalo | Questions",
+    "enBelow": true
+   },
+   {
+    "text": "Waxa cusub | What’s new",
+    "enBelow": true
+   }
+  ]
+ },
+ "7d.noGamesFetched": {
+  "pass": true,
+  "detail": []
+ },
+ "7b.gedSentenceFixed": {
+  "pass": true
+ },
+ "noPageErrors": {
+  "pass": true,
+  "detail": []
+ }
+}

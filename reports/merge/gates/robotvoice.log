@@ -1,0 +1,17 @@
+PASS setup.registryLoaded 2922
+PASS code.speakDeviceGone 
+PASS A.noClipForText 
+PASS A.messageShown "Codka su’aashan weli lama diyaarin."
+PASS A.lastMissing "Zebras quietly juggle seventeen purple umbrellas."
+PASS A.routeNone 
+PASS A.buttonCleared 
+PASS A.nothingPlaying 
+PASS A.noDeviceVoice {"speak":0,"utterances":0}
+PASS A.secondMissMessage "Another sentence that has no clip at all."
+PASS B.recordedClipPlays {"how":"speak() on lesson 1 sentence: A book is on the table.","opened":"openLesson","route":"media","played":{"text":"A book is on the table.","bundle":0,"start":0,"dur":1.584,"route":"media"}}
+PASS B.noDeviceVoice {"speak":0,"utterances":0}
+PASS C.fallbackSilentWithMessage {"key":"1787","err":"webaudio buffer failed: bundle status 404"}
+PASS C.lastMissing 
+PASS C.noDeviceVoice {"speak":0,"utterances":0}
+PASS noPageErrors []
+PASS: 16/16

@@ -1893,3 +1893,25 @@ body.p1-focus #app{max-width:640px;margin:0 auto;padding-top:max(16px,env(safe-a
 .dict-tile .vocab-pic{align-self:center;margin-left:var(--s-3)}
 .live-entry>.vocab-pic{margin-bottom:var(--s-3)}
 .about-credits li{margin:6px 0;overflow-wrap:anywhere}
+
+/* Bug-fix Nov 28: the audio notice is a small status pill above the bottom nav; it never takes taps and clears itself */
+#spkToast{left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:420px;padding:10px 14px;border:0;border-radius:14px;background:var(--p1-deep);color:#fff;font-size:.875rem;font-weight:600;line-height:1.4;box-shadow:var(--p1-shadow)}
+@media (min-width:1024px){#spkToast{bottom:24px;left:264px}}
+body.p1-focus #spkToast,body.inLesson #spkToast{bottom:calc(104px + env(safe-area-inset-bottom))}
+
+/* Bug-fix Nov 28: Home leads with the next English lesson; citizenship keeps its own card and count */
+.p1-next{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;min-height:44px;padding:22px 24px;border:0;border-radius:var(--p1-r);background:var(--p1-teal);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 14px 30px -18px rgba(14,124,102,.9)}
+.p1-next:hover{background:var(--p1-deep)}
+.p1-next:focus-visible{outline:3px solid var(--p1-deep);outline-offset:3px}
+.p1-next .p1-eyebrow{margin:0;color:#cdeee4}
+.p1-next b{font-size:1.5rem;line-height:1.2;font-weight:750;letter-spacing:-.02em}
+.p1-next-cta{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-weight:700;font-size:1.0625rem}
+.p1-next-cta .simple-icon{width:20px;height:20px}
+.p1-cz-count{margin:-8px 0 16px!important;color:var(--ink-2)}
+.p1-cz-count b{color:var(--p1-deep)}
+.p1-progress .p1-ring-row p small{display:block;color:var(--ink-2);font-size:.8125rem}
+
+/* Item 7a: in the in-app About view both languages of a heading show; Somali is the heading, English sits under it */
+#app .about-page h2>span[lang="en"],#app .about-page summary>span[lang="en"]{display:block}
+#app .about-page h2>span[lang="en"]:not(.about-both){margin-top:4px;font-family:inherit;font-size:1rem;font-weight:600;letter-spacing:0;color:var(--ink-2)}
+#app .about-page summary>span[lang="en"]{margin-top:2px;font-size:.9375rem;font-weight:500;color:var(--ink-2)}

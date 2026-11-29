@@ -127,7 +127,7 @@ function fScrVoice(){
  function chips(attr,items,cur){return items.map(function(it){return '<button class="chipbtn '+(String(cur)===String(it[0])?"sel":"")+'" data-'+attr+'="'+it[0]+'">'+it[1]+"</button>"}).join("")}
  var avColors=["#0e5a8a","#0e7c86","#2e7d32","#b45309","#8a5a0e","#37598c"];
  var h=fSubHead("Codka & Muuqaalka","Voice & Display")
- +'<div class="card"><label for="fVoice">'+lng('Codka aad doorbidayso','Preferred voice')+'</label><select id="fVoice">'+voiceOptions(S.profile.voiceURI||"")+'</select>'
+ +'<div class="card"><label for="fVoice" hidden>'+lng('Codka aad doorbidayso','Preferred voice')+'</label><select id="fVoice" hidden>'+voiceOptions(S.profile.voiceURI||"")+'</select>'
  +'<p class="u-mt-3 small">'+uiIcon("mute")+' '+SND_SO+'<br><span lang="en">'+SND_EN+'</span></p>'
  +'<label>'+lng('Xawaaraha codka','Voice speed')+'</label><div class="u-row u-wrap">'+chips("fspeed",[["slow","🐢 Tartii / Slow"],["normal","▶ Caadi / Normal"]],S.profile.voiceSpeed||"normal")+'</div>'
  +'<label hidden>'+lng('Muuqaalka','Theme')+'</label><div class="u-row u-wrap" hidden>'+chips("ftheme",[["system","Nidaamka / System"],["light","Iftiin / Light"],["dark","Madow / Dark"]],th)+'</div>'

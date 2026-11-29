@@ -1,0 +1,13 @@
+PASS L1.first.applePicture [{"word":"apple","loaded":true}]
+PASS L1.words.pictureCards ["apple","book","cat","dog","egg","fish"]
+PASS home.nextLessonButton "XIGA · CASHARKA 1 Alifbeetada A ilaa F Sii wad barashada"
+PASS L92.coatPhoto ["snow","coat","dress"]
+PASS dict.coatPhoto ["coat"]
+PASS 7c.tutorOpensItself {"view":"tutor","lesson":false,"textarea":true,"lessonHelp":false,"h1":"Macallinka AI"}
+PASS 7c.tutorAnswers 
+PASS 7c.backToHome 
+PASS 7a.aboutHeadingsSeparated [{"text":"Waa maxay Somali English Academy? | What is Somali English Academy?","enBelow":true},{"text":"Yaa sameeyay? | Who created it?","enBelow":true},{"text":"Yaa loogu talagalay? | Who is it for?","enBelow":true},{"text":"Cod Soomaali ah — af-Soomaali, waa la hub
+PASS 7d.noGamesFetched []
+PASS 7b.gedSentenceFixed 
+PASS noPageErrors []
+PASS: 12/12

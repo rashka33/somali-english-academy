@@ -1,0 +1,23 @@
+✔ live results retain definitions, pronunciation and attribution (7.647087ms)
+✔ successful lookups remain available offline after recreating the client (8.650825ms)
+✔ missing words and connection failures have different outcomes (5.008471ms)
+✔ malformed responses and unsafe external links are never used (6.099615ms)
+✔ storage failure does not prevent a live result (2.761948ms)
+✔ Somali lookup uses only the Somali section, never same-spelling words in other languages (4.690283ms)
+✔ Somali lookup reports a missing Somali entry even when another language has the word (3.348738ms)
+✔ higher placement opens starting lesson, retains earlier review, locks next lesson (25.368937ms)
+✔ retaking placement never removes earned progress or moves learner backward (16.269546ms)
+✔ reload resumes all three answers even before IndexedDB commit finishes (16.34249ms)
+✔ unfinished placement never intercepts Lesson 1 (4.565383ms)
+✔ a pending answer save does not reopen placement after leaving (5.622584ms)
+✔ reload journal is isolated to its learner (9.081901ms)
+PASS: four tabs incl. More; Home = Continue, Review, journey; honest status labels; Baro AI page; focused home; placement strings; games never fetched; dictionary English-to-Somali index; lesson launch, unlocks and next lesson; unit browsing; lesson resources; collapsed definitions; live English and Somali; attribution; saved words and reload; offline/error states; single-language UI; language/appearance/large text; 320px mobile + desktop; practice/review/videos and backup accessible.
+✔ tests/ui.cjs (56223.689003ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56243.82565

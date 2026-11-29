@@ -5,11 +5,19 @@
  },
  "390px home.ring": {
   "pass": true,
-  "detail": "24 / 128"
+  "detail": "3 / 1000"
+ },
+ "390px home.citizenshipCount": {
+  "pass": true,
+  "detail": "24 / 128 su’aalood oo aad baratay"
  },
  "390px home.journey": {
   "pass": true,
-  "detail": "Baro"
+  "detail": "Ku celceli"
+ },
+ "390px home.nextLesson": {
+  "pass": true,
+  "detail": "XIGA · CASHARKA 4\nAlifbeetada S ilaa Z\nSii wad barashada"
  },
  "390px nav.destinations": {
   "pass": true,
@@ -80,6 +88,10 @@
   "pass": true,
   "detail": "Hello, Abdirashid."
  },
+ "390px home.route.p1Next": {
+  "pass": true,
+  "detail": "lesson"
+ },
  "390px home.route.academyContinue": {
   "pass": true,
   "detail": "lesson"
@@ -104,9 +116,30 @@
   "pass": true,
   "detail": "dict"
  },
+ "390px home.journey.learn": {
+  "pass": true,
+  "detail": {
+   "want": "next lesson",
+   "view": "lesson 4 step 0"
+  }
+ },
+ "390px home.journey.review": {
+  "pass": true,
+  "detail": {
+   "want": "English review",
+   "view": "review 4 step 0"
+  }
+ },
+ "390px home.journey.check": {
+  "pass": true,
+  "detail": {
+   "want": "check of the latest finished lesson in the stage",
+   "view": "lesson 3 step 9"
+  }
+ },
  "390px home.route.p1Tutor": {
   "pass": true,
-  "detail": "lesson"
+  "detail": "tutor"
  },
  "390px home.cta.resumes": {
   "pass": true,
@@ -134,7 +167,7 @@
   "pass": true,
   "detail": {
    "border": "none",
-   "bg": "rgb(225, 241, 236)"
+   "bg": "color(srgb 0.816157 0.908392 0.883451)"
   }
  },
  "audio.allLinesRegistered": {
@@ -150,7 +183,7 @@
  },
  "390px audio.questionClipPlays.ms": {
   "pass": true,
-  "detail": 593
+  "detail": 1419
  },
  "390px audio.questionClipPlays": {
   "pass": true,
@@ -216,7 +249,7 @@
  },
  "390px cit.date.keepsBehaviour": {
   "pass": true,
-  "detail": "Taariikhda wareysiga\n93 maalmood"
+  "detail": "Taariikhda wareysiga\n92 maalmood"
  },
  "390px cit.part.cards": {
   "pass": true
@@ -235,7 +268,10 @@
  },
  "390px persist.ring.afterRefresh": {
   "pass": true,
-  "detail": "27"
+  "detail": [
+   "3",
+   "27 / 128 su’aalood oo aad baratay"
+  ]
  },
  "390px no.pageErrors": {
   "pass": true,
@@ -247,11 +283,19 @@
  },
  "1280px home.ring": {
   "pass": true,
-  "detail": "24 / 128"
+  "detail": "3 / 1000"
+ },
+ "1280px home.citizenshipCount": {
+  "pass": true,
+  "detail": "24 / 128 su’aalood oo aad baratay"
  },
  "1280px home.journey": {
   "pass": true,
-  "detail": "Baro"
+  "detail": "Ku celceli"
+ },
+ "1280px home.nextLesson": {
+  "pass": true,
+  "detail": "XIGA · CASHARKA 4\nAlifbeetada S ilaa Z\nSii wad barashada"
  },
  "1280px nav.destinations": {
   "pass": true,
@@ -291,6 +335,10 @@
   "pass": true,
   "detail": "Hello, Abdirashid."
  },
+ "1280px home.route.p1Next": {
+  "pass": true,
+  "detail": "lesson"
+ },
  "1280px home.route.academyContinue": {
   "pass": true,
   "detail": "lesson"
@@ -315,9 +363,30 @@
   "pass": true,
   "detail": "dict"
  },
+ "1280px home.journey.learn": {
+  "pass": true,
+  "detail": {
+   "want": "next lesson",
+   "view": "lesson 4 step 0"
+  }
+ },
+ "1280px home.journey.review": {
+  "pass": true,
+  "detail": {
+   "want": "English review",
+   "view": "review 4 step 0"
+  }
+ },
+ "1280px home.journey.check": {
+  "pass": true,
+  "detail": {
+   "want": "check of the latest finished lesson in the stage",
+   "view": "lesson 3 step 9"
+  }
+ },
  "1280px home.route.p1Tutor": {
   "pass": true,
-  "detail": "lesson"
+  "detail": "tutor"
  },
  "1280px home.cta.resumes": {
   "pass": true,
@@ -345,7 +414,7 @@
   "pass": true,
   "detail": {
    "border": "none",
-   "bg": "color(srgb 0.816157 0.908392 0.883451)"
+   "bg": "rgb(225, 241, 236)"
   }
  },
  "1280px audio.question.noMissingState": {
@@ -353,7 +422,7 @@
  },
  "1280px audio.questionClipPlays.ms": {
   "pass": true,
-  "detail": 61
+  "detail": 72
  },
  "1280px audio.questionClipPlays": {
   "pass": true,
@@ -419,7 +488,7 @@
  },
  "1280px cit.date.keepsBehaviour": {
   "pass": true,
-  "detail": "Taariikhda wareysiga\n93 maalmood"
+  "detail": "Taariikhda wareysiga\n92 maalmood"
  },
  "1280px cit.part.cards": {
   "pass": true
@@ -438,7 +507,10 @@
  },
  "1280px persist.ring.afterRefresh": {
   "pass": true,
-  "detail": "27"
+  "detail": [
+   "3",
+   "27 / 128 su’aalood oo aad baratay"
+  ]
  },
  "1280px no.pageErrors": {
   "pass": true,

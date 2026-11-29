@@ -68,49 +68,16 @@ function uiIcon(name,cls){return '<svg class="ui-ic'+(cls?" "+cls:"")+'" viewBox
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function norm(s){return String(s||"").toLowerCase().trim().replace(/[.,!?;:'"]/g,"").replace(/\s+/g," ")}
 function shuffle(a,seed){var arr=a.slice();var s=seed||7;for(var i=arr.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor((s/233280)*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t}return arr}
-var _spkSeq=0,_spkBtn=null,_spkToastAt=0,_voicesCache=[];
-function refreshVoices(){try{if("speechSynthesis" in window){var v=speechSynthesis.getVoices();if(v&&v.length)_voicesCache=v}}catch(e){}return _voicesCache}
-function voiceScore(v){
- var n=(" "+String(v.name||"").toLowerCase()+" "),lang=String(v.lang||"").replace("_","-").toLowerCase(),s=0;
- if(/^en-us/.test(lang))s+=55;else if(/^en-gb/.test(lang))s+=50;else if(/^en/.test(lang))s+=15;else return -999;
- if(n.indexOf(" google us english ")>=0||n.trim()==="google us english")s+=130;
- else if(n.indexOf("google uk english female")>=0)s+=125;
- else if(n.indexOf("google")>=0&&n.indexOf("english")>=0)s+=105;
- if(n.indexOf("microsoft")>=0&&(n.indexOf("natural")>=0||n.indexOf("online")>=0||n.indexOf("neural")>=0))s+=120;
- else if(n.indexOf("natural")>=0||n.indexOf("neural")>=0)s+=90;
- if(n.indexOf("samantha")>=0)s+=95;
- if(n.indexOf("karen")>=0||n.indexOf("moira")>=0||n.indexOf("daniel")>=0||n.indexOf("serena")>=0||n.indexOf("kate")>=0||n.indexOf("fiona")>=0||n.indexOf("tessa")>=0||n.indexOf("alex")>=0)s+=70;
- if(n.indexOf("premium")>=0||n.indexOf("enhanced")>=0)s+=65;
- if(n.indexOf("zira")>=0||n.indexOf("aria")>=0||n.indexOf("jenny")>=0||n.indexOf("guy")>=0||n.indexOf("david")>=0||n.indexOf("hazel")>=0||n.indexOf("susan")>=0)s+=45;
- if(v.default)s+=8;
- if(n.indexOf("compact")>=0)s-=110;
- if(n.indexOf("eloquence")>=0||n.indexOf("espeak")>=0||n.indexOf("pico")>=0)s-=90;
- if(/ (fred|albert|zarvox|whisper|bells|cellos|bubbles|bad news|good news|boing|trinoids|hysterical|deranged|bahh|organ|superstar|junior|ralph|kathy|princess|bruce|agnès|agnes) /.test(n))s-=160;
- return s;
-}
-function sortedVoices(){var vs=refreshVoices().filter(function(v){return /^en/i.test(v.lang||"")});return vs.slice().sort(function(a,b){return voiceScore(b)-voiceScore(a)})}
-function isIOSDevice(){try{var ua=String(navigator.userAgent||"");if(/iP(hone|ad|od)/i.test(ua))return true;if(String(navigator.platform||"")==="MacIntel"&&(navigator.maxTouchPoints||0)>1)return true}catch(e){}return false}
-function voiceLang(v){return String((v&&v.lang)||"").replace("_","-").toLowerCase()}
-function hasVoiceForLang(prefix){prefix=String(prefix||"").toLowerCase();var vs=refreshVoices();for(var i=0;i<vs.length;i++){var l=voiceLang(vs[i]);if(l===prefix||l.indexOf(prefix+"-")===0)return true}return false}
-function pickVoice(prof){
- var vs=refreshVoices();if(!vs.length)return null;
- if(isIOSDevice())return null;
- var en=vs.filter(function(v){return /^en/i.test(v.lang||"")});if(!en.length)return null;
- if(prof&&prof.voiceURI){for(var i=0;i<en.length;i++){if(en[i].voiceURI===prof.voiceURI&&(en[i].default||en[i].localService))return en[i]}}
- for(var d=0;d<en.length;d++){if(en[d].default)return en[d]}
- var local=en.filter(function(v){return !!v.localService});
- if(local.length){local.sort(function(a,b){return voiceScore(b)-voiceScore(a)});return local[0]}
- return null;
-}
-function safeUtterLang(chosen){
- if(chosen&&chosen.lang)return chosen.lang;
- var vs=refreshVoices();
- for(var i=0;i<vs.length;i++){if(voiceLang(vs[i])==="en-us")return vs[i].lang}
- for(var j=0;j<vs.length;j++){if(/^en/i.test(vs[j].lang||""))return vs[j].lang}
- if(vs.length&&vs[0].lang)return vs[0].lang;
- return "en-US";
-}
-function speakToast(){var now=Date.now();if(now-_spkToastAt<8000)return;_spkToastAt=now;var t=document.getElementById("spkToast");if(!t){t=document.createElement("div");t.id="spkToast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent="🔊 Codku ma bilaaban. Hubi in codka telefoonku furan yahay, aamusku (silent) dansan yahay, kadib mar kale taabo. / The voice did not start. Check the phone volume, turn silent mode off, then tap again.";t.classList.add("show");clearTimeout(window.__spkT);window.__spkT=setTimeout(function(){t.classList.remove("show")},6000)}
+var _spkSeq=0,_spkBtn=null,_spkToastAt=0,_audioEpoch=0;
+// Audio notices (owner, Nov 28): one small status line that clears itself after 4 s and on every screen change.
+function audioNotice(msg){var t=document.getElementById("spkToast");if(!t){t=document.createElement("div");t.id="spkToast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;t.classList.add("show");clearTimeout(window.__spkT);window.__spkT=setTimeout(function(){t.classList.remove("show")},4000)}
+function hideAudioNotice(){clearTimeout(window.__spkT);var t=document.getElementById("spkToast");if(t)t.classList.remove("show")}
+function speakToast(){var now=Date.now();if(now-_spkToastAt<8000)return;_spkToastAt=now;audioNotice("🔊 Codku ma bilaaban. Hubi in codka telefoonku furan yahay, aamusku (silent) dansan yahay, kadib mar kale taabo. / The voice did not start. Check the phone volume, turn silent mode off, then tap again.")}
+// A text with no recorded clip plays nothing (no device voice anywhere in the academy) and says so.
+function noClip(btn,text){try{window.__audioRegistry.lastRoute="none";window.__audioRegistry.lastError="no recorded clip";if(text!=null)window.__audioRegistry.lastMissing=String(text)}catch(e){}if(_spkBtn){_spkBtn.classList.remove("speaking");_spkBtn=null}if(btn)try{btn.classList.remove("speaking")}catch(e){}audioNotice("Codka su’aashan weli lama diyaarin.")}
+// One sound at a time: stop whatever plays or is about to start; the epoch lets delayed callers notice a screen change.
+function stopAllAudio(){try{if(window.__dictionaryAudio)window.__dictionaryAudio.pause()}catch(e){}_audioEpoch++;++_spkSeq;_recOpts=null;try{stopRecorded()}catch(e){}try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}if(_spkBtn){_spkBtn.classList.remove("speaking");_spkBtn=null}hideAudioNotice()}
+function audioEpoch(){return _audioEpoch}
 var _audioReg={loaded:false,failed:false,loading:null,bundles:[],map:{},normMap:{},clips:0};
 var _audioCtx=null,_audioBuffers={},_audioBufferPromises={},_audioCurrent=null;
 var _mediaEl=null,_mediaState=null,_mediaSrc=null;
@@ -225,7 +192,7 @@ function playMediaClip(text,clip,slow,btn,seq){
  el.addEventListener("ended",onEnded);
  el.addEventListener("error",onError);
  el.addEventListener("loadedmetadata",onMeta);
- var wait=_strictSeq===seq?5000:1200;watchdog=setTimeout(function(){if(!started)failover("media did not start within "+wait+"ms")},wait);
+ var wait=5000;watchdog=setTimeout(function(){if(!started)failover("media did not start within "+wait+"ms")},wait);
  try{
   if(_mediaSrc!==url){_mediaSrc=url;el.src=url}
   try{el.playbackRate=rate}catch(e){}
@@ -252,10 +219,9 @@ function playWebAudioClip(text,clip,slow,btn,seq){
   try{window.__audioRegistry.lastFallback=text}catch(e){}
   clearBtn();
   try{window.__audioRegistry.lastRoute="none";window.__audioRegistry.lastMissing=text}catch(e){}
-  if(_strictSeq===seq){recDone(seq,false);return}
   recDone(seq,false);speakToast();
  }
- var watchdog=setTimeout(function(){if(!started)fallback()},_strictSeq===seq?8000:1200);
+ var watchdog=setTimeout(function(){if(!started)fallback()},8000);
  var ctx=getAudioCtx();
  if(!ctx){try{window.__audioRegistry.lastError="webaudio route unavailable (no AudioContext)"}catch(e){}fallback();return}
  loadAudioBuffer(ctx,bundleIdx).then(function(buf){
@@ -281,6 +247,7 @@ function recOpt(seq){return _recOpts&&_recOpts.seq===seq?_recOpts.o:null}
 function recDone(seq,ok){var o=recOpt(seq);if(!o||!o.onDone)return;_recOpts=null;try{o.onDone(ok)}catch(e){}}
 function playRecorded(text,clip,slow,btn,strict,opts){
  var seq=++_spkSeq;_strictSeq=strict?seq:0;_recOpts=opts?{seq:seq,o:opts}:null;
+ try{if(window.__dictionaryAudio)window.__dictionaryAudio.pause()}catch(e){}
  stopRecorded(!!(opts&&opts.keepPlaying));
  try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}
  if(_spkBtn&&_spkBtn!==btn)_spkBtn.classList.remove("speaking");
@@ -291,19 +258,12 @@ function speak(text,slow,btn){
  text=String(text==null?"":text).trim();if(!text)return;
  var clip=null;try{clip=lookupAudioClip(text)}catch(e){clip=null}
  if(clip){playRecorded(text,clip,slow,btn);return}
- if(!_audioReg.loaded&&!_audioReg.failed){try{loadAudioRegistry()}catch(e){}}
- noClip(text,btn);
-}
-// no recorded clip (or it could not play): silence, clear the button, the existing toast once, and record the gap.
-// The device voice is never used: every voice on the site is a recorded clip.
-function noClip(text,btn){
- ++_spkSeq;try{stopRecorded()}catch(e){}
- try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}
- if(_spkBtn){_spkBtn.classList.remove("speaking");_spkBtn=null}
- if(btn){try{btn.classList.remove("speaking")}catch(e){}}
- try{window.__audioRegistry.lastRoute="none";window.__audioRegistry.lastMissing=text}catch(e){}
- speakToast();
+ var seq=++_spkSeq,ep=_audioEpoch;stopRecorded();
+ if(!_audioReg.loaded&&!_audioReg.failed){
+  // the clip list is still loading: play once it arrives, unless something else started or the screen changed
+  try{loadAudioRegistry().then(function(){if(seq!==_spkSeq||ep!==_audioEpoch)return;var c2=null;try{c2=lookupAudioClip(text)}catch(e){}if(c2)playRecorded(text,c2,slow,btn);else noClip(btn,text)})}catch(e){noClip(btn,text)}
+  return;
+ }
+ noClip(btn,text);
 }
 try{loadAudioRegistry()}catch(e){}
-if("speechSynthesis" in window){try{refreshVoices();if(typeof speechSynthesis.addEventListener==="function")speechSynthesis.addEventListener("voiceschanged",function(){refreshVoices()});if(typeof speechSynthesis.onvoiceschanged!=="undefined")speechSynthesis.onvoiceschanged=function(){refreshVoices()}}catch(e){}
-try{document.addEventListener("pointerdown",function(){refreshVoices()},{once:true});document.addEventListener("touchend",function(){refreshVoices()},{once:true})}catch(e){}}

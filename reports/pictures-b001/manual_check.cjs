@@ -1,4 +1,4 @@
-// Pictures batch 1: manual pass -> reports/pictures-b001/manual_check.json + screenshots
+// Pictures batch 1 (+ coat, Nov 28 merge): manual pass -> reports/pictures-b001/manual_check.json + screenshots
 // NODE_PATH=... CHROMIUM_PATH=... node reports/pictures-b001/manual_check.cjs [port]   (static server on 127.0.0.1)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -24,7 +24,7 @@ const loadAll = async p => { await p.evaluate(async () => { for (const i of docu
   ok('setup.noPicturesOnWelcome', reqs.length === 0, reqs);
   await p.click('#welcomeStart'); await sleep(1200);
   await p.evaluate(() => { S.profile.sndNote = true; save(); });
-  ok('registry.loaded', await p.evaluate(() => PIC_REG && Object.keys(PIC_REG).length === 99 && Object.keys(PIC_ALIAS).length === 41), await p.evaluate(() => [Object.keys(PIC_REG || {}).length, Object.keys(PIC_ALIAS).length]));
+  ok('registry.loaded', await p.evaluate(() => PIC_REG && Object.keys(PIC_REG).length === 100 && Object.keys(PIC_ALIAS).length === 41), await p.evaluate(() => [Object.keys(PIC_REG || {}).length, Object.keys(PIC_ALIAS).length]));
 
   // lesson 1, first screen: the word row (apple)
   await p.evaluate(() => { openLesson(1); }); await sleep(900); await loadAll(p);
@@ -58,20 +58,23 @@ const loadAll = async p => { await p.evaluate(async () => { for (const i of docu
   ok('L61.words.water', ps.some(x => x.word === 'water' && x.loaded));
   await p.screenshot({ path: path.join(OUT, 'L61_new_words.png'), fullPage: true });
 
-  // lesson 92 (coat, no picture): coat renders exactly as before; lesson 101 (taught as "clean bedroom"): alias works
+  // lesson 92: coat now has its photo (merge, Nov 28); "sunny" (no picture) renders exactly as before; lesson 101 (taught as "clean bedroom"): alias works
   await show(p, 92, 2); await sleep(800);
-  const coat = await p.evaluate(() => { const row = Array.from(document.querySelectorAll('#app .vitem')).find(el => /^coat$/i.test(el.querySelector('b').textContent.trim())); if (!row) return null; return { img: !!row.querySelector('img'), wait: !!row.querySelector('.pic-wait'), emptyHost: !!row.querySelector('.pic-host:empty'), visual: !!row.querySelector('.visEm,.visSvg,.visTile'), visualExpected: !!visualFor('coat'), html: row.innerHTML.length }; });
-  ok('L92.coat.rendersNormally', coat && !coat.img && !coat.wait && !coat.emptyHost && coat.visual === coat.visualExpected, coat);
-  await p.screenshot({ path: path.join(OUT, 'L92_coat_no_picture.png'), fullPage: true });
+  await loadAll(p);
+  ps = await pics(p);
+  ok('L92.coat.hasPicture', ps.some(x => x.word === 'coat' && x.loaded), ps.map(x => x.word));
+  const coat = await p.evaluate(() => { const row = Array.from(document.querySelectorAll('#app .vitem')).find(el => /^sunny$/i.test(el.querySelector('b').textContent.trim())); if (!row) return null; return { img: !!row.querySelector('img'), wait: !!row.querySelector('.pic-wait'), emptyHost: !!row.querySelector('.pic-host:empty'), visual: !!row.querySelector('.visEm,.visSvg,.visTile'), visualExpected: !!visualFor('sunny'), html: row.innerHTML.length }; });
+  ok('L92.noPicture.sunnyRendersNormally', coat && !coat.img && !coat.wait && !coat.emptyHost && coat.visual === coat.visualExpected, coat);
+  await p.screenshot({ path: path.join(OUT, 'L92_coat_and_sunny.png'), fullPage: true });
   await show(p, 101, 2); await sleep(800); await loadAll(p);
   ps = await pics(p);
   ok('L101.alias.cleanBedroom', ps.some(x => x.word === 'bedroom' && x.loaded), { vocab: await p.evaluate(() => cur.vocab.map(v => v.en)), pics: ps.map(x => x.word) });
 
-  // the same markup for coat as a build without pictures: compare against an empty registry
+  // a word without a picture (sunny): the same markup as a build without pictures: compare against an empty registry
   await show(p, 92, 2);
-  const before = await p.evaluate(() => { return Array.from(document.querySelectorAll('#app .vitem')).find(el => /^coat$/i.test(el.querySelector('b').textContent.trim())).outerHTML; });
-  const without = await p.evaluate(() => { const keep = PIC_REG; PIC_REG = {}; renderLesson(); const h = Array.from(document.querySelectorAll('#app .vitem')).find(el => /^coat$/i.test(el.querySelector('b').textContent.trim())).outerHTML; PIC_REG = keep; return h; });
-  ok('L92.coat.identicalToNoPictures', before === without);
+  const before = await p.evaluate(() => { return Array.from(document.querySelectorAll('#app .vitem')).find(el => /^sunny$/i.test(el.querySelector('b').textContent.trim())).outerHTML; });
+  const without = await p.evaluate(() => { const keep = PIC_REG; PIC_REG = {}; renderLesson(); const h = Array.from(document.querySelectorAll('#app .vitem')).find(el => /^sunny$/i.test(el.querySelector('b').textContent.trim())).outerHTML; PIC_REG = keep; return h; });
+  ok('L92.noPicture.identicalToNoPictures', before === without);
 
   // dictionary: course rows, lesson tiles and the full entry
   await p.evaluate(() => { window.__seaGo('dict'); }); await sleep(900);
@@ -81,10 +84,15 @@ const loadAll = async p => { await p.evaluate(async () => { for (const i of docu
     ok('dict.' + w, ps.some(x => x.word === w && x.loaded), ps.map(x => x.word + ':' + x.w + 'x' + x.h));
     if (w === 'apple') await p.screenshot({ path: path.join(OUT, 'dict_apple.png'), fullPage: true });
   }
-  await p.fill('#dictionaryQuery', 'coat'); await p.evaluate(() => document.getElementById('dictionaryForm').requestSubmit()); await sleep(1800);
+  for (const w of ['coat']) {
+    await p.fill('#dictionaryQuery', w); await p.evaluate(() => document.getElementById('dictionaryForm').requestSubmit()); await sleep(1800); await loadAll(p);
+    ps = await pics(p); ok('dict.' + w, ps.some(x => x.word === w && x.loaded), ps.map(x => x.word + ':' + x.w + 'x' + x.h));
+    await p.screenshot({ path: path.join(OUT, 'dict_coat.png'), fullPage: true });
+  }
+  await p.fill('#dictionaryQuery', 'sunny'); await p.evaluate(() => document.getElementById('dictionaryForm').requestSubmit()); await sleep(1800);
   ps = await pics(p);
-  ok('dict.coat.noPicture', !ps.some(x => x.word === 'coat') && await p.evaluate(() => !document.querySelector('#app .pic-wait')), ps.map(x => x.word));
-  await p.screenshot({ path: path.join(OUT, 'dict_coat.png'), fullPage: true });
+  ok('dict.sunny.noPicture', ps.length === 0 && await p.evaluate(() => !document.querySelector('#app .pic-wait')), ps.map(x => x.word));
+  await p.screenshot({ path: path.join(OUT, 'dict_sunny_no_picture.png'), fullPage: true });
 
   // flashcards (Review, picture stage 1) and the word bank grid use the same picture
   await p.evaluate(() => { ensureVisual(); S.srs = [{ en: 'apple', so: 'tufaax', box: 0, due: Date.now() - 1000 }]; S.visual.stages.apple = 1; setNav('review'); renderReview(); }); await sleep(700); await loadAll(p);
@@ -94,8 +102,8 @@ const loadAll = async p => { await p.evaluate(async () => { for (const i of docu
   await p.evaluate(() => { wbQuery = 'chicken'; renderWordBank(); }); await sleep(700); await loadAll(p);
   ps = await pics(p);
   ok('wordbank.chicken', ps.some(x => x.word === 'chicken' && x.loaded), ps);
-  await p.evaluate(() => { wbQuery = 'coat'; renderWordBank(); }); await sleep(500);
-  ok('wordbank.coatNoPicture', !(await pics(p)).some(x => x.word === 'coat'));
+  await p.evaluate(() => { wbQuery = 'sunny'; renderWordBank(); }); await sleep(500);
+  ok('wordbank.sunnyNoPicture', (await pics(p)).length === 0);
   await p.evaluate(() => { wbQuery = ''; });
 
   // a picture that fails to load removes itself and the page keeps working
@@ -108,7 +116,7 @@ const loadAll = async p => { await p.evaluate(async () => { for (const i of docu
   // credits: the About page lists every attribution
   await p.goto(ORIGIN + '/about.html'); await sleep(800);
   const cr = await p.evaluate(() => ({ n: document.querySelectorAll('#pictureCredits .about-credits li').length, links: document.querySelectorAll('#pictureCredits .about-credits a[href^="https://"]').length, heading: (document.querySelector('#pictureCredits h2') || {}).textContent }));
-  ok('credits.about99', cr.n === 99 && cr.links === 99 && cr.heading === 'Picture credits', cr);
+  ok('credits.about100', cr.n === 100 && cr.links === 100 && cr.heading === 'Picture credits', cr);
   await p.click('#pictureCredits summary'); await sleep(300);
   await p.locator('#pictureCredits').screenshot({ path: path.join(OUT, 'about_picture_credits.png') });
   ok('credits.noSideScroll', await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
@@ -116,7 +124,7 @@ const loadAll = async p => { await p.evaluate(async () => { for (const i of docu
   await p.goto(BASE); await sleep(1500);
   await p.evaluate(() => { setNav('about'); renderAbout(); });
   await p.waitForFunction(() => document.querySelectorAll('#app #pictureCredits .about-credits li').length > 0, null, { timeout: 8000 }).catch(() => {});
-  ok('credits.inAppAbout99', await p.evaluate(() => document.querySelectorAll('#app #pictureCredits .about-credits li').length === 99), await p.evaluate(() => document.querySelectorAll('#app #pictureCredits li').length));
+  ok('credits.inAppAbout100', await p.evaluate(() => document.querySelectorAll('#app #pictureCredits .about-credits li').length === 100), await p.evaluate(() => document.querySelectorAll('#app #pictureCredits li').length));
   ok('noPageErrors', errs.length === 0, errs);
 
   // service worker: images are not precached; a viewed picture lands in sea-images and is served offline
@@ -125,7 +133,7 @@ const loadAll = async p => { await p.evaluate(async () => { for (const i of docu
   const q = await c2.newPage();
   await q.goto(BASE); await q.evaluate(() => navigator.serviceWorker.ready); await sleep(1500);
   const sw = await q.evaluate(async () => { const keys = await caches.keys(); const main = keys.find(k => k.startsWith('sea-f')); const mc = main ? (await (await caches.open(main)).keys()).map(r => new URL(r.url).pathname) : []; return { keys, main, coreImages: mc.filter(u => /\/images\//.test(u)) }; });
-  ok('sw.cacheBumped', sw.main === 'sea-f59-pictures-b001', sw.keys);
+  ok('sw.cacheBumped', sw.main === 'sea-f60-bugfix-merge', sw.keys);
   ok('sw.noImagesInCore', sw.coreImages.length === 0, sw.coreImages);
   await q.reload(); await sleep(1500);
   await q.evaluate(async () => { const r = await fetch('images/b001/banana.webp'); return r.status; });

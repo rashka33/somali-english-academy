@@ -1,0 +1,83 @@
+{
+ "setup.registryLoaded": {
+  "pass": true,
+  "detail": 2922
+ },
+ "code.speakDeviceGone": {
+  "pass": true
+ },
+ "A.noClipForText": {
+  "pass": true
+ },
+ "A.messageShown": {
+  "pass": true,
+  "detail": "Codka su’aashan weli lama diyaarin."
+ },
+ "A.lastMissing": {
+  "pass": true,
+  "detail": "Zebras quietly juggle seventeen purple umbrellas."
+ },
+ "A.routeNone": {
+  "pass": true
+ },
+ "A.buttonCleared": {
+  "pass": true
+ },
+ "A.nothingPlaying": {
+  "pass": true
+ },
+ "A.noDeviceVoice": {
+  "pass": true,
+  "detail": {
+   "speak": 0,
+   "utterances": 0
+  }
+ },
+ "A.secondMissMessage": {
+  "pass": true,
+  "detail": "Another sentence that has no clip at all."
+ },
+ "B.recordedClipPlays": {
+  "pass": true,
+  "detail": {
+   "how": "speak() on lesson 1 sentence: A book is on the table.",
+   "opened": "openLesson",
+   "route": "media",
+   "played": {
+    "text": "A book is on the table.",
+    "bundle": 0,
+    "start": 0,
+    "dur": 1.584,
+    "route": "media"
+   }
+  }
+ },
+ "B.noDeviceVoice": {
+  "pass": true,
+  "detail": {
+   "speak": 0,
+   "utterances": 0
+  }
+ },
+ "C.fallbackSilentWithMessage": {
+  "pass": true,
+  "detail": {
+   "key": "1787",
+   "err": "webaudio buffer failed: bundle status 404"
+  }
+ },
+ "C.lastMissing": {
+  "pass": true
+ },
+ "C.noDeviceVoice": {
+  "pass": true,
+  "detail": {
+   "speak": 0,
+   "utterances": 0
+  }
+ },
+ "noPageErrors": {
+  "pass": true,
+  "detail": []
+ }
+}

@@ -67,7 +67,7 @@
   function ensureFeature(destination) {
     if (destination === 'cit' && typeof renderCitizenship !== 'function') return loadScript('citizenship.js');
     if (destination === 'ai' && typeof renderBaroAI !== 'function') return loadScript('baro-ai.js');
-    if (destination === 'play' && typeof renderPlay !== 'function') return loadScript('world.js').then(function () { return loadScript('games.js'); });
+    // the games ('play') stay unlinked: their code (world.js, games.js) is kept in the repo but never fetched
     return Promise.resolve();
   }
   window.__seaGo = go;
@@ -137,22 +137,33 @@
     var c = S.citizenship || {}, ed = c.edition === '2008' ? '2008' : '2025', st = (c.civ || {})[ed] || {}, tot = c.senior ? 20 : ed === '2025' ? 128 : 100;
     return { k: Math.min(tot, Object.keys(st.known || {}).length), tot: tot, mocks: st.mocks || [] };
   }
+  // "Is tijaabi": the check (Hubin) of the learner's latest finished lesson in the current stage, or of the current lesson
+  function openStageCheck(lesson) {
+    var st = STAGES12[stage12Of(lesson.n)], n = lesson.n;
+    for (var k = lesson.n - 1; k >= st[2]; k--) { if (S.completed['L' + k]) { n = k; break; } }
+    openLesson(n);
+    if (view === 'lesson' && cur && cur.n === n) { step = 9; qIdx = 0; qCorrect = 0; renderLesson(); }
+  }
   function openCit(route) { if (typeof openCitizenship === 'function') openCitizenship(route); else { window.__czRoute = route; go('cit'); } }
   renderHome = function () {
-    var lesson = nextLesson(), first = String(S.profile.name || '').trim().split(/\s+/)[0], c = citizenshipState(), part = c.tot ? c.k / c.tot : 0;
-    var passed = c.mocks.some(function (m) { return m.ok; });
-    var steps = [['session', 'book', t('Baro', 'Learn'), part >= 0.5], ['cards', 'target', t('Ku celceli', 'Practise'), part >= 0.9], ['mock', 'flag', t('Is tijaabi', 'Test yourself'), passed]];
+    var lesson = nextLesson(), first = String(S.profile.name || '').trim().split(/\s+/)[0], c = citizenshipState();
+    // English drives the journey and the ring (owner, Nov 28); citizenship keeps its own card
+    var done = Object.keys(S.completed || {}).filter(function (k) { return /^L\d+$/.test(k); }).length, part = LESSONS.length ? done / LESSONS.length : 0;
+    var si = stage12Of(lesson.n), due = typeof dueCards === 'function' ? dueCards().length : 0;
+    var steps = [['learn', 'book', t('Baro', 'Learn'), stageDone(si) > 0], ['review', 'target', t('Ku celceli', 'Practise'), !!(S.srs && S.srs.length) && !due], ['check', 'flag', t('Is tijaabi', 'Test yourself'), stageComplete(si)]];
     var now = steps.findIndex(function (s) { return !s[3]; });
     var r = 46, len = 2 * Math.PI * r, art = window.__p1Art;
     app.innerHTML = '<div class="p1-home">'
       + '<header class="p1-greet"><h1>' + (first ? t('Salaan, ', 'Hello, ') + esc(first) + '.' : t('Salaan.', 'Hello.')) + '</h1><p>' + t('Tallaabo yar maanta. Kalsooni badan berri.', 'A small step today. More confidence tomorrow.') + '</p></header>'
+      + '<button type="button" class="p1-next" id="p1Next"><span class="p1-eyebrow">' + t('Xiga', 'Next') + ' · ' + t('Casharka ', 'Lesson ') + lesson.n + '</span><b>' + esc(title(lesson)) + '</b><span class="p1-next-cta">' + t('Sii wad barashada', 'Continue learning') + icon('arrow') + '</span></button>'
       + '<section class="p1-hero"><div class="p1-hero-text"><p class="p1-eyebrow">' + t('Qorshaha maanta', 'Today’s plan') + '</p><h2>' + t('U diyaargarow jinsiyadda.', 'Prepare for citizenship.') + '</h2><p>' + t('10 daqiiqo. Hal tallaabo oo kuu dhow.', '10 minutes. One step closer.') + '</p>'
-      + '<button type="button" class="p1-primary" id="p1Today">' + t('Sii wad barashada', 'Continue learning') + icon('arrow') + '</button></div>' + art('capitol', 'p1-hero-art') + '</section>'
+      + '<p class="p1-cz-count" id="p1CzCount"><b>' + c.k + ' / ' + c.tot + '</b> ' + t('su’aalood oo aad baratay', 'questions learned') + '</p>'
+      + '<button type="button" class="p1-outline" id="p1Today">' + t('Bilow', 'Start') + icon('arrow') + '</button></div>' + art('capitol', 'p1-hero-art') + '</section>'
       + '<div class="p1-two"><section class="p1-card p1-journey"><h2>' + t('Safarkaaga', 'Your journey') + '</h2><ol class="p1-steps">' + steps.map(function (s, i) {
           var state = s[3] ? 'is-done' : i === now ? 'is-now' : 'is-later';
-          return '<li class="' + state + '"><button type="button" data-czgo="' + s[0] + '"' + (i === now ? ' aria-current="step"' : '') + '><span class="p1-step-ic">' + icon(s[3] ? 'check' : s[1]) + '</span><span>' + s[2] + '</span></button></li>';
+          return '<li class="' + state + '"><button type="button" data-step="' + s[0] + '"' + (i === now ? ' aria-current="step"' : '') + '><span class="p1-step-ic">' + icon(s[3] ? 'check' : s[1]) + '</span><span>' + s[2] + '</span></button></li>';
         }).join('') + '</ol></section>'
-      + '<section class="p1-card p1-progress"><h2>' + t('Horumarkaaga', 'Your progress') + '</h2><div class="p1-ring-row"><div class="p1-ring" role="img" aria-label="' + c.k + ' / ' + c.tot + '"><svg viewBox="0 0 108 108" aria-hidden="true"><circle class="bg" cx="54" cy="54" r="' + r + '"/><circle class="fg" cx="54" cy="54" r="' + r + '" stroke-dasharray="' + len.toFixed(1) + '" stroke-dashoffset="' + (len * (1 - part)).toFixed(1) + '"/></svg><b>' + c.k + '</b></div><p>' + t('su’aalood oo aad baratay', 'questions learned') + '</p></div></section></div>'
+      + '<section class="p1-card p1-progress"><h2>' + t('Horumarkaaga', 'Your progress') + '</h2><div class="p1-ring-row"><div class="p1-ring" role="img" aria-label="' + done + ' / ' + LESSONS.length + '"><svg viewBox="0 0 108 108" aria-hidden="true"><circle class="bg" cx="54" cy="54" r="' + r + '"/><circle class="fg" cx="54" cy="54" r="' + r + '" stroke-dasharray="' + len.toFixed(1) + '" stroke-dashoffset="' + (len * (1 - Math.max(part, done ? 0.01 : 0))).toFixed(1) + '"/></svg><b>' + done + '</b></div><p>' + t('cashir oo la dhammeeyay', 'completed lessons') + '<small> / ' + LESSONS.length.toLocaleString('en-US') + '</small></p></div></section></div>'
       + '<h2 class="p1-h">' + t('Wax aad maanta baran karto', 'What you can learn today') + '</h2><div class="p1-grid">' + [
           ['academyContinue', 'books', t('Ingiriisi', 'English'), t('Casharro maalinle ah', 'Daily lessons')],
           ['p1Talk', 'headset', t('Hadal & Dhegeysi', 'Speaking & listening'), t('Wada hadal ku tababar', 'Practise conversation')],
@@ -161,8 +172,10 @@
         ].map(function (x) { return '<button type="button" class="p1-tile" id="' + x[0] + '">' + art(x[1], 'p1-tile-art') + '<span class="p1-tile-t"><b>' + x[2] + '</b><small>' + x[3] + '</small></span>' + icon('chevron') + '</button>'; }).join('') + '</div>'
       + '<nav class="p1-strip" aria-label="' + t('Xiriirro degdeg ah', 'Quick links') + '"><button type="button" id="p1Watch">' + icon('video') + t('Muuqaallo', 'Videos') + '</button><button type="button" id="p1Dict">' + icon('az') + t('Qaamuus', 'Dictionary') + '</button><button type="button" id="p1Tutor">' + icon('sparkle') + t('Macallinka AI', 'AI tutor') + '</button></nav></div>';
     var on = function (id, fn) { document.getElementById(id).onclick = fn; };
+    on('p1Next', function () { openLesson(lesson.n); });
     on('p1Today', function () { openCit('session'); });
-    app.querySelectorAll('[data-czgo]').forEach(function (b) { b.onclick = function () { openCit(b.dataset.czgo); }; });
+    var stepGo = { learn: function () { openLesson(lesson.n); }, review: function () { go('review'); }, check: function () { openStageCheck(lesson); } };
+    app.querySelectorAll('[data-step]').forEach(function (b) { b.onclick = stepGo[b.dataset.step]; });
     on('academyContinue', function () { openLesson(lesson.n); });
     on('p1Talk', function () { go('practice'); });
     on('p1Forms', function () { acadTab = 'forms'; go('acad'); });
@@ -210,6 +223,12 @@
       + '<p class="dictionary-part">' + esc(first.part || '') + '</p><p class="dictionary-definition" lang="en">' + esc(first.text) + '</p>' + (first.example ? '<blockquote lang="en">' + esc(first.example) + '</blockquote>' : '')
       + (definitions.length > 1 ? '<details class="simple-details"><summary>' + t('Macnayaal kale', 'More meanings') + '</summary><ol>' + definitions.slice(1, 12).map(function (d) { return '<li lang="en">' + esc(d.text) + (d.example ? '<p class="muted">' + esc(d.example) + '</p>' : '') + '</li>'; }).join('') + '</ol></details>' : '') + attribution(e) + '</article>';
   }
+  // a local dictionary word in the same entry layout as a live definition
+  function localEntryHTML(e) {
+    return '<article class="live-entry local-entry">' + picOr(e.en, '', 'vp-lg') + '<div class="dictionary-entry-head"><div><h2 lang="en">' + esc(e.en) + '</h2>' + (e.lesson ? '<p class="phonetic">' + t('Casharka ', 'Lesson ') + e.lesson + '</p>' : '') + '</div><div class="dictionary-actions">' + saveButton(e.en) + listenButton(e.en) + '</div></div>'
+      + '<p class="dictionary-translation" lang="so">' + esc(e.so) + '</p>'
+      + (e.exEn ? '<blockquote lang="en">' + esc(e.exEn) + (e.exSo ? '<br><span class="muted" lang="so">' + esc(e.exSo) + '</span>' : '') + '</blockquote>' : '') + '</article>';
+  }
   function courseHTML(entries) {
     return '<div class="dictionary-course-list">' + entries.slice(0, 8).map(function (e) {
       return '<div class="dictionary-course-row">' + picOr(e.en, '', 'vp-sm') + '<button type="button" class="dictionary-course-word" data-define="' + esc(e.en) + '"><strong lang="en">' + esc(e.en) + '</strong><span lang="so">' + esc(e.so) + '</span></button>' + listenButton(e.en) + saveButton(e.en) + '</div>';
@@ -230,6 +249,10 @@
     var hits = localHits();
     if (!norm(query)) box.innerHTML = discoverHTML();
     else if (loading) box.innerHTML = '<p class="dictionary-status" role="status">' + t('Raadin…', 'Looking up…') + '</p>';
+    else if (live && live.status === 'local') {
+      var exact = hits.find(function (e) { return norm(e.en) === norm(query) || norm(e.so) === norm(query); });
+      box.innerHTML = (exact ? localEntryHTML(exact) : '') + courseHTML(exact ? hits.filter(function (e) { return e !== exact; }) : hits);
+    }
     else if (live && live.status === 'success') {
       var primary = live.entries.find(function (e) { return e.language === 'so' && norm(e.word) === norm(query); }) || live.entries[0];
       box.innerHTML = (live.cached ? '<p class="dictionary-status" role="status">' + t('Qeexid kaydsan', 'Saved definition · offline') + '</p>' : '') + definitionHTML(primary, true)
@@ -254,13 +277,15 @@
       save(); updateSaveButtons(); var status = document.getElementById('dictionarySaveStatus'); if (status) status.textContent = t('Kaydka waa la beddelay.', 'Saved words updated.'); if (view === 'profile' && profilePage === 'saved') renderProfile();
     }; });
     root.querySelectorAll('[data-audio-url]').forEach(function (b) { b.onclick = function () {
-      try { if (window.__dictionaryAudio) window.__dictionaryAudio.pause(); stopRecorded(); var a = new Audio(b.dataset.audioUrl); window.__dictionaryAudio = a; a.play().catch(function () { speak(b.dataset.audioWord, false, b); }); }
+      try { if (typeof stopAllAudio === 'function') stopAllAudio(); else { if (window.__dictionaryAudio) window.__dictionaryAudio.pause(); stopRecorded(); } var a = new Audio(b.dataset.audioUrl); window.__dictionaryAudio = a; a.play().catch(function () { speak(b.dataset.audioWord, false, b); }); }
       catch (_) { speak(b.dataset.audioWord, false, b); }
     }; });
   }
   async function searchLive() {
     var token = ++sequence; if (request) request.abort();
     var word = query.trim(); if (!word) { loading = false; live = null; paintDictionary(); return; }
+    // the academy's own dictionary first, shown at once; the external dictionary only when there is no local hit
+    if (localHits().length) { loading = false; live = { status: 'local', entries: [] }; request = null; paintDictionary(); return; }
     var match = dictUnified().find(function (e) { return norm(e.so) === norm(word); });
     loading = true; live = null; request = new AbortController(); paintDictionary();
     var results = await Promise.all([AcademyDictionary.lookup(match ? match.en : word, { signal: request.signal }), AcademyDictionary.lookupSomali(word, { signal: request.signal })]);
@@ -360,15 +385,18 @@
     }
   };
   render = function () {
+    // one sound at a time: a new screen (view, lesson step or question) cancels everything playing or pending
+    var screenKey = view + (view === 'lesson' && typeof cur !== 'undefined' && cur ? '|' + cur.n + '|' + step + '|' + qIdx + '|' + exIdx : '');
+    if (render._ak !== screenKey) { render._ak = screenKey; if (typeof stopAllAudio === 'function') stopAllAudio(); }
     if (window.__dictionaryAudio) window.__dictionaryAudio.pause();
     if (view !== 'dict') { sequence++; if (request) request.abort(); loading = false; }
     if (ROOT && profileId !== ROOT.activeId) { profileId = ROOT.activeId; profilePage = ''; unit = null; }
     if (view === 'path') view = 'simpleLessons';
     var allowed = S && S.profile && (S.profile.onboarded || guestSection) && !pickerPending && !pinGate;
-    if (allowed && ['home', 'dict', 'profile', 'simpleLessons', 'cit', 'ai', 'play', 'about', 'acad', 'more'].includes(view)) {
+    if (allowed && ['home', 'dict', 'profile', 'simpleLessons', 'cit', 'ai', 'play', 'about', 'tutor', 'acad', 'more'].includes(view)) {
       applyPrefs(); document.body.classList.remove('inLesson', 'view-home', 'view-profile', 'view-practice');
       var lessonNav = document.getElementById('lesNav'); if (lessonNav) lessonNav.remove(); if (typeof hCloseSheet === 'function') hCloseSheet(); app.classList.remove('wide');
-      if (view === 'home') renderHome(); else if (view === 'cit' && typeof renderCitizenship === 'function') renderCitizenship(); else if (view === 'ai' && typeof renderBaroAI === 'function') renderBaroAI(); else if (view === 'play' && typeof renderPlay === 'function') renderPlay(); else if (view === 'about' && typeof renderAbout === 'function') renderAbout(); else if (view === 'dict') renderDict(); else if (view === 'simpleLessons') renderLessons(); else if (view === 'acad') renderAcad(); else if (view === 'more' && window.renderMore) window.renderMore(); else renderProfile();
+      if (view === 'home') renderHome(); else if (view === 'cit' && typeof renderCitizenship === 'function') renderCitizenship(); else if (view === 'ai' && typeof renderBaroAI === 'function') renderBaroAI(); else if (view === 'play' && typeof renderPlay === 'function') renderPlay(); else if (view === 'about' && typeof renderAbout === 'function') renderAbout(); else if (view === 'tutor' && typeof renderTutor === 'function') renderTutor(); else if (view === 'dict') renderDict(); else if (view === 'simpleLessons') renderLessons(); else if (view === 'acad') renderAcad(); else if (view === 'more' && window.renderMore) window.renderMore(); else renderProfile();
     } else { legacyRender(); if (allowed && ['watch', 'review', 'practice', 'acad'].includes(view)) legacyBack(); }
     if (S) shell();
     if (render._lv !== view) { render._lv = view; window.scrollTo(0, 0); }
@@ -398,6 +426,10 @@ window.ACADEMY_TUTOR_URL = 'https://somali-academy-tutor.rashkaa33.workers.dev';
     }
     var panel = document.createElement('details'); panel.id = 'academyTutor'; panel.className = 'simple-details';
     var summary = document.createElement('summary'); summary.textContent = en ? 'Help me understand' : 'Iga caawi fahamka'; panel.appendChild(summary);
+    tutorForm(panel, en, function () { return cur; }); app.appendChild(panel);
+  };
+  // the tutor's notice, question box and answer, sent with a lesson for context; used in a lesson and on its own page
+  function tutorForm(panel, en, lessonFor) {
     var note = document.createElement('p'); note.textContent = en ? 'AI help can make mistakes. Your question and lesson context are sent to Google. Do not include personal details.' : 'Caawinta AI way qaldami kartaa. Su’aasha iyo casharka waxaa loo diraa Google. Ha gelin xog gaar ah.'; panel.appendChild(note);
     var form = document.createElement('form');
     var input = document.createElement('textarea'); input.maxLength = 500; input.required = true; input.setAttribute('aria-label', en ? 'Your learning question' : 'Su’aashaada'); input.placeholder = en ? 'What would you like explained?' : 'Maxaad rabtaa in laguu sharaxo?'; form.appendChild(input);
@@ -408,13 +440,24 @@ window.ACADEMY_TUTOR_URL = 'https://somali-academy-tutor.rashkaa33.workers.dev';
       if (!window.ACADEMY_TUTOR_URL) { output.textContent = en ? 'The tutor is awaiting secure setup.' : 'Macallinku wuxuu sugayaa habaynta amniga.'; return; }
       button.disabled = true; output.textContent = en ? 'Thinking…' : 'Waan ka fikirayaa…';
       try {
-        var response = await fetch(window.ACADEMY_TUTOR_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: input.value, lesson: JSON.stringify(cur).slice(0, 2500), language: en ? 'en' : 'so' }), signal: AbortSignal.timeout(25000) });
+        var response = await fetch(window.ACADEMY_TUTOR_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: input.value, lesson: JSON.stringify(lessonFor()).slice(0, 2500), language: en ? 'en' : 'so' }), signal: AbortSignal.timeout(25000) });
         var data = await response.json(); if (!response.ok) throw new Error(); output.textContent = data.answer;
       } catch { output.textContent = en ? 'Tutor unavailable. Please try again later.' : 'Macallinka lama heli karo. Mar kale isku day.'; }
       finally { button.disabled = false; }
     };
-    panel.appendChild(form); panel.appendChild(output); app.appendChild(panel);
+    panel.appendChild(form); panel.appendChild(output);
+  }
+  // Item 7c: "Macallinka AI" opens the tutor itself (its own page), not a lesson's help panel.
+  // Answers are grounded in the learner's next lesson, as they were when the link opened that lesson.
+  function nextLessonForTutor() { var n = 1; while (n < LESSONS.length && S.completed['L' + n]) n++; return LESSONS[n - 1]; }
+  window.renderTutor = function () {
+    var en = S.profile.ui === 'en';
+    app.innerHTML = '<button type="button" class="simple-back" id="tutorBack"><svg class="simple-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>' + (en ? 'Home' : 'Hoyga') + '</button><h1>' + (en ? 'AI tutor' : 'Macallinka AI') + '</h1>';
+    var page = document.createElement('section'); page.id = 'academyTutor'; page.className = 'tutor-page';
+    tutorForm(page, en, nextLessonForTutor); app.appendChild(page);
+    document.getElementById('tutorBack').onclick = function () { setNav('home'); render(); };
   };
+  window.__seaTutor = function () { setNav('tutor'); render(); var ta = document.querySelector('#academyTutor textarea'); if (ta) ta.focus({ preventScroll: true }); };
 })();
 (function () {
   var home = renderHome, profile = renderProfile;
@@ -424,12 +467,7 @@ window.ACADEMY_TUTOR_URL = 'https://somali-academy-tutor.rashkaa33.workers.dev';
     box.innerHTML = '<summary>' + (en() ? 'Daily practice & learning tools' : 'Tababar maalinle ah') + '</summary>';
     function action(label, fn) { var b = document.createElement('button'); b.className = 'simple-text-button'; b.textContent = label; b.onclick = fn; box.appendChild(b); }
     action(en() ? 'Find my level · Placement test' : 'Ogow heerkayga · Imtixaan', function () { plBegin('profile'); });
-    action(en() ? 'Ask the AI tutor' : 'Weydii macallinka AI', function () {
-      var n = 1; while (n < LESSONS.length && S.completed['L' + n]) n++;
-      openLesson(n);
-      var panel = document.getElementById('academyTutor');
-      if (panel) { panel.open = true; panel.scrollIntoView({ behavior: 'smooth', block: 'center' }); panel.querySelector('textarea').focus(); }
-    });
+    action(en() ? 'Ask the AI tutor' : 'Weydii macallinka AI', function () { window.__seaTutor(); });
     action(en() ? 'Review words due today' : 'Ku celceli erayada maanta', function () { setNav('review'); render(); });
     var day = Math.floor(Date.now() / 86400000), words = LESSONS.flatMap(function (lesson) { return lesson.vocab; }).filter(function (entry) { return /^[A-Za-z]+(?:[-’'][A-Za-z]+)*$/.test(entry.en) && entry.so; });
     var word = words[day % words.length];
@@ -1933,7 +1971,7 @@ window.ACADEMY_TUTOR_URL = 'https://somali-academy-tutor.rashkaa33.workers.dev';
   var home=renderHome,profile=renderProfile;
   function add(){var rows=app.querySelector('.simple-home-content')||app.querySelector('.simple-profile-rows');if(!rows)return;var tutor=document.createElement('button');tutor.id='homeAiTutor';tutor.className='simple-row';tutor.textContent=lng('Macallinka AI','AI Tutor · Ask a question');tutor.onclick=window.__seaTutor;rows.insertBefore(tutor,rows.querySelector('.simple-next')||rows.firstChild);var b=document.createElement('button');b.className='simple-row';b.id='communicationLessons';b.textContent=lng('100 cashar wada hadal ah','Real-life English · 100 conversation lessons');b.onclick=window.__seaComm;rows.appendChild(b)}
   // Phase 1: Home no longer carries these rows, so the shared entry points exist from load, not from the first row render.
-  window.__seaTutor=function(){var n=1;while(n<LESSONS.length&&S.completed['L'+n])n++;openLesson(n);var panel=document.getElementById('academyTutor');if(panel){panel.open=true;panel.scrollIntoView({block:'center'});panel.querySelector('textarea').focus()}};window.__seaComm=showList;
+  window.__seaComm=showList;
   renderHome=function(){home();add()};renderProfile=function(){profile();add()};
   if(S&&S.profile&&S.profile.onboarded)render();
 })();

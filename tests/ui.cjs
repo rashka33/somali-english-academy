@@ -61,7 +61,7 @@ const server=createServer(async(req,res)=>{
   await page.reload();await page.waitForFunction(()=>S&&S.placementDraft);await page.evaluate(()=>{S.profile.ui='en';plBegin('profile')});
   assert.equal(await page.evaluate(()=>plState.idx),3);assert.equal(await page.evaluate(()=>JSON.stringify(plState.answers)),answers);
   assert.match(await page.locator('#app').innerText(),/Question 4 \/ 50/);
-  await page.locator('#plSkip').click();assert.match(await page.locator('#p1Today').innerText(),/Continue learning/,'Skip really skips; placement stays available from Profile');
+  await page.locator('#plSkip').click();assert.match(await page.locator('#p1Next').innerText(),/Continue learning/,'Skip really skips; placement stays available from Profile');
   await page.route('https://somali-academy-tutor.rashkaa33.workers.dev',r=>r.fulfill({json:{answer:'Placement does not block tutoring.'}}));
   for(const destination of ['home','profile']){
     await page.evaluate(()=>{setNav('home');render()});
@@ -98,20 +98,7 @@ const server=createServer(async(req,res)=>{
    await ai.locator('[data-ai-answer="right"]').click();await ai.locator('#aiCheck').click();await ai.locator('#aiFinish').click();await ai.getByText('Marxaladda 1 waa dhammaatay',{exact:true}).waitFor();
    await ai.reload();await ai.locator('#aiStage1').waitFor();assert.match(await ai.locator('#aiStage1').innerText(),/Dhammaatay/,'Stage 1 completion persists on this device');
    await ai.close();}
-  await page.evaluate(()=>{setNav('more');render()});assert.equal(await page.locator('#morePlay').count(),0,'Games are not linked from More');/* the games stay in the repo, reachable only by route */await page.evaluate(()=>window.__seaGo('play'));await page.waitForFunction(()=>window.__GM&&typeof window.renderPlay==='function');
-  await page.evaluate(()=>{setNav('play');render()});await page.waitForFunction(()=>window.__GM&&window.__GM.P);await page.evaluate(()=>{window.__GM.P.game='run';window.__GM.P.route='levels';render()});
-  assert.equal((await page.locator('.gmh .hero-eyebrow').innerText()).toLowerCase(),'word town 3d');
-  await page.locator('[data-l="1"]').click();await page.locator('.gm-town canvas').waitFor();
-  const townBefore=await page.locator('.gm-town canvas').evaluate(c=>({width:c.width,height:c.height}));
-  await page.locator('.gm-town').evaluate(stage=>{stage.style.width='300px';stage.style.height='360px'});await page.waitForTimeout(100);
-  const townAfter=await page.locator('.gm-town canvas').evaluate(c=>({width:c.width,height:c.height,clientWidth:c.clientWidth,clientHeight:c.clientHeight,dpr:Math.min(1.5,devicePixelRatio||1)}));
-  assert.notDeepEqual([townAfter.width,townAfter.height],[townBefore.width,townBefore.height],'Word Town canvas backing size follows viewport changes');
-  assert.equal(townAfter.width,Math.round(townAfter.clientWidth*townAfter.dpr));
-  assert.equal(townAfter.height,Math.round(townAfter.clientHeight*townAfter.dpr));
-  await page.locator('#gmQuit').click();
-  await page.evaluate(()=>{S.profile.ui='so';window.__GM.P.route='home';setNav('play');render()});
-  assert.match(await page.locator('#app').innerText(),/Hal ciyaar/);
-  assert.doesNotMatch(await page.locator('#app').innerText(),/Hal ciyaar ciyaar/);
+  await page.evaluate(()=>{setNav('more');render()});assert.equal(await page.locator('#morePlay').count(),0,'Games are not linked from More');/* Item 7d (owner, Nov 28): the games code stays in the repo but is never fetched, even by its old route */{const gameRequests=[];const onReq=r=>{if(/\/(games|world)\.js(\?|$)/.test(r.url()))gameRequests.push(r.url())};page.on('request',onReq);await page.evaluate(()=>window.__seaGo('play'));await page.waitForTimeout(600);page.off('request',onReq);assert.deepEqual(gameRequests,[],'The play route no longer fetches world.js or games.js');assert.equal(await page.evaluate(()=>typeof window.renderPlay),'undefined','No games code runs');assert.equal(await page.evaluate(()=>!!window.__GM),false,'No games state exists');}
   await page.evaluate(()=>{S.profile.ui='en';setNav('dict');render()});
   await page.locator('#dictionaryQuery').fill('look');
   assert.match(await page.locator('#dictionaryResults').innerText(),/look[\s\S]*fiiri/i);
@@ -124,7 +111,7 @@ const server=createServer(async(req,res)=>{
   await page.locator('#dictionaryQuery').fill('gaduud');
   assert.match(await page.locator('#dictionaryResults').innerText(),/red[\s\S]*cas — red \(adjective\); guduud, casaan — redness \/ reddish-brown \(related nouns\); gaduud — search alias/i);
   await page.locator('#dictionaryQuery').fill('');
-  assert.deepEqual(errors,[],'placement, games, Word Town, and dictionary checks add no console errors');
+  assert.deepEqual(errors,[],'placement, unlinked games, and dictionary checks add no console errors');
   await page.setViewportSize({width:390,height:844});await page.evaluate(()=>{setNav('home');render()});
   assert.equal(await page.locator('#academyContinue').count(),1); assert.equal(await page.locator('#communicationLessons').count(),0);
   assert.equal(await page.locator('.simple-lesson').count(),0);
@@ -138,7 +125,9 @@ const server=createServer(async(req,res)=>{
   await page.route('https://api.dictionaryapi.dev/**',async r=>{requests++;if(mode==='offline')return r.abort();if(mode==='missing')return r.fulfill({status:404,json:{title:'No Definitions Found'}});return r.fulfill({json:entry})});
   await page.route('https://en.wiktionary.org/api/rest_v1/page/definition/**',async r=>{requests++;if(mode==='offline')return r.abort();if(mode==='missing')return r.fulfill({status:404,json:{title:'Not found'}});return r.fulfill({json:r.request().url().endsWith('/biyo')?{so:[{language:'Somali',partOfSpeech:'Noun',definitions:[{definition:'water'}]}]}:{en:[{language:'English',partOfSpeech:'Noun',definitions:[{definition:'hello'}]}]}})});
   await page.locator('#dictionaryQuery').fill('hello');assert.equal(requests,0);
-  await page.locator('#dictionaryForm button').click();await page.getByText('Used as a greeting.',{exact:true}).waitFor();
+  /* bug-fix Nov 28: the academy's own dictionary answers first; the external one only when there is no local hit */
+  await page.locator('#dictionaryForm button').click();await page.locator('.local-entry').waitFor();assert.equal(requests,0,'A local word never calls the external dictionary');
+  await page.locator('#dictionaryQuery').fill('howdy');await page.locator('#dictionaryForm button').click();await page.getByText('Used as a greeting.',{exact:true}).waitFor();
   assert.equal(await page.getByText('An expression of surprise.',{exact:true}).isVisible(),false,'Extra meanings stay collapsed');
   await page.getByText('More meanings',{exact:true}).click();assert.equal(await page.getByText('An expression of surprise.',{exact:true}).isVisible(),true);
   await page.getByText('More meanings',{exact:true}).click();
@@ -146,16 +135,16 @@ const server=createServer(async(req,res)=>{
   await page.locator('.live-entry').first().locator('[data-save-word]').click();assert.equal(await page.locator('.live-entry').first().locator('[data-save-word]').getAttribute('aria-pressed'),'true');
   await page.screenshot({path:'/tmp/minimal-dictionary-mobile.png',fullPage:false});
   await page.locator('[data-view="profile"]:visible').click();assert.equal(await page.locator('.simple-profile-rows>.simple-row').count(),13);await page.locator('#simpleEditName').click();await page.locator('#simpleCurrentName').fill('Ayaan Cabdi');await page.locator('#simpleNameForm button[type="submit"]').click();await page.locator('.simple-person h2').getByText('Ayaan Cabdi',{exact:true}).waitFor();assert.equal(await page.evaluate(()=>S.profile.name),'Ayaan Cabdi');await page.reload();await page.waitForFunction(()=>S&&S.profile.name==='Ayaan Cabdi');await page.locator('[data-view="profile"]:visible').click();assert.equal(await page.locator('.simple-person h2').innerText(),'Ayaan Cabdi');await page.screenshot({path:'/tmp/minimal-profile-mobile.png',fullPage:false});
-  await page.locator('#simpleSaved').click();await page.locator('[data-define="hello"]').click();await page.getByText('Used as a greeting.',{exact:true}).waitFor();assert.equal(await page.locator('#dictionaryQuery').inputValue(),'hello');
+  await page.locator('#simpleSaved').click();await page.locator('[data-define="hello"]').click();await page.locator('.local-entry').waitFor();assert.equal(await page.locator('#dictionaryQuery').inputValue(),'hello');
   await page.reload();await page.waitForFunction(()=>window.S&&S.profile.onboarded);await page.locator('[data-view="profile"]:visible').click();await page.locator('#simpleSaved').click();assert.match(await page.locator('#app').innerText(),/hello/);
-  await homeTool('homeDict');mode='offline';await page.locator('#dictionaryQuery').fill('hello');await page.locator('#dictionaryForm button').click();await page.getByText('Saved definition · offline',{exact:true}).waitFor();
+  await homeTool('homeDict');mode='offline';await page.locator('#dictionaryQuery').fill('howdy');await page.locator('#dictionaryForm button').click();await page.getByText('Saved definition · offline',{exact:true}).waitFor();
   await page.locator('#dictionaryQuery').fill('uncachedword');await page.locator('#dictionaryForm button').click();await page.getByText('Unable to connect. Please try again.',{exact:true}).waitFor();
   mode='missing';await page.locator('#dictionaryQuery').fill('unfindableword');await page.locator('#dictionaryForm button').click();await page.getByText('Word not found. Check the spelling.',{exact:true}).waitFor();
   await page.locator('#dictionaryQuery').fill('tufaax');assert.ok(await page.locator('.dictionary-course-row').count()>0);
-  mode='success';await page.locator('#dictionaryQuery').fill('biyo');await page.locator('#dictionaryForm button').click();await page.getByText('Soomaali → English',{exact:true}).waitFor();assert.match(await page.locator('.live-entry').first().innerText(),/water/);
+  mode='success';await page.locator('#dictionaryQuery').fill('biyo');await page.locator('#dictionaryForm button').click();await page.locator('.local-entry').waitFor();assert.match(await page.locator('.live-entry').first().innerText(),/water/);/* a local Somali word: answered by the academy's dictionary (the Somali Wiktionary path stays covered by the client tests) */
   await page.locator('[data-view="profile"]:visible').click();await page.locator('#simpleLanguageRow').click();await page.locator('[data-language="so"]').click();assert.equal(await page.locator('h1').innerText(),'Luqadda');assert.deepEqual(await page.locator('#mainNav button').allTextContents(),['Hoyga','Casharro','Jinsiyadda','Ku celceli','Qaamuus','Wax kale','ACAyaan C.']);
   await page.locator('#mainNav [data-view="home"]').click();assert.doesNotMatch(await page.locator('#app').innerText(),/Continue learning|Browse lessons|Lesson 1/);await page.screenshot({path:'/tmp/minimal-home-somali.png',fullPage:false});
-  await page.locator('#simpleLanguage').click();assert.equal(await page.locator('#p1Today').innerText(),'Continue learning');
+  await page.locator('#simpleLanguage').click();assert.equal(await page.locator('#p1Next .p1-next-cta').innerText(),'Continue learning');
   await page.locator('[data-view="profile"]:visible').click();await page.locator('#simpleAppearance').click();assert.equal(await page.locator('[data-theme-option]').count(),0);assert.equal(await page.locator('html').getAttribute('data-theme'),'light');/* Phase 2: light look locked app-wide, theme choices removed */await page.locator('#simpleLargeText').check();assert.equal(await page.locator('html').getAttribute('class').then(x=>x.includes('largetext')),true);
   await page.setViewportSize({width:320,height:740});for(const destination of ['home','simpleLessons','cit','review','dict','more','profile']){await page.locator('[data-view="'+destination+'"]:visible').click();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)}
   for(const id of ['homeWatch','homeDict','moreCit','moreForms','moreGed']){await homeTool(id);await page.waitForTimeout(300);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)}
@@ -167,7 +156,7 @@ const server=createServer(async(req,res)=>{
   await page.evaluate(()=>{S.completed.L1={score:100};save();setNav('home');render()});await page.locator('#academyContinue').click();await page.waitForFunction(()=>cur&&cur.n===2);await page.locator('#backPath').click();
   await page.setViewportSize({width:1440,height:1000});await page.locator('#mainNav [data-view="home"]').click();await page.screenshot({path:'/tmp/minimal-home-desktop.png',fullPage:false});
   await page.locator('[data-view="profile"]:visible').click();await page.screenshot({path:'/tmp/minimal-profile-desktop.png',fullPage:false});
-  await homeTool('homeDict');await page.locator('#dictionaryQuery').fill('hello');await page.locator('#dictionaryForm button').click();await page.getByText('Used as a greeting.',{exact:true}).waitFor();await page.screenshot({path:'/tmp/minimal-dictionary-desktop.png',fullPage:false});
+  await homeTool('homeDict');await page.locator('#dictionaryQuery').fill('howdy');await page.locator('#dictionaryForm button').click();await page.getByText('Used as a greeting.',{exact:true}).waitFor();await page.screenshot({path:'/tmp/minimal-dictionary-desktop.png',fullPage:false});
   await homeTool('moreComm');assert.equal(await page.locator('#app .simple-row').count(),100);
   await page.locator('#app .simple-row').last().click();assert.match(await page.locator('h1').innerText(),/accessibility/);await page.locator('#commBack').click();await page.locator('#app .simple-row').first().click();assert.equal(await page.locator('#commDialogue p[lang="en"]').count(),8);assert.equal(await page.locator('#commForm').count(),0);assert.equal(await page.locator('#commDialogue [data-speak]').count(),16);await page.evaluate(()=>{window.__speech=[];window.speak=(text,slow)=>window.__speech.push({text,slow:!!slow})});await page.getByRole('button',{name:'Listen slowly to line 1',exact:true}).click();assert.equal(await page.evaluate(()=>window.__speech[0].slow),true);
   assert.equal(await page.locator('#commDialogue p[lang="so"]').count(),8);await page.locator('#commStartTest').click();assert.equal(await page.locator('#commDialogue [lang="so"]').count(),0);assert.equal(await page.locator('#commDialogue').count(),0);assert.equal(await page.locator('#commListen').count(),0);assert.doesNotMatch(await page.locator('#app').innerText(),/Could you say that again, please/);
@@ -176,13 +165,13 @@ const server=createServer(async(req,res)=>{
   await page.evaluate(()=>{S.profile.ui='en';setNav('profile');render()});await page.getByText('Daily practice & learning tools',{exact:true}).click();
   await page.getByRole('button',{name:'Find my level · Placement test',exact:true}).click();await page.locator('[data-plopt]').first().waitFor();
   await page.locator('#plBack').click();await toProfile();
-  await page.locator('#homeAiTutor').click();assert.equal(await page.locator('#academyTutor').getAttribute('open'),'');
+  await page.locator('#homeAiTutor').click();assert.equal(await page.evaluate(()=>view),'tutor','Macallinka AI opens the tutor itself, not a lesson panel (item 7c)');await page.locator('#academyTutor textarea').waitFor();
   await page.route('https://somali-academy-tutor.rashkaa33.workers.dev',r=>r.fulfill({json:{answer:'A helpful explanation.'}}));
   await page.locator('#academyTutor textarea').fill('Explain hello');await page.locator('#academyTutor button').click();await page.getByText('A helpful explanation.',{exact:true}).waitFor();
-  await page.locator('#backPath').click();await toProfile();await page.locator('#profileCoachPlan').click();await page.locator('#coachGoal').selectOption('work');await page.locator('#coachMinutes').selectOption('15');await page.locator('.coach-plan button').click();await page.locator('#academyContinue').waitFor();await page.reload();await page.waitForFunction(()=>S&&S.learningPlan&&S.learningPlan.goal==='work');assert.equal(await page.evaluate(()=>S.learningPlan.minutes),15);
+  await page.locator('#tutorBack').click();await toProfile();await page.locator('#profileCoachPlan').click();await page.locator('#coachGoal').selectOption('work');await page.locator('#coachMinutes').selectOption('15');await page.locator('.coach-plan button').click();await page.locator('#academyContinue').waitFor();await page.reload();await page.waitForFunction(()=>S&&S.learningPlan&&S.learningPlan.goal==='work');assert.equal(await page.evaluate(()=>S.learningPlan.minutes),15);
   await page.evaluate(()=>{S.profile.ui='en';S.completed.L3={placed:true};setNav('profile');render()});await page.locator('#profileCoachProgress').click();assert.match(await page.locator('#app').innerText(),/lessons skipped through placement/);await page.locator('#coachBack').click();
   await toProfile();await page.locator('#profileCoachSpeaking').click();assert.equal(await page.locator('.coach-phrase').count(),3);await page.evaluate(()=>{navigator.mediaDevices.getUserMedia=async()=>{throw new Error('denied')}});await page.locator('#coachRecord').click();await page.getByText('Microphone unavailable. Allow microphone access or practise aloud without recording.',{exact:true}).waitFor();await page.evaluate(()=>{window.__trackStopped=false;navigator.mediaDevices.getUserMedia=async()=>({getTracks:()=>[{stop:()=>window.__trackStopped=true}]});window.MediaRecorder=class{constructor(){this.state='inactive';this.mimeType='audio/webm'}start(){this.state='recording'}stop(){this.state='inactive';this.ondataavailable({data:new Blob(['audio'],{type:'audio/webm'})});this.onstop()}}});await page.locator('#coachRecord').click();assert.equal(await page.locator('#coachStop').isDisabled(),false);await page.locator('#coachStop').click();assert.equal(await page.locator('.coach-recorder audio').isVisible(),true);assert.equal(await page.evaluate(()=>window.__trackStopped),true);await page.locator('#coachBack').click();
-  console.log('PASS: four tabs incl. More; Home = Continue, Review, journey; honest status labels; Baro AI page; focused home; placement strings; games copy; Word Town resize; dictionary English-to-Somali index; lesson launch, unlocks and next lesson; unit browsing; lesson resources; collapsed definitions; live English and Somali; attribution; saved words and reload; offline/error states; single-language UI; language/appearance/large text; 320px mobile + desktop; practice/review/videos and backup accessible.');
+  console.log('PASS: four tabs incl. More; Home = Continue, Review, journey; honest status labels; Baro AI page; focused home; placement strings; games never fetched; dictionary English-to-Somali index; lesson launch, unlocks and next lesson; unit browsing; lesson resources; collapsed definitions; live English and Somali; attribution; saved words and reload; offline/error states; single-language UI; language/appearance/large text; 320px mobile + desktop; practice/review/videos and backup accessible.');
   await context.close();
  }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});

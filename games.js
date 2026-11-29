@@ -80,7 +80,7 @@
   }
   function startMusic() { if (musicOn) return; var c = ac(); if (!c) return; musicOn = true; musicT = c.currentTime + 0.05; musicTimer = setInterval(musicTick, 120); }
   function stopMusic() { musicOn = false; clearInterval(musicTimer); }
-  function sayWord(en, wait) { setTimeout(function () { try { speak(en); } catch (e) { } }, wait || 320); }
+  function sayWord(en, wait) { var ep = typeof audioEpoch === 'function' ? audioEpoch() : 0; setTimeout(function () { if (typeof audioEpoch === 'function' && audioEpoch() !== ep) return; try { speak(en); } catch (e) { } }, wait || 320); }
   function soundBtn() { var on = gz().sound; return '<button type="button" class="gm-sound' + (on ? ' on' : '') + '" id="gmSound" aria-pressed="' + on + '">' + ic(on ? 'speaker' : 'mute') + '<span>' + (on ? T('Codka: shidan', 'Sound: on') : T('Codka: damsan', 'Sound: off')) + '</span></button>'; }
   function wireSound(after) { var b = document.getElementById('gmSound'); if (b) b.onclick = function () { var g = gz(); g.sound = !g.sound; save(); if (!g.sound) stopMusic(); else sfx('pop'); after(); }; }
   var fxC = null, fxX = null, parts = [], fxRaf = 0;
