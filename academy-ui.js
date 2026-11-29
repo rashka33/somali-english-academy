@@ -197,7 +197,7 @@
     var url = (Array.isArray(e.sourceUrls) ? e.sourceUrls : []).map(AcademyDictionary.safeURL).find(Boolean) || (so ? 'https://en.wiktionary.org/' : 'https://dictionaryapi.dev/');
     return '<footer class="dictionary-attribution"><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + (so ? 'Wiktionary' : 'Free Dictionary API') + '</a>' + (license.name ? ' · ' + (AcademyDictionary.safeURL(license.url) ? '<a href="' + esc(AcademyDictionary.safeURL(license.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(license.name) + '</a>' : esc(license.name)) : '') + '</footer>';
   }
-  function definitionHTML(e) {
+  function definitionHTML(e, withPic) {
     var so = e.language === 'so', local = !so && dictUnified().find(function (x) { return norm(x.en) === norm(e.word); });
     var phonetics = Array.isArray(e.phonetics) ? e.phonetics : [];
     var audio = phonetics.map(function (p) { return AcademyDictionary.safeURL(p.audio); }).find(Boolean);
@@ -205,14 +205,14 @@
     var definitions = [];
     (e.meanings || []).filter(function (m) { return m && Array.isArray(m.definitions); }).forEach(function (m) { m.definitions.forEach(function (d) { if (d && typeof d.definition === 'string') definitions.push({ text: d.definition, example: d.example, part: m.partOfSpeech }); }); });
     var first = definitions[0]; if (!first) return '';
-    return '<article class="live-entry"><div class="dictionary-entry-head"><div><h2 lang="' + (so ? 'so' : 'en') + '">' + esc(e.word) + '</h2>' + (phonetic ? '<p class="phonetic">' + esc(phonetic) + '</p>' : '') + '</div><div class="dictionary-actions">' + saveButton(e.word) + (so ? '' : audio ? '<button type="button" class="simple-icon-button" data-audio-url="' + esc(audio) + '" data-audio-word="' + esc(e.word) + '" aria-label="' + t('Dhegeyso', 'Listen') + '">' + icon('speaker') + '</button>' : listenButton(e.word)) + '</div></div>'
+    return '<article class="live-entry">' + (withPic && !so ? picOr(e.word, '', 'vp-lg') : '') + '<div class="dictionary-entry-head"><div><h2 lang="' + (so ? 'so' : 'en') + '">' + esc(e.word) + '</h2>' + (phonetic ? '<p class="phonetic">' + esc(phonetic) + '</p>' : '') + '</div><div class="dictionary-actions">' + saveButton(e.word) + (so ? '' : audio ? '<button type="button" class="simple-icon-button" data-audio-url="' + esc(audio) + '" data-audio-word="' + esc(e.word) + '" aria-label="' + t('Dhegeyso', 'Listen') + '">' + icon('speaker') + '</button>' : listenButton(e.word)) + '</div></div>'
       + (local ? '<p class="dictionary-translation" lang="so">' + esc(local.so) + '</p>' : '') + (so ? '<p class="dictionary-language">Soomaali → English</p>' : '')
       + '<p class="dictionary-part">' + esc(first.part || '') + '</p><p class="dictionary-definition" lang="en">' + esc(first.text) + '</p>' + (first.example ? '<blockquote lang="en">' + esc(first.example) + '</blockquote>' : '')
       + (definitions.length > 1 ? '<details class="simple-details"><summary>' + t('Macnayaal kale', 'More meanings') + '</summary><ol>' + definitions.slice(1, 12).map(function (d) { return '<li lang="en">' + esc(d.text) + (d.example ? '<p class="muted">' + esc(d.example) + '</p>' : '') + '</li>'; }).join('') + '</ol></details>' : '') + attribution(e) + '</article>';
   }
   function courseHTML(entries) {
     return '<div class="dictionary-course-list">' + entries.slice(0, 8).map(function (e) {
-      return '<div class="dictionary-course-row"><button type="button" class="dictionary-course-word" data-define="' + esc(e.en) + '"><strong lang="en">' + esc(e.en) + '</strong><span lang="so">' + esc(e.so) + '</span></button>' + listenButton(e.en) + saveButton(e.en) + '</div>';
+      return '<div class="dictionary-course-row">' + picOr(e.en, '', 'vp-sm') + '<button type="button" class="dictionary-course-word" data-define="' + esc(e.en) + '"><strong lang="en">' + esc(e.en) + '</strong><span lang="so">' + esc(e.so) + '</span></button>' + listenButton(e.en) + saveButton(e.en) + '</div>';
     }).join('') + '</div>';
   }
   function discoverHTML() {
@@ -220,7 +220,7 @@
     var lesson = nextLesson(), words = (lesson && lesson.vocab || []).filter(function (v) { return v && v.en; }).slice(0, 8);
     var html = '';
     if (words.length) html += '<section class="dict-discover" aria-labelledby="dictLessonWords"><div class="dict-discover-head"><h2 id="dictLessonWords">' + t('Erayada casharrada', 'Course matches') + '</h2><span>' + esc(title(lesson)) + '</span></div><div class="dict-tiles">'
-      + words.map(function (v) { return '<div class="dict-tile"><button type="button" class="dict-tile-word" data-define="' + esc(v.en) + '"><strong lang="en">' + esc(v.en) + '</strong><span lang="so">' + esc(v.so || '') + '</span></button>' + listenButton(v.en) + '</div>'; }).join('') + '</div></section>';
+      + words.map(function (v) { return '<div class="dict-tile">' + picOr(v.en, '', 'vp-sm') + '<button type="button" class="dict-tile-word" data-define="' + esc(v.en) + '"><strong lang="en">' + esc(v.en) + '</strong><span lang="so">' + esc(v.so || '') + '</span></button>' + listenButton(v.en) + '</div>'; }).join('') + '</div></section>';
     var mine = saved().slice(-6).reverse();
     if (mine.length) html += '<section class="dict-discover" aria-labelledby="dictSavedWords"><div class="dict-discover-head"><h2 id="dictSavedWords">' + t('Erayada kaydsan', 'Saved words') + '</h2></div>' + courseHTML(mine) + '</section>';
     return html;
@@ -232,8 +232,8 @@
     else if (loading) box.innerHTML = '<p class="dictionary-status" role="status">' + t('Raadin…', 'Looking up…') + '</p>';
     else if (live && live.status === 'success') {
       var primary = live.entries.find(function (e) { return e.language === 'so' && norm(e.word) === norm(query); }) || live.entries[0];
-      box.innerHTML = (live.cached ? '<p class="dictionary-status" role="status">' + t('Qeexid kaydsan', 'Saved definition · offline') + '</p>' : '') + definitionHTML(primary)
-        + (live.entries.length > 1 ? '<details class="simple-details"><summary>' + t('Natiijooyin kale', 'Other entries') + '</summary>' + live.entries.filter(function (e) { return e !== primary; }).slice(0, 3).map(definitionHTML).join('') + '</details>' : '')
+      box.innerHTML = (live.cached ? '<p class="dictionary-status" role="status">' + t('Qeexid kaydsan', 'Saved definition · offline') + '</p>' : '') + definitionHTML(primary, true)
+        + (live.entries.length > 1 ? '<details class="simple-details"><summary>' + t('Natiijooyin kale', 'Other entries') + '</summary>' + live.entries.filter(function (e) { return e !== primary; }).slice(0, 3).map(function (e) { return definitionHTML(e); }).join('') + '</details>' : '')
         + (hits.length ? '<details class="simple-details"><summary>' + t('Erayada casharrada', 'Course matches') + '</summary>' + courseHTML(hits) + '</details>' : '');
     } else {
       var message = live ? live.status === 'not-found' ? t('Erayga lama helin. Hubi higgaadda.', 'Word not found. Check the spelling.') : t('Qaamuuska lama xiriiri karo. Isku day mar kale.', 'Unable to connect. Please try again.') : hits.length ? '' : t('Taabo Raadi si aad u hesho macnaha.', 'Tap Search to find the meaning.');

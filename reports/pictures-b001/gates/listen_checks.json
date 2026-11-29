@@ -1,0 +1,145 @@
+{
+ "hub.listenEntry": {
+  "pass": true
+ },
+ "hub.oldModeGone": {
+  "pass": true
+ },
+ "counter.2025": {
+  "pass": true,
+  "detail": "Su’aasha 1 / 128"
+ },
+ "real.order.q1": {
+  "pass": true,
+  "detail": {
+   "got": [
+    "What is the form of government of the Un",
+    "What is the form of government of the Un",
+    "Republic",
+    "Constitution-based federal republic",
+    "Representative democracy",
+    "Maraykanku waa jamhuuriyad: dadka ayaa d",
+    "What is the supreme law of the land?"
+   ],
+   "want": [
+    "What is the form of government of the Un",
+    "What is the form of government of the Un",
+    "Republic",
+    "Constitution-based federal republic",
+    "Representative democracy",
+    "Maraykanku waa jamhuuriyad: dadka ayaa d"
+   ]
+  }
+ },
+ "real.strictOnly": {
+  "pass": true,
+  "detail": 7
+ },
+ "real.handsFree.advancesToQ2": {
+  "pass": true,
+  "detail": "Su’aasha 2 / 128"
+ },
+ "real.route.media": {
+  "pass": true,
+  "detail": "media"
+ },
+ "real.noDeviceVoice": {
+  "pass": true
+ },
+ "mediaSession.metadata": {
+  "pass": true,
+  "detail": "Su’aasha 2 / 128"
+ },
+ "pause.stops": {
+  "pass": true
+ },
+ "next.counter": {
+  "pass": true,
+  "detail": "Su’aasha 4 / 128"
+ },
+ "prev.counter": {
+  "pass": true,
+  "detail": "Su’aasha 3 / 128"
+ },
+ "position.saved": {
+  "pass": true
+ },
+ "position.afterReload": {
+  "pass": true,
+  "detail": "Su’aasha 3 / 128"
+ },
+ "full.2025.counter": {
+  "pass": true,
+  "detail": "Su’aasha 1 / 128"
+ },
+ "full.2025.order": {
+  "pass": true,
+  "detail": {
+   "clips": 794,
+   "want": 794,
+   "firstDiff": -1
+  }
+ },
+ "full.2025.finishes": {
+  "pass": true
+ },
+ "full.2008.counter": {
+  "pass": true,
+  "detail": "Su’aasha 1 / 100"
+ },
+ "full.2008.order": {
+  "pass": true,
+  "detail": {
+   "clips": 577,
+   "want": 577,
+   "firstDiff": -1
+  }
+ },
+ "full.2008.finishes": {
+  "pass": true
+ },
+ "full.2025.65-20.counter": {
+  "pass": true,
+  "detail": "Su’aasha 1 / 20"
+ },
+ "full.2025.65-20.order": {
+  "pass": true,
+  "detail": {
+   "clips": 108,
+   "want": 108,
+   "firstDiff": -1
+  }
+ },
+ "full.2025.65-20.finishes": {
+  "pass": true
+ },
+ "full.2025.noExplain.once.counter": {
+  "pass": true,
+  "detail": "Su’aasha 1 / 128"
+ },
+ "full.2025.noExplain.once.order": {
+  "pass": true,
+  "detail": {
+   "clips": 538,
+   "want": 538,
+   "firstDiff": -1
+  }
+ },
+ "full.2025.noExplain.once.finishes": {
+  "pass": true
+ },
+ "clips.allRegistered": {
+  "pass": true,
+  "detail": []
+ },
+ "leave.stops": {
+  "pass": true
+ },
+ "noDeviceVoice.total": {
+  "pass": true
+ },
+ "no.pageErrors": {
+  "pass": true,
+  "detail": []
+ }
+}

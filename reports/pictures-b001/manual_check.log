@@ -1,0 +1,35 @@
+PASS setup.noPicturesOnWelcome []
+PASS registry.loaded [99,41]
+PASS L1.first.applePicture [{"word":"apple","loaded":true,"lazy":"lazy","w":128,"h":96}]
+PASS L1.words.apple ["apple","book","cat","dog","egg","fish"]
+PASS L1.words.book 
+PASS L1.words.lazy 
+PASS L1.words.sameHeight [96]
+PASS L1.words.noPicRowsUnchanged "1 rows without a picture"
+PASS L5.words.sun ["sun","school"]
+PASS L5.words.school 
+PASS L61.words.banana ["bread","rice","banana","milk","tea","water","meat"]
+PASS L61.words.water 
+PASS L92.coat.rendersNormally {"img":false,"wait":false,"emptyHost":false,"visual":true,"visualExpected":true,"html":844}
+PASS L101.alias.cleanBedroom {"vocab":["clean kitchen","clean bedroom","clean bathroom","clean living room","clean garden","clean door","clean window","clean floor"],"pics":["bedroom","bathroom","garden","window","floor"]}
+PASS L92.coat.identicalToNoPictures 
+PASS dict.apple ["apple:144x108","apple:64x48"]
+PASS dict.banana ["banana:144x108","banana:64x48"]
+PASS dict.water ["water:144x108","water:64x48"]
+PASS dict.school ["school:144x108","school:64x48"]
+PASS dict.book ["book:144x108","book:64x48"]
+PASS dict.sun ["sun:144x108","sun:64x48"]
+PASS dict.coat.noPicture []
+PASS review.flashcardApple ["apple"]
+PASS wordbank.chicken [{"word":"chicken","loaded":true,"lazy":"lazy","w":128,"h":96}]
+PASS wordbank.coatNoPicture 
+PASS fail.imageRemovesItself 
+PASS credits.about99 {"n":99,"links":99,"heading":"Picture credits"}
+PASS credits.noSideScroll 
+PASS credits.inAppAbout99 99
+PASS noPageErrors []
+PASS sw.cacheBumped ["sea-f59-pictures-b001"]
+PASS sw.noImagesInCore []
+PASS sw.viewedPictureCached ["/images/b001/banana.webp"]
+PASS sw.pictureOffline 
+PASS: 34/34

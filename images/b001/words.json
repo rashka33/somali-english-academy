@@ -1,0 +1,602 @@
+[
+ {
+  "en": "apple",
+  "so": "tufaax",
+  "first_lesson": 1,
+  "taught_as": "apple"
+ },
+ {
+  "en": "book",
+  "so": "buug",
+  "first_lesson": 1,
+  "taught_as": "book"
+ },
+ {
+  "en": "cat",
+  "so": "bisad",
+  "first_lesson": 1,
+  "taught_as": "cat"
+ },
+ {
+  "en": "dog",
+  "so": "ey",
+  "first_lesson": 1,
+  "taught_as": "dog"
+ },
+ {
+  "en": "egg",
+  "so": "ukun",
+  "first_lesson": 1,
+  "taught_as": "egg"
+ },
+ {
+  "en": "fish",
+  "so": "kalluun",
+  "first_lesson": 1,
+  "taught_as": "fish"
+ },
+ {
+  "en": "sun",
+  "so": "qorrax",
+  "first_lesson": 4,
+  "taught_as": "sun"
+ },
+ {
+  "en": "school",
+  "so": "dugsi / iskuul",
+  "first_lesson": 5,
+  "taught_as": "school"
+ },
+ {
+  "en": "teacher",
+  "so": "macallin / macallimad",
+  "first_lesson": 13,
+  "taught_as": "teacher"
+ },
+ {
+  "en": "clock",
+  "so": "saacad",
+  "first_lesson": 22,
+  "taught_as": "clock"
+ },
+ {
+  "en": "money",
+  "so": "lacag",
+  "first_lesson": 23,
+  "taught_as": "money"
+ },
+ {
+  "en": "child",
+  "so": "ilmo / cunug",
+  "first_lesson": 41,
+  "taught_as": "child"
+ },
+ {
+  "en": "family",
+  "so": "qoys",
+  "first_lesson": 41,
+  "taught_as": "family"
+ },
+ {
+  "en": "grandmother",
+  "so": "ayeeyo",
+  "first_lesson": 41,
+  "taught_as": "grandmother"
+ },
+ {
+  "en": "grandfather",
+  "so": "awoowe",
+  "first_lesson": 41,
+  "taught_as": "grandfather"
+ },
+ {
+  "en": "husband",
+  "so": "ninkeeda / saygeeda",
+  "first_lesson": 41,
+  "taught_as": "husband"
+ },
+ {
+  "en": "wife",
+  "so": "xaas / oorideeda",
+  "first_lesson": 41,
+  "taught_as": "wife"
+ },
+ {
+  "en": "people",
+  "so": "dad",
+  "first_lesson": 41,
+  "taught_as": "people"
+ },
+ {
+  "en": "doctor",
+  "so": "dhakhtar",
+  "first_lesson": 42,
+  "taught_as": "doctor"
+ },
+ {
+  "en": "nurse",
+  "so": "kalkaaliso / kalkaaliye",
+  "first_lesson": 43,
+  "taught_as": "nurse"
+ },
+ {
+  "en": "mother",
+  "so": "hooyo",
+  "first_lesson": 43,
+  "taught_as": "mother"
+ },
+ {
+  "en": "father",
+  "so": "aabbe",
+  "first_lesson": 44,
+  "taught_as": "father"
+ },
+ {
+  "en": "sister",
+  "so": "walaal (dumar)",
+  "first_lesson": 44,
+  "taught_as": "sister"
+ },
+ {
+  "en": "brother",
+  "so": "walaal (rag)",
+  "first_lesson": 45,
+  "taught_as": "brother"
+ },
+ {
+  "en": "baby",
+  "so": "ilmo yar / cunug",
+  "first_lesson": 45,
+  "taught_as": "baby"
+ },
+ {
+  "en": "house",
+  "so": "guri",
+  "first_lesson": 51,
+  "taught_as": "house"
+ },
+ {
+  "en": "room",
+  "so": "qol",
+  "first_lesson": 51,
+  "taught_as": "room"
+ },
+ {
+  "en": "kitchen",
+  "so": "jiko / kushiin",
+  "first_lesson": 52,
+  "taught_as": "kitchen"
+ },
+ {
+  "en": "bed",
+  "so": "sariir",
+  "first_lesson": 52,
+  "taught_as": "bed"
+ },
+ {
+  "en": "door",
+  "so": "albaab",
+  "first_lesson": 53,
+  "taught_as": "door"
+ },
+ {
+  "en": "table",
+  "so": "miis",
+  "first_lesson": 53,
+  "taught_as": "table"
+ },
+ {
+  "en": "chair",
+  "so": "kursi",
+  "first_lesson": 54,
+  "taught_as": "chair"
+ },
+ {
+  "en": "bread",
+  "so": "rooti",
+  "first_lesson": 61,
+  "taught_as": "bread"
+ },
+ {
+  "en": "rice",
+  "so": "bariis",
+  "first_lesson": 61,
+  "taught_as": "rice"
+ },
+ {
+  "en": "banana",
+  "so": "moos",
+  "first_lesson": 61,
+  "taught_as": "banana"
+ },
+ {
+  "en": "milk",
+  "so": "caano",
+  "first_lesson": 61,
+  "taught_as": "milk"
+ },
+ {
+  "en": "tea",
+  "so": "shaah",
+  "first_lesson": 61,
+  "taught_as": "tea"
+ },
+ {
+  "en": "water",
+  "so": "biyo",
+  "first_lesson": 61,
+  "taught_as": "water"
+ },
+ {
+  "en": "meat",
+  "so": "hilib",
+  "first_lesson": 61,
+  "taught_as": "meat"
+ },
+ {
+  "en": "sugar",
+  "so": "sonkor",
+  "first_lesson": 62,
+  "taught_as": "sugar"
+ },
+ {
+  "en": "shop",
+  "so": "dukaan",
+  "first_lesson": 62,
+  "taught_as": "shop"
+ },
+ {
+  "en": "head",
+  "so": "madax",
+  "first_lesson": 71,
+  "taught_as": "head"
+ },
+ {
+  "en": "hand",
+  "so": "gacan",
+  "first_lesson": 71,
+  "taught_as": "hand"
+ },
+ {
+  "en": "eye",
+  "so": "il (isha)",
+  "first_lesson": 71,
+  "taught_as": "eye"
+ },
+ {
+  "en": "ear",
+  "so": "dheg",
+  "first_lesson": 71,
+  "taught_as": "ear"
+ },
+ {
+  "en": "mouth",
+  "so": "af",
+  "first_lesson": 71,
+  "taught_as": "mouth"
+ },
+ {
+  "en": "medicine",
+  "so": "daawo",
+  "first_lesson": 73,
+  "taught_as": "medicine"
+ },
+ {
+  "en": "bus",
+  "so": "bas",
+  "first_lesson": 81,
+  "taught_as": "bus"
+ },
+ {
+  "en": "town",
+  "so": "magaalo",
+  "first_lesson": 82,
+  "taught_as": "town"
+ },
+ {
+  "en": "street",
+  "so": "waddo / jid",
+  "first_lesson": 83,
+  "taught_as": "street"
+ },
+ {
+  "en": "market",
+  "so": "suuq",
+  "first_lesson": 83,
+  "taught_as": "market"
+ },
+ {
+  "en": "mosque",
+  "so": "masaajid",
+  "first_lesson": 84,
+  "taught_as": "mosque"
+ },
+ {
+  "en": "hospital",
+  "so": "isbitaalka / cisbitaalka",
+  "first_lesson": 85,
+  "taught_as": "hospital"
+ },
+ {
+  "en": "snow",
+  "so": "baraf",
+  "first_lesson": 91,
+  "taught_as": "snow"
+ },
+ {
+  "en": "coat",
+  "so": "jaakad / kooto",
+  "first_lesson": 92,
+  "taught_as": "coat"
+ },
+ {
+  "en": "dress",
+  "so": "dhar / cambuur",
+  "first_lesson": 92,
+  "taught_as": "dress"
+ },
+ {
+  "en": "shirt",
+  "so": "shaati",
+  "first_lesson": 93,
+  "taught_as": "shirt"
+ },
+ {
+  "en": "shoes",
+  "so": "kabaha",
+  "first_lesson": 93,
+  "taught_as": "shoes"
+ },
+ {
+  "en": "hat",
+  "so": "koofiyad",
+  "first_lesson": 94,
+  "taught_as": "hat"
+ },
+ {
+  "en": "bedroom",
+  "so": "qol jiif nadiif ah",
+  "first_lesson": 101,
+  "taught_as": "clean bedroom"
+ },
+ {
+  "en": "bathroom",
+  "so": "musqul nadiif ah",
+  "first_lesson": 101,
+  "taught_as": "clean bathroom"
+ },
+ {
+  "en": "garden",
+  "so": "beer yar nadiif ah",
+  "first_lesson": 101,
+  "taught_as": "clean garden"
+ },
+ {
+  "en": "window",
+  "so": "daaqad nadiif ah",
+  "first_lesson": 101,
+  "taught_as": "clean window"
+ },
+ {
+  "en": "floor",
+  "so": "sagxad nadiif ah",
+  "first_lesson": 101,
+  "taught_as": "clean floor"
+ },
+ {
+  "en": "wall",
+  "so": "derbi nadiif ah",
+  "first_lesson": 102,
+  "taught_as": "clean wall"
+ },
+ {
+  "en": "roof",
+  "so": "saqaf nadiif ah",
+  "first_lesson": 102,
+  "taught_as": "clean roof"
+ },
+ {
+  "en": "soup",
+  "so": "maraq cusub",
+  "first_lesson": 121,
+  "taught_as": "fresh soup"
+ },
+ {
+  "en": "chicken",
+  "so": "digaag cusub",
+  "first_lesson": 121,
+  "taught_as": "fresh chicken"
+ },
+ {
+  "en": "salad",
+  "so": "saladh cusub",
+  "first_lesson": 121,
+  "taught_as": "fresh salad"
+ },
+ {
+  "en": "cheese",
+  "so": "farmaajo cusub",
+  "first_lesson": 121,
+  "taught_as": "fresh cheese"
+ },
+ {
+  "en": "honey",
+  "so": "malab cusub",
+  "first_lesson": 121,
+  "taught_as": "fresh honey"
+ },
+ {
+  "en": "oil",
+  "so": "saliid cusub",
+  "first_lesson": 121,
+  "taught_as": "fresh oil"
+ },
+ {
+  "en": "flour",
+  "so": "bur cusub",
+  "first_lesson": 122,
+  "taught_as": "fresh flour"
+ },
+ {
+  "en": "juice",
+  "so": "cabitaan miro cusub",
+  "first_lesson": 122,
+  "taught_as": "fresh fruit juice"
+ },
+ {
+  "en": "uncle",
+  "so": "adeer / abti naxariis leh",
+  "first_lesson": 131,
+  "taught_as": "kind uncle"
+ },
+ {
+  "en": "aunt",
+  "so": "eedo / habaryar naxariis leh",
+  "first_lesson": 131,
+  "taught_as": "kind aunt"
+ },
+ {
+  "en": "cousin",
+  "so": "ilma-adeer / ilma-abti naxariis leh",
+  "first_lesson": 131,
+  "taught_as": "kind cousin"
+ },
+ {
+  "en": "neighbour",
+  "so": "deris naxariis leh",
+  "first_lesson": 131,
+  "taught_as": "kind neighbour"
+ },
+ {
+  "en": "photo",
+  "so": "sawir qoys naxariis leh",
+  "first_lesson": 131,
+  "taught_as": "kind family photo"
+ },
+ {
+  "en": "gift",
+  "so": "hadiyad naxariis leh",
+  "first_lesson": 132,
+  "taught_as": "kind gift"
+ },
+ {
+  "en": "bag",
+  "so": "boorso dugsi cusub",
+  "first_lesson": 141,
+  "taught_as": "new school bag"
+ },
+ {
+  "en": "airport",
+  "so": "gegida diyaaradaha xiga",
+  "first_lesson": 181,
+  "taught_as": "next airport"
+ },
+ {
+  "en": "map",
+  "so": "khariidad xiga",
+  "first_lesson": 181,
+  "taught_as": "next map"
+ },
+ {
+  "en": "ticket",
+  "so": "tigidh xiga",
+  "first_lesson": 181,
+  "taught_as": "next ticket"
+ },
+ {
+  "en": "cloud",
+  "so": "daruur qabow",
+  "first_lesson": 201,
+  "taught_as": "cold cloud"
+ },
+ {
+  "en": "rain",
+  "so": "roob qabow",
+  "first_lesson": 202,
+  "taught_as": "cold rain"
+ },
+ {
+  "en": "park",
+  "so": "socod beerta faraxsan",
+  "first_lesson": 211,
+  "taught_as": "happy walk in the park"
+ },
+ {
+  "en": "car",
+  "so": "gaadhi qoys jaban",
+  "first_lesson": 281,
+  "taught_as": "cheap family car"
+ },
+ {
+  "en": "phone",
+  "so": "telefoon gacanta jaban",
+  "first_lesson": 281,
+  "taught_as": "cheap mobile phone"
+ },
+ {
+  "en": "office",
+  "so": "xafiiska magaalada cusub",
+  "first_lesson": 291,
+  "taught_as": "new city office"
+ },
+ {
+  "en": "bottle",
+  "so": "dhalada daawada xun",
+  "first_lesson": 301,
+  "taught_as": "bad medicine bottle"
+ },
+ {
+  "en": "box",
+  "so": "sanduuq guuris cusub",
+  "first_lesson": 331,
+  "taught_as": "new moving box"
+ },
+ {
+  "en": "key",
+  "so": "furaha guriga cusub",
+  "first_lesson": 332,
+  "taught_as": "new house key"
+ },
+ {
+  "en": "onion",
+  "so": "basal jarjaran yar",
+  "first_lesson": 341,
+  "taught_as": "small chopped onion"
+ },
+ {
+  "en": "tree",
+  "so": "geed dheer weyn",
+  "first_lesson": 351,
+  "taught_as": "big tall tree"
+ },
+ {
+  "en": "bird",
+  "so": "shimbir duurjoog ah weyn",
+  "first_lesson": 351,
+  "taught_as": "big wild bird"
+ },
+ {
+  "en": "bridge",
+  "so": "buundo jaban mugdi ah",
+  "first_lesson": 451,
+  "taught_as": "dark broken bridge"
+ },
+ {
+  "en": "road",
+  "so": "waddo buureed mugdi ah",
+  "first_lesson": 451,
+  "taught_as": "dark mountain road"
+ },
+ {
+  "en": "farm",
+  "so": "beer baadiye weyn",
+  "first_lesson": 461,
+  "taught_as": "big country farm"
+ },
+ {
+  "en": "train",
+  "so": "tareen la baajiyay koowaad",
+  "first_lesson": 491,
+  "taught_as": "first cancelled train"
+ }
+]

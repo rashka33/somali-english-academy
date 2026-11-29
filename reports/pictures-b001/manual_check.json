@@ -1,0 +1,246 @@
+{
+ "setup.noPicturesOnWelcome": {
+  "pass": true,
+  "detail": [
+   "b001/apple.webp",
+   "b001/book.webp",
+   "b001/cat.webp",
+   "b001/dog.webp",
+   "b001/egg.webp",
+   "b001/fish.webp",
+   "b001/sun.webp",
+   "b001/school.webp",
+   "b001/bread.webp",
+   "b001/rice.webp",
+   "b001/banana.webp",
+   "b001/milk.webp",
+   "b001/tea.webp",
+   "b001/water.webp",
+   "b001/meat.webp",
+   "b001/snow.webp",
+   "b001/dress.webp",
+   "b001/bedroom.webp",
+   "b001/bathroom.webp",
+   "b001/garden.webp",
+   "b001/window.webp",
+   "b001/floor.webp",
+   "b001/chicken.webp",
+   "b001/apple.webp?fail=1795933112299"
+  ]
+ },
+ "registry.loaded": {
+  "pass": true,
+  "detail": [
+   99,
+   41
+  ]
+ },
+ "L1.first.applePicture": {
+  "pass": true,
+  "detail": [
+   {
+    "word": "apple",
+    "loaded": true,
+    "lazy": "lazy",
+    "w": 128,
+    "h": 96
+   }
+  ]
+ },
+ "L1.words.apple": {
+  "pass": true,
+  "detail": [
+   "apple",
+   "book",
+   "cat",
+   "dog",
+   "egg",
+   "fish"
+  ]
+ },
+ "L1.words.book": {
+  "pass": true
+ },
+ "L1.words.lazy": {
+  "pass": true
+ },
+ "L1.words.sameHeight": {
+  "pass": true,
+  "detail": [
+   96
+  ]
+ },
+ "L1.words.noPicRowsUnchanged": {
+  "pass": true,
+  "detail": "1 rows without a picture"
+ },
+ "L5.words.sun": {
+  "pass": true,
+  "detail": [
+   "sun",
+   "school"
+  ]
+ },
+ "L5.words.school": {
+  "pass": true
+ },
+ "L61.words.banana": {
+  "pass": true,
+  "detail": [
+   "bread",
+   "rice",
+   "banana",
+   "milk",
+   "tea",
+   "water",
+   "meat"
+  ]
+ },
+ "L61.words.water": {
+  "pass": true
+ },
+ "L92.coat.rendersNormally": {
+  "pass": true,
+  "detail": {
+   "img": false,
+   "wait": false,
+   "emptyHost": false,
+   "visual": true,
+   "visualExpected": true,
+   "html": 844
+  }
+ },
+ "L101.alias.cleanBedroom": {
+  "pass": true,
+  "detail": {
+   "vocab": [
+    "clean kitchen",
+    "clean bedroom",
+    "clean bathroom",
+    "clean living room",
+    "clean garden",
+    "clean door",
+    "clean window",
+    "clean floor"
+   ],
+   "pics": [
+    "bedroom",
+    "bathroom",
+    "garden",
+    "window",
+    "floor"
+   ]
+  }
+ },
+ "L92.coat.identicalToNoPictures": {
+  "pass": true
+ },
+ "dict.apple": {
+  "pass": true,
+  "detail": [
+   "apple:144x108",
+   "apple:64x48"
+  ]
+ },
+ "dict.banana": {
+  "pass": true,
+  "detail": [
+   "banana:144x108",
+   "banana:64x48"
+  ]
+ },
+ "dict.water": {
+  "pass": true,
+  "detail": [
+   "water:144x108",
+   "water:64x48"
+  ]
+ },
+ "dict.school": {
+  "pass": true,
+  "detail": [
+   "school:144x108",
+   "school:64x48"
+  ]
+ },
+ "dict.book": {
+  "pass": true,
+  "detail": [
+   "book:144x108",
+   "book:64x48"
+  ]
+ },
+ "dict.sun": {
+  "pass": true,
+  "detail": [
+   "sun:144x108",
+   "sun:64x48"
+  ]
+ },
+ "dict.coat.noPicture": {
+  "pass": true,
+  "detail": []
+ },
+ "review.flashcardApple": {
+  "pass": true,
+  "detail": [
+   "apple"
+  ]
+ },
+ "wordbank.chicken": {
+  "pass": true,
+  "detail": [
+   {
+    "word": "chicken",
+    "loaded": true,
+    "lazy": "lazy",
+    "w": 128,
+    "h": 96
+   }
+  ]
+ },
+ "wordbank.coatNoPicture": {
+  "pass": true
+ },
+ "fail.imageRemovesItself": {
+  "pass": true
+ },
+ "credits.about99": {
+  "pass": true,
+  "detail": {
+   "n": 99,
+   "links": 99,
+   "heading": "Picture credits"
+  }
+ },
+ "credits.noSideScroll": {
+  "pass": true
+ },
+ "credits.inAppAbout99": {
+  "pass": true,
+  "detail": 99
+ },
+ "noPageErrors": {
+  "pass": true,
+  "detail": []
+ },
+ "sw.cacheBumped": {
+  "pass": true,
+  "detail": [
+   "sea-f59-pictures-b001"
+  ]
+ },
+ "sw.noImagesInCore": {
+  "pass": true,
+  "detail": []
+ },
+ "sw.viewedPictureCached": {
+  "pass": true,
+  "detail": [
+   "/images/b001/banana.webp"
+  ]
+ },
+ "sw.pictureOffline": {
+  "pass": true
+ }
+}

@@ -1883,3 +1883,13 @@ body.p1-focus #app{max-width:640px;margin:0 auto;padding-top:max(16px,env(safe-a
 @media (min-width:1024px){#app .p1-lis .p1-back{display:inline-flex}#app .p1-lis .p1-cz-top{justify-content:space-between}#app .p1-lis .p1-cz-title{font-size:2.25rem!important}}
 #app .p1-lis-set .p1-lis-sw{min-height:60px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 #app .p1-lis-set .p1-lis-sw+.p1-lis-sw{border-top:1px solid var(--line)}
+
+/* Vocabulary pictures (app/pictures.js): a real photo in the word's existing picture slot. */
+.pic-wait{display:contents}
+.vocab-pic{display:block;flex:0 0 auto;width:128px;height:96px;object-fit:cover;border-radius:14px}
+.vitem .vocab-pic,.picgrid .vocab-pic,#srsBox .vocab-pic,#hintBox .vocab-pic{margin:0 auto}
+.vocab-pic.vp-sm{width:64px;height:48px;border-radius:10px}
+.vocab-pic.vp-lg{width:144px;height:108px}
+.dict-tile .vocab-pic{align-self:center;margin-left:var(--s-3)}
+.live-entry>.vocab-pic{margin-bottom:var(--s-3)}
+.about-credits li{margin:6px 0;overflow-wrap:anywhere}
