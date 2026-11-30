@@ -133,7 +133,7 @@ const loadAll = async p => { await p.evaluate(async () => { for (const i of docu
   const q = await c2.newPage();
   await q.goto(BASE); await q.evaluate(() => navigator.serviceWorker.ready); await sleep(1500);
   const sw = await q.evaluate(async () => { const keys = await caches.keys(); const main = keys.find(k => k.startsWith('sea-f')); const mc = main ? (await (await caches.open(main)).keys()).map(r => new URL(r.url).pathname) : []; return { keys, main, coreImages: mc.filter(u => /\/images\//.test(u)) }; });
-  ok('sw.cacheBumped', sw.main === 'sea-f60-bugfix-merge', sw.keys);
+  ok('sw.cacheBumped', sw.main === 'sea-f61-esl-map', sw.keys);
   ok('sw.noImagesInCore', sw.coreImages.length === 0, sw.coreImages);
   await q.reload(); await sleep(1500);
   await q.evaluate(async () => { const r = await fetch('images/b001/banana.webp'); return r.status; });

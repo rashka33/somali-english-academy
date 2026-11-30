@@ -1915,3 +1915,46 @@ body.p1-focus #spkToast,body.inLesson #spkToast{bottom:calc(104px + env(safe-are
 #app .about-page h2>span[lang="en"],#app .about-page summary>span[lang="en"]{display:block}
 #app .about-page h2>span[lang="en"]:not(.about-both){margin-top:4px;font-family:inherit;font-size:1rem;font-weight:600;letter-spacing:0;color:var(--ink-2)}
 #app .about-page summary>span[lang="en"]{margin-top:2px;font-size:.9375rem;font-weight:500;color:var(--ink-2)}
+
+/* ESL map (app/esl-map.js): Home card, the five levels as a path, units as steps, tests and gates */
+.p1-mapcard{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;width:100%;min-height:44px;margin-top:12px;padding:18px 22px;border:1px solid var(--line);border-radius:var(--p1-r);background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.p1-mapcard .p1-eyebrow{grid-column:1;margin:0}
+.p1-mapcard b{grid-column:1;font-size:1.375rem;line-height:1.2;font-weight:750;letter-spacing:-.02em;color:var(--p1-deep)}
+.p1-mapcard-title{grid-column:1;color:var(--ink-2);font-size:1.0625rem}
+.p1-mapcard .ui-ic{grid-column:2;grid-row:1/4;width:22px;height:22px;color:var(--p1-teal)}
+.p1-mapcard:hover{border-color:var(--p1-teal)}
+.p1-mapcard:focus-visible{outline:3px solid var(--p1-deep);outline-offset:3px}
+.p1-map h1{margin:8px 0 4px}
+.map-pos{margin:0 0 20px;font-size:1.125rem;color:var(--ink-2)}
+.map-pos b{color:var(--p1-deep)}
+.map-path{display:grid;gap:12px}
+.map-level{border:1px solid var(--line);border-radius:var(--p1-r);background:#fff;overflow:hidden}
+.map-level.is-here{border-color:var(--p1-teal);box-shadow:0 14px 30px -24px rgba(14,124,102,.9)}
+.map-level-head{display:flex;align-items:center;gap:8px;padding-right:12px}
+.map-level-btn{flex:1;display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 16px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.map-level-btn>.ui-ic{transition:transform .2s ease;width:20px;height:20px;color:var(--ink-2)}
+.map-level.is-open .map-level-btn>.ui-ic{transform:rotate(90deg)}
+.map-code{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--p1-teal);color:#fff;font-weight:800;font-size:1.25rem}
+.map-level:not(.is-here) .map-code{background:#e8f2ee;color:var(--p1-deep)}
+.map-level-text{display:grid}
+.map-level-text b{font-size:1.25rem}
+.map-level-text small{color:var(--ink-2);font-size:.9375rem}
+.map-units{list-style:none;margin:0;padding:4px 16px 16px}
+.map-unit,.map-check,.map-gate{position:relative;display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 0}
+.map-unit+li,.map-check+li,.map-gate{border-top:1px solid var(--line)}
+.map-dot{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#eef1ef;color:var(--ink-2);font-weight:700}
+.map-dot .ui-ic{width:20px;height:20px}
+.map-unit.is-done .map-dot{background:var(--p1-teal);color:#fff}
+.map-unit.is-now .map-dot{background:#fff;color:var(--p1-deep);box-shadow:0 0 0 3px var(--p1-teal)}
+.map-unit.is-locked,.map-check.is-locked,.map-gate.is-locked{opacity:.62}
+.map-unit.is-now{background:#f2faf7;margin:0 -16px;padding:14px 16px;grid-template-columns:40px 1fr}
+.map-body h3{margin:2px 0 4px;font-size:1.25rem;line-height:1.25}
+.map-meta{margin:0;color:var(--ink-2);font-size:.875rem}
+.map-meta b{color:var(--p1-deep)}
+.map-cando{display:flex;align-items:center;gap:8px;margin:4px 0 0;font-size:1.0625rem}
+.map-so{color:var(--ink-2)}
+.map-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.map-gate-tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.map-text{margin:0 0 16px;padding:14px 16px;border-left:4px solid var(--p1-teal);background:#f7faf8;font-size:1.0625rem;line-height:1.6}
+.map-run textarea{width:100%;font:inherit;font-size:1.0625rem}
+.map-result h2{margin-top:0}

@@ -1,0 +1,410 @@
+{
+ "data.5levels60units": {
+  "pass": true,
+  "detail": [
+   5,
+   60
+  ]
+ },
+ "data.200perLevel": {
+  "pass": true,
+  "detail": [
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ "data.levelRanges": {
+  "pass": true,
+  "detail": [
+   [
+    1,
+    200
+   ],
+   [
+    201,
+    400
+   ],
+   [
+    401,
+    600
+   ],
+   [
+    601,
+    800
+   ],
+   [
+    801,
+    1000
+   ]
+  ]
+ },
+ "data.noGapsNoOverlaps": {
+  "pass": true,
+  "detail": {
+   "levels": 5,
+   "units": 60,
+   "perLevel": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "levelRanges": [
+    [
+     1,
+     200
+    ],
+    [
+     201,
+     400
+    ],
+    [
+     401,
+     600
+    ],
+    [
+     601,
+     800
+    ],
+    [
+     801,
+     1000
+    ]
+   ],
+   "gaps": 0,
+   "overlaps": 0,
+   "contiguous": true,
+   "a1u9": 137,
+   "a1u12": [
+    185,
+    200
+   ],
+   "sizes": [
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    16,
+    16,
+    16,
+    16
+   ],
+   "texts": true,
+   "noSomali": true
+  }
+ },
+ "data.unitSizes": {
+  "pass": true,
+  "detail": [
+   17,
+   17,
+   17,
+   17,
+   17,
+   17,
+   17,
+   17,
+   16,
+   16,
+   16,
+   16
+  ]
+ },
+ "data.A1U9starts137": {
+  "pass": true,
+  "detail": 137
+ },
+ "data.A1U12is185to200": {
+  "pass": true,
+  "detail": [
+   185,
+   200
+  ]
+ },
+ "data.everyUnitHasTitleCanDoSkill": {
+  "pass": true
+ },
+ "data.noUnverifiedSomali": {
+  "pass": true
+ },
+ "tests.onlyOwnUnitLessons": {
+  "pass": true,
+  "detail": []
+ },
+ "tests.alwaysTenQuestions": {
+  "pass": true,
+  "detail": [
+   10
+  ]
+ },
+ "tests.spreadAcrossUnit": {
+  "pass": true,
+  "detail": 10
+ },
+ "gate.tasksBuildForEveryLevel": {
+  "pass": true,
+  "detail": [
+   {
+    "code": "A1",
+    "listen": 3,
+    "listenClips": true,
+    "read": 3,
+    "readIn": true,
+    "write": true,
+    "writeIn": true
+   },
+   {
+    "code": "A2",
+    "listen": 3,
+    "listenClips": true,
+    "read": 3,
+    "readIn": true,
+    "write": true,
+    "writeIn": true
+   },
+   {
+    "code": "B1",
+    "listen": 3,
+    "listenClips": true,
+    "read": 3,
+    "readIn": true,
+    "write": true,
+    "writeIn": true
+   },
+   {
+    "code": "B2",
+    "listen": 3,
+    "listenClips": true,
+    "read": 3,
+    "readIn": true,
+    "write": true,
+    "writeIn": true
+   }
+  ]
+ },
+ "placement.1": {
+  "pass": true,
+  "detail": {
+   "id": "A1-1",
+   "n": 1,
+   "unlocked": true,
+   "passedUnits": 0
+  }
+ },
+ "placement.1.homeCard": {
+  "pass": true,
+  "detail": "YOUR LEARNING MAP | A1 · Unit 1 | First Words"
+ },
+ "placement.201": {
+  "pass": true,
+  "detail": {
+   "id": "A2-1",
+   "n": 201,
+   "unlocked": true,
+   "passedUnits": 0
+  }
+ },
+ "placement.201.homeCard": {
+  "pass": true,
+  "detail": "YOUR LEARNING MAP | A2 · Unit 1 | Weather and Seasons"
+ },
+ "placement.501": {
+  "pass": true,
+  "detail": {
+   "id": "B1-6",
+   "n": 501,
+   "unlocked": true,
+   "passedUnits": 5
+  }
+ },
+ "placement.501.homeCard": {
+  "pass": true,
+  "detail": "YOUR LEARNING MAP | B1 · Unit 6 | Health Services"
+ },
+ "placement.801": {
+  "pass": true,
+  "detail": {
+   "id": "C1-1",
+   "n": 801,
+   "unlocked": true,
+   "passedUnits": 0
+  }
+ },
+ "placement.801.homeCard": {
+  "pass": true,
+  "detail": "YOUR LEARNING MAP | C1 · Unit 1 | Precise Expressions"
+ },
+ "gate.201LockedUntilGate": {
+  "pass": true
+ },
+ "gate.homeNextOpensGate": {
+  "pass": true
+ },
+ "gate.listening.clipIsRecorded": {
+  "pass": true,
+  "detail": {
+   "text": "This week is busy.",
+   "bundle": 4,
+   "start": 63.872,
+   "dur": 1.68,
+   "route": "media"
+  }
+ },
+ "gate.listening.passed": {
+  "pass": true
+ },
+ "gate.reading.levelText": {
+  "pass": true,
+  "detail": 128
+ },
+ "gate.reading.passed": {
+  "pass": true
+ },
+ "gate.writing.shortFails": {
+  "pass": true
+ },
+ "gate.writing.passed": {
+  "pass": true,
+  "detail": "early alarm clock"
+ },
+ "gate.stillLockedAt3of4": {
+  "pass": true
+ },
+ "gate.speaking.topicFromLevel": {
+  "pass": true
+ },
+ "gate.allFourOpens201": {
+  "pass": true
+ },
+ "gate.grandfather.past201": {
+  "pass": true
+ },
+ "unitTest.passRecorded": {
+  "pass": true,
+  "detail": [
+   {
+    "skill": "map-unit",
+    "map": "A1-1",
+    "score": 10,
+    "of": 10,
+    "ok": 1,
+    "date": "2026-11-30"
+   }
+  ]
+ },
+ "unitTest.shownPassedOnMap": {
+  "pass": true
+ },
+ "unitTest.noLessonStoreChange": {
+  "pass": true
+ },
+ "check.fromUnits1to4": {
+  "pass": true
+ },
+ "check.failOffersReview": {
+  "pass": true
+ },
+ "check.failGoesToReview": {
+  "pass": true,
+  "detail": [
+   "review",
+   10
+  ]
+ },
+ "check.neverLocks": {
+  "pass": true
+ },
+ "audio.canDoClipPlays": {
+  "pass": true,
+  "detail": {
+   "text": "I can name everyday things around me.",
+   "bundle": 16,
+   "start": 4.664,
+   "dur": 2.976,
+   "route": "media"
+  }
+ },
+ "audio.everyMapLineHasClip": {
+  "pass": true,
+  "detail": []
+ },
+ "audio.missingIsSilentWithNote": {
+  "pass": true
+ },
+ "audio.zeroDeviceVoice": {
+  "pass": true,
+  "detail": [
+   0,
+   0
+  ]
+ },
+ "manual.A1": {
+  "pass": true,
+  "detail": {
+   "open": true,
+   "here": true,
+   "units": 12,
+   "done": 0,
+   "now": [
+    "mapU-A1-1"
+   ],
+   "locked": 11,
+   "cando": 12,
+   "otherOpen": 1,
+   "pos": "A1 · Unit 1 · First Words"
+  }
+ },
+ "manual.B1": {
+  "pass": true,
+  "detail": {
+   "open": true,
+   "here": true,
+   "units": 12,
+   "done": 5,
+   "now": [
+    "mapU-B1-6"
+   ],
+   "locked": 6,
+   "cando": 12,
+   "otherOpen": 1,
+   "pos": "B1 · Unit 6 · Health Services"
+  }
+ },
+ "manual.C1": {
+  "pass": true,
+  "detail": {
+   "open": true,
+   "here": true,
+   "units": 12,
+   "done": 0,
+   "now": [
+    "mapU-C1-1"
+   ],
+   "locked": 11,
+   "cando": 12,
+   "otherOpen": 1,
+   "pos": "C1 · Unit 1 · Precise Expressions"
+  }
+ },
+ "manual.otherLevelOpens": {
+  "pass": true
+ },
+ "manual.unitOpensLesson": {
+  "pass": true
+ },
+ "home.cardOpensMapAtPosition": {
+  "pass": true
+ },
+ "noPageErrors": {
+  "pass": true,
+  "detail": []
+ }
+}

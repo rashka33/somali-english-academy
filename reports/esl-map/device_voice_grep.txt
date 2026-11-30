@@ -1,0 +1,14 @@
+Scanned 34 shipped .js/.html files (every tracked file outside tests/ and reports/, plus the new app/esl-map.js)
+
+pattern SpeechSynthesisUtterance     -> 0 matches []
+pattern speakDevice                  -> 0 matches []
+pattern speechSynthesis\.speak\(     -> 0 matches []
+pattern \.speak\(                    -> 0 matches []
+
+What remains of speechSynthesis (cancel / read-only):
+  academy-ui.js | ka / Start test →',function(){if(window.speechSynthesis)window.speechSynthesis.cancel();answers
+  academy-ui.js | tion(){if(window.speechSynthesis)window.speechSynthesis.cancel();answers=[];question=0;quiz()})
+  app/core.js | ll;try{stopRecorded()}catch(e){}try{if("speechSynthesis" in window)window.speechSynthesis.cance
+  app/core.js | y{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}if(_spkBtn){_spkBtn.
+  app/core.js | d(!!(opts&&opts.keepPlaying));  try{if("speechSynthesis" in window)window.speechSynthesis.cance
+  app/core.js | y{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}  if(_spkBtn&&_spkBt

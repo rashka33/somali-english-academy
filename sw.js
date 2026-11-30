@@ -1,7 +1,7 @@
-const CACHE = "sea-f60-bugfix-merge";
+const CACHE = "sea-f61-esl-map";
 // vocabulary photos: kept out of CORE, cached on first view (cache-first) and kept across CACHE bumps
 const IMG_CACHE = "sea-images";
-const CORE = ["./", "./index.html", "./academy.html", "./about.html", "./academy.css", "./app/core.js", "./app/pictures.js", "./app/lessons.js", "./app/learn.js", "./app/speaking.js", "./app/academies.js", "./app/extras.js", "./app/init.js", "./app/home-legacy.js", "./app/placement.js", "./app/design.js", "./app/daily-life.js", "./app/icons.js", "./app/watch.js", "./app/tap-word.js", "./dictionary-client.js", "./academy-ui.js", "./citizenship.js", "./baro-ai.js", "./baro-ai.html", "./data/civics-2025.json", "./data/civics-2008.json", "./tutor.js", "./tutor-config.js", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
+const CORE = ["./", "./index.html", "./academy.html", "./about.html", "./academy.css", "./app/core.js", "./app/pictures.js", "./app/lessons.js", "./app/learn.js", "./app/speaking.js", "./app/academies.js", "./app/extras.js", "./app/init.js", "./app/home-legacy.js", "./app/placement.js", "./app/design.js", "./app/daily-life.js", "./app/icons.js", "./app/watch.js", "./app/tap-word.js", "./dictionary-client.js", "./academy-ui.js", "./app/esl-map.js", "./citizenship.js", "./baro-ai.js", "./baro-ai.html", "./data/civics-2025.json", "./data/civics-2008.json", "./tutor.js", "./tutor-config.js", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
 });

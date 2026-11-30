@@ -1,0 +1,52 @@
+PASS data.5levels60units [5,60]
+PASS data.200perLevel [200,200,200,200,200]
+PASS data.levelRanges [[1,200],[201,400],[401,600],[601,800],[801,1000]]
+PASS data.noGapsNoOverlaps {"levels":5,"units":60,"perLevel":[200,200,200,200,200],"levelRanges":[[1,200],[201,400],[401,600],[601,800],[801,1000]],"gaps":0,"overlaps":0,"contiguous":true,"a1u9":137,"a1u12":[185,200],"sizes":[17,17,17,17,17,17,17,17,16,16,16,16],"texts":true,"noSomali":true}
+PASS data.unitSizes [17,17,17,17,17,17,17,17,16,16,16,16]
+PASS data.A1U9starts137 137
+PASS data.A1U12is185to200 [185,200]
+PASS data.everyUnitHasTitleCanDoSkill 
+PASS data.noUnverifiedSomali 
+PASS tests.onlyOwnUnitLessons []
+PASS tests.alwaysTenQuestions [10]
+PASS tests.spreadAcrossUnit 10
+PASS gate.tasksBuildForEveryLevel [{"code":"A1","listen":3,"listenClips":true,"read":3,"readIn":true,"write":true,"writeIn":true},{"code":"A2","listen":3,"listenClips":true,"read":3,"readIn":true,"write":true,"writeIn":true},{"code":"B1","listen":3,"listenClips":true,"read":3,"readIn":true,"write":true,"writeIn":true},{"code":"B2","
+PASS placement.1 {"id":"A1-1","n":1,"unlocked":true,"passedUnits":0}
+PASS placement.1.homeCard "YOUR LEARNING MAP | A1 · Unit 1 | First Words"
+PASS placement.201 {"id":"A2-1","n":201,"unlocked":true,"passedUnits":0}
+PASS placement.201.homeCard "YOUR LEARNING MAP | A2 · Unit 1 | Weather and Seasons"
+PASS placement.501 {"id":"B1-6","n":501,"unlocked":true,"passedUnits":5}
+PASS placement.501.homeCard "YOUR LEARNING MAP | B1 · Unit 6 | Health Services"
+PASS placement.801 {"id":"C1-1","n":801,"unlocked":true,"passedUnits":0}
+PASS placement.801.homeCard "YOUR LEARNING MAP | C1 · Unit 1 | Precise Expressions"
+PASS gate.201LockedUntilGate 
+PASS gate.homeNextOpensGate 
+PASS gate.listening.clipIsRecorded {"text":"This week is busy.","bundle":4,"start":63.872,"dur":1.68,"route":"media"}
+PASS gate.listening.passed 
+PASS gate.reading.levelText 128
+PASS gate.reading.passed 
+PASS gate.writing.shortFails 
+PASS gate.writing.passed "early alarm clock"
+PASS gate.stillLockedAt3of4 
+PASS gate.speaking.topicFromLevel 
+PASS gate.allFourOpens201 
+PASS gate.grandfather.past201 
+PASS unitTest.passRecorded [{"skill":"map-unit","map":"A1-1","score":10,"of":10,"ok":1,"date":"2026-11-30"}]
+PASS unitTest.shownPassedOnMap 
+PASS unitTest.noLessonStoreChange 
+PASS check.fromUnits1to4 
+PASS check.failOffersReview 
+PASS check.failGoesToReview ["review",10]
+PASS check.neverLocks 
+PASS audio.canDoClipPlays {"text":"I can name everyday things around me.","bundle":16,"start":4.664,"dur":2.976,"route":"media"}
+PASS audio.everyMapLineHasClip []
+PASS audio.missingIsSilentWithNote 
+PASS audio.zeroDeviceVoice [0,0]
+PASS manual.A1 {"open":true,"here":true,"units":12,"done":0,"now":["mapU-A1-1"],"locked":11,"cando":12,"otherOpen":1,"pos":"A1 · Unit 1 · First Words"}
+PASS manual.B1 {"open":true,"here":true,"units":12,"done":5,"now":["mapU-B1-6"],"locked":6,"cando":12,"otherOpen":1,"pos":"B1 · Unit 6 · Health Services"}
+PASS manual.C1 {"open":true,"here":true,"units":12,"done":0,"now":["mapU-C1-1"],"locked":11,"cando":12,"otherOpen":1,"pos":"C1 · Unit 1 · Precise Expressions"}
+PASS manual.otherLevelOpens 
+PASS manual.unitOpensLesson 
+PASS home.cardOpensMapAtPosition 
+PASS noPageErrors []
+PASS: 51/51
