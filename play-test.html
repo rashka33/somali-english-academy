@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Guriyo — Play Prototype v1 (what the kids see)</title>
+<title>Guriyo — Play Prototype v2 (what the kids see)</title>
 <style>
   :root{ --paper:#FAF5EC; --teal:#0E7C66; --deep:#0A5C4C; --ink:#1d2b26; --gold:#E9B44C; }
   *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -26,6 +26,7 @@
     text-align:center; cursor:pointer; position:relative;
     animation:floaty 3s ease-in-out infinite; }
   .card svg{ width:92px; height:92px; pointer-events:none; }
+  .card img.photo{ width:100%; height:118px; object-fit:cover; border-radius:14px; pointer-events:none; }
   .card.playing{ border-color:var(--gold); box-shadow:0 0 0 6px rgba(233,180,76,.35);
     animation:dance .45s ease-in-out infinite; z-index:2; }
   .card.missing{ opacity:.45; animation:none; }
@@ -61,7 +62,7 @@
   <div id="grid"></div>
   <button id="moon" title="Bedtime: hear them all">☾</button>
   <div id="note"></div>
-  <div id="foot">Guriyo play prototype v1 — floating pictures, tap sounds, music, and Dad's voice. Plays the recordings made on this phone.</div>
+  <div id="foot">Guriyo play prototype v2 — floating pictures, tap sounds, music, and Dad's voice. Plays the recordings made on this phone.</div>
 </div>
 <script>
 const WORDS = [
@@ -77,8 +78,10 @@ const WORDS = [
   { id:"sonkor", icon:'<rect x="22" y="34" width="24" height="24" rx="4" fill="#ffffff" stroke="#cbbfa4" stroke-width="3"/><rect x="52" y="34" width="24" height="24" rx="4" fill="#ffffff" stroke="#cbbfa4" stroke-width="3"/><rect x="37" y="58" width="24" height="24" rx="4" fill="#ffffff" stroke="#cbbfa4" stroke-width="3"/>' }
 ];
 const dbp = new Promise((res, rej) => {
-  const r = indexedDB.open("guriyo-proto", 1);
-  r.onupgradeneeded = () => r.result.createObjectStore("clips");
+  const r = indexedDB.open("guriyo-proto", 2);
+  r.onupgradeneeded = () => { const db = r.result;
+    if (!db.objectStoreNames.contains("clips")) db.createObjectStore("clips");
+    if (!db.objectStoreNames.contains("words")) db.createObjectStore("words"); };
   r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
 });
 async function getClip(id){ const db = await dbp; return new Promise(res => {
@@ -131,11 +134,18 @@ async function playWord(id, card){
 }
 (async () => {
   let found = 0; const cards = [];
+  const customDefs = await new Promise(res => { const out = [];
+    try{ const rq = dbp.then(db => { const q = db.transaction("words").objectStore("words").openCursor();
+      q.onsuccess = () => { const c = q.result; if (c){ out.push(c.value); c.continue(); } else res(out); };
+      q.onerror = () => res(out); }); }catch(e){ res(out); } });
+  for (const d of customDefs) WORDS.push({ id:d.id, custom:true, photo:d.photo || null });
   for (let i = 0; i < WORDS.length; i++){
     const w = WORDS[i];
     const card = document.createElement("div"); card.className = "card";
     card.style.animationDelay = (i * 0.35) + "s"; card.style.animationDuration = (2.6 + (i % 3) * 0.5) + "s";
-    card.innerHTML = '<svg viewBox="0 0 100 100">' + w.icon + '</svg>';
+    if (w.custom && w.photo){ const im = document.createElement("img"); im.className = "photo"; im.src = URL.createObjectURL(w.photo); card.appendChild(im); }
+    else if (w.custom){ card.innerHTML = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#E9B44C"/><path d="M50 22 l8 18 20 2 -15 13 6 19 -19 -11 -19 11 6 -19 -15 -13 20 -2z" fill="#fff"/></svg>'; }
+    else card.innerHTML = '<svg viewBox="0 0 100 100">' + w.icon + '</svg>';
     card.addEventListener("click", e => { pop(); burst(e.clientX, e.clientY); playWord(w.id, card); });
     grid.appendChild(card); cards.push([w, card]);
   }
