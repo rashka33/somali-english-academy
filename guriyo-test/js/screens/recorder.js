@@ -1,5 +1,5 @@
 // Recorder (teacher end). One item per screen, controls in the thumb zone.
-// R1 spoken welcome → R3 teleprompter cards in sets of 5 (R2 Game Kit early in the order)
+// R1 spoken welcome (only with a welcome message or teacher photo) → R3 teleprompter cards in sets of 5 (R2 Game Kit early in the order)
 // → R4 done screen. "+ Add your own word" is a headline button on every card.
 
 import { getPack, putPack, listPacks, listItems, putItem, putBlob, saveClip, newId } from "../db.js";
@@ -480,11 +480,13 @@ export async function render(root, { packId, teacherId }) {
     screen.replaceChildren();
   }
 
-  // Resume: open at the exact first unfinished card.
+  // Resume: open at the exact first unfinished card. The welcome face (R1) is a door only when
+  // there is something to show: the inviter's recorded welcome or the teacher's photo.
   const first = firstUnfinished(seq);
   idx = first < 0 ? 0 : first;
   if (seq.length && first < 0 && seq.some(i => i.kind === "word")) showDone();
-  else showWelcome();
+  else if (pack.welcome || teacher.photo) showWelcome();
+  else begin();
 
   return () => { alive = false; stopAll(); };
 }
