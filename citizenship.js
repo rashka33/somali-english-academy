@@ -19,7 +19,7 @@
   function cz() {
     var c = S.citizenship; if (!c || typeof c !== 'object') c = S.citizenship = { v: 1 };
     c.edition = c.edition === '2008' ? '2008' : '2025'; c.civ = c.civ || {};
-    ['2025', '2008'].forEach(function (e) { var x = c.civ[e] = c.civ[e] || {}; x.known = x.known || {}; x.seen = x.seen || {}; x.mocks = x.mocks || []; });
+    ['2025', '2008'].forEach(function (e) { var x = c.civ[e] = c.civ[e] || {}; x.known = x.known || {}; x.seen = x.seen || {}; x.mocks = x.mocks || []; x.picks = x.picks || {}; });
     c.read = c.read || { ok: {}, tests: [] }; c.write = c.write || { ok: {}, tests: [] };
     c.n400 = c.n400 || { seen: {} }; c.interviews = c.interviews || [];
     return c;
@@ -120,7 +120,7 @@
     ['Have you taken any trips outside the United States in the last five years?', 'Shantii sano ee u dambeysay ma u safartay dibadda Maraykanka?', 'Yes, I went to … / No, I have not.'], ['Why do you want to become a U.S. citizen?', 'Maxaad u rabtaa inaad muwaadin Maraykan ah noqoto?', 'I want to vote. / This is my home.'], ['Do you understand why you are here today?', 'Ma fahamsan tahay sababta aad maanta halkan u joogto?', 'Yes. I am here for my citizenship interview.']
   ];
   var OATH = ['Please stand and raise your right hand. Do you swear or affirm that the statements you will give today will be the truth, the whole truth, and nothing but the truth?', 'Fadlan istaag oo gacantaada midig kor u qaad. Ma ku dhaaranaysaa in hadalka aad maanta bixinayso uu noqon doono run, runta oo dhan, runna mooyee aan wax kale ahayn?'];
-  window.__CZ = { READ: READ, WRITE: WRITE, GL: GL, N4: N4ALL, chips: chips };
+  window.__CZ = { READ: READ, WRITE: WRITE, GL: GL, N4: N4ALL, chips: chips, pool: pool, lisParts: lisParts, pickedAnswers: pickedAnswers, pronList: pronList, togglePick: togglePick, picksFor: picksFor, pronHTML: pronHTML };
   function back(label, fn) { return '<button type="button" class="simple-back" id="czBack">' + ic('back') + esc(label || T('Jinsiyadda', 'Citizenship')) + '</button>'; }
   function wireBack(fn) { var b = document.getElementById('czBack'); if (b) b.onclick = fn || function () { C.route = 'hub'; paint(); }; }
   function go(route) { if (typeof stopAllAudio === 'function') stopAllAudio(); C.route = route; C.show = false; paint(); window.scrollTo({ top: 0, behavior: 'instant' }); }
@@ -128,11 +128,89 @@
   function changesHTML(q, mv) {
     return q.changes ? '<p class="cz-check">' + ic('refresh') + '<span>' + T('Jawaabtani way is beddeli kartaa. Hubi jawaabta hadda ka hor wareysigaaga: ', 'This answer can change. Check the current answer before your interview: ') + '<a href="' + UPDATES + '" target="_blank" rel="noopener noreferrer">uscis.gov/citizenship/testupdates</a></span></p>' + (mineDef(q) ? '<p><button type="button" class="simple-text-button" data-mine="1">' + ic('pen') + (mv ? T('Beddel jawaabtayda', 'Change my answer') : T('Halkan ku qor jawaabtaada si aad u xusuusato', 'Write your own answer here so you remember it')) + '</button></p>' : '') : '';
   }
+  // Upgrade (Dec 2026): numbered answers + pick yours, and pronunciation lines.
+  // Picks live per edition in S.citizenship.civ[ed].picks[q.n] = [answer indices].
+  // No picks = every official answer, exactly as before.
+  function picksFor(q) { var p = cz().civ[cz().edition].picks[q.n]; return p ? p.slice() : []; }
+  function pickedAnswers(q) { var p = picksFor(q); return p.length ? p.map(function (i) { return q.answers[i]; }).filter(function (x) { return x !== undefined; }) : q.answers.slice(); }
+  function togglePick(n, i) {
+    var c = cz(), ed = c.edition, q = null;
+    DATA[ed].questions.forEach(function (x) { if (x.n === n) q = x; });
+    if (!q || q.answers.length < 2) return false;
+    var p = c.civ[ed].picks[q.n] || (c.civ[ed].picks[q.n] = []);
+    var at = p.indexOf(i);
+    if (at >= 0) p.splice(at, 1);
+    else if (p.length < (q.need || 1)) p.push(i);
+    else return false;
+    save(); return true;
+  }
+  function wirePicks(root) {
+    root.querySelectorAll('[data-pick-n]').forEach(function (li) {
+      li.onclick = function (e) {
+        if (e.target.closest('[data-clip]')) return; // pron / listen buttons handle themselves
+        if (togglePick(+li.dataset.pickN, +li.dataset.pickI)) paint();
+      };
+      li.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (togglePick(+li.dataset.pickN, +li.dataset.pickI)) paint(); } };
+    });
+  }
+  // Pronunciation: scan text for the question's pron terms (longest first, word
+  // boundaries) and render the Somali-letter spelling under the word, with its
+  // own Listen button. A spelling with no registered clip renders disabled,
+  // exactly like every other unready line — never the device voice.
+  function pronKeys(pron) { return Object.keys(pron || {}).sort(function (a, b) { return b.length - a.length; }); }
+  function pronScan(text, pron, fn) {
+    var keys = pronKeys(pron), low = String(text).toLowerCase(), i = 0;
+    while (i < text.length) {
+      var hit = null;
+      for (var k = 0; k < keys.length; k++) {
+        var key = keys[k];
+        if (low.indexOf(key, i) === i) {
+          var before = i === 0 || !/[a-z]/i.test(text[i - 1]);
+          var after = i + key.length >= text.length || !/[a-z]/i.test(text[i + key.length]);
+          if (before && after) { hit = key; break; }
+        }
+      }
+      if (hit) { fn(hit, i); i += hit.length; } else i++;
+    }
+  }
+  function pronList(text, pron) {
+    var out = [];
+    pronScan(text, pron, function (hit) { var sp = pron[hit]; if (out.indexOf(sp) < 0) out.push(sp); });
+    return out;
+  }
+  function pronHTML(text, pron) {
+    if (!pron || !Object.keys(pron).length) return esc(text);
+    var out = '', last = 0;
+    pronScan(text, pron, function (hit, i) {
+      out += esc(text.slice(last, i));
+      var word = text.slice(i, i + hit.length), sp = pron[hit];
+      var off = !clipFor(sp) && !audioPending();
+      out += '<span class="cz-wp"><span lang="en">' + esc(word) + '</span><span class="cz-pron" lang="so">' + esc(sp) + '</span></span><button type="button" class="cz-pron-btn' + (off ? ' is-missing' : '') + '" data-clip="' + esc(sp) + '"' + (off ? ' aria-disabled="true"' : '') + ' aria-label="' + T('Dhegeyso: ', 'Listen: ') + esc(sp) + '">' + ic('speaker') + '</button>';
+      last = i + hit.length;
+    });
+    return out + esc(text.slice(last));
+  }
+  function pickListHTML(q) {
+    var picks = picksFor(q), need = q.need || 1;
+    var h = '<p class="cz-pick-hint">' + T('Dooro ' + need + (need === 1 ? ' jawaab' : ' jawaabood') + ' — kuwa aad rabto inaad xafiddo taabo.', 'Pick ' + need + (need === 1 ? ' answer' : ' answers') + ' — tap the ones you want to memorise.') + ' <span class="cz-pick-count">' + picks.length + ' / ' + need + '</span></p>';
+    h += '<ol class="cz-ans cz-picklist">' + q.answers.map(function (a, i) {
+      var on = picks.indexOf(i) >= 0;
+      return '<li tabindex="0" role="checkbox" aria-checked="' + on + '" data-pick-n="' + q.n + '" data-pick-i="' + i + '" class="' + (on ? 'is-picked' : '') + '"><span class="cz-pick-num" aria-hidden="true">' + (i + 1) + '</span><span class="cz-pick-text" lang="en">' + pronHTML(a, q.pron) + '</span>' + listenBar(a) + '<span class="cz-pick-mark" aria-hidden="true">' + (on ? ic('check') : '') + '</span></li>';
+    }).join('') + '</ol>';
+    return h;
+  }
+  function czUpgStyle() {
+    if (document.getElementById('czUpgCss')) return;
+    var s = document.createElement('style'); s.id = 'czUpgCss';
+    s.textContent = '.cz-wp{display:inline-block;vertical-align:top}.cz-pron{display:block;font-size:.82em;line-height:1.3;color:#60726e;font-weight:600}.cz-pron-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:30px;height:30px;margin-left:2px;border:1px solid rgba(14,124,102,.25);border-radius:50%;background:#fff;color:#0e7c66;cursor:pointer}.cz-pron-btn svg{width:16px;height:16px}.cz-pron-btn.is-missing{opacity:.4;cursor:default}.p1-lis-card .cz-pron{color:#bfe7dc}.p1-lis-card .cz-pron-btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#fff}.cz-pick-hint{margin:10px 0 4px;font-size:.95rem;color:#173f38}.cz-pick-hint .cz-pick-count{font-weight:700;color:#0e7c66}.cz-ans.cz-picklist{list-style:none;padding:0;margin:8px 0 4px;border-top:0}.cz-ans.cz-picklist li{display:flex;gap:10px;align-items:flex-start;padding:12px;background:#fff;border:1px solid rgba(14,124,102,.18);border-radius:12px;margin:0 0 8px;cursor:pointer;font-size:1.05rem;line-height:1.45}.cz-ans.cz-picklist li::before{display:none}.cz-ans.cz-picklist li.is-picked{border-color:#0e7c66;background:#e8f4f0}.cz-ans.cz-picklist li:focus-visible{outline:3px solid #e9b44c;outline-offset:2px}.cz-pick-num{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#faf5ec;border:1px solid rgba(14,124,102,.25);display:grid;place-items:center;font-weight:700;font-size:.95rem}.cz-ans.cz-picklist li.is-picked .cz-pick-num{background:#0e7c66;border-color:#0e7c66;color:#fff}.cz-pick-text{flex:1;min-width:0}.cz-pick-mark{flex:0 0 28px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(14,124,102,.35);display:grid;place-items:center;color:#0e7c66}.cz-pick-mark svg{width:16px;height:16px}.cz-ans.cz-picklist li.is-picked .cz-pick-mark{background:#0e7c66;border-color:#0e7c66;color:#fff}';
+    document.head.appendChild(s);
+  }
   function answersHTML(q) {
     var mv = mineVal(q);
-    return (mv ? '<p class="cz-mine">' + ic('user') + '<span>' + T('Jawaabtaada', 'Your answer') + '</span><b lang="en">' + esc(mv) + '</b></p>' : '') + '<ul class="cz-ans">' + q.answers.map(function (a) { return '<li lang="en">' + esc(a) + '</li>'; }).join('') + '</ul>'
-      + changesHTML(q, mv)
-      + '<p class="cz-so" lang="so">' + esc(q.explain_so) + '</p>';
+    var h = mv ? '<p class="cz-mine">' + ic('user') + '<span>' + T('Jawaabtaada', 'Your answer') + '</span><b lang="en">' + esc(mv) + '</b></p>' : '';
+    if (q.answers.length < 2) h += '<ul class="cz-ans"><li lang="en">' + pronHTML(mv || q.answers[0], q.pron) + '</li></ul>';
+    else h += pickListHTML(q);
+    return h + changesHTML(q, mv) + '<p class="cz-so" lang="so">' + esc(q.explain_so) + '</p>';
   }
   function seal(right, total, pass, ok) {
     var r = 52, c = 2 * Math.PI * r, off = c * (1 - (total ? right / total : 0));
@@ -214,11 +292,15 @@
     C.sess = { ed: ed, qs: (todo.length ? todo : shuffled(pool(ed))).slice(0, 5), i: 0, show: false, rated: {} };
   }
   function answerCard(q) {
-    var mv = mineVal(q), main = mv || q.answers[0], rest = mv ? q.answers : q.answers.slice(1);
-    return '<div class="p1-answer"><p class="p1-eyebrow">' + T('Jawaabta', 'Answer') + '</p>'
-      + '<div class="p1-ans-row"><p class="p1-ans" lang="en">' + esc(main) + '</p>' + (mv ? '' : listenBar(main)) + '</div>'
-      + (rest.length ? '<ul class="p1-ans-more">' + rest.map(function (a) { return '<li><span lang="en">' + esc(a) + '</span>' + listenBar(a) + '</li>'; }).join('') + '</ul>' : '')
-      + '<div class="p1-ans-row"><p class="p1-ans-so" lang="so">' + esc(q.explain_so) + '</p>' + listenBar(q.explain_so) + '</div>'
+    var mv = mineVal(q), h = '<div class="p1-answer"><p class="p1-eyebrow">' + T('Jawaabta', 'Answer') + '</p>';
+    if (q.answers.length < 2) {
+      var main = mv || q.answers[0];
+      h += '<div class="p1-ans-row"><p class="p1-ans" lang="en">' + pronHTML(main, q.pron) + '</p>' + (mv ? '' : listenBar(main)) + '</div>';
+    } else {
+      if (mv) h += '<p class="cz-mine">' + ic('user') + '<span>' + T('Jawaabtaada', 'Your answer') + '</span><b lang="en">' + esc(mv) + '</b></p>';
+      h += pickListHTML(q);
+    }
+    return h + '<div class="p1-ans-row"><p class="p1-ans-so" lang="so">' + esc(q.explain_so) + '</p>' + listenBar(q.explain_so) + '</div>'
       + (q.changes ? '<div class="p1-note">' + changesHTML(q, mv) + '</div>' : '') + '</div>';
   }
   function session() {
@@ -233,11 +315,11 @@
       wireBack(); document.getElementById('czDone').onclick = function () { C.sess = null; go('hub'); };
       return;
     }
-    h += '<article class="p1-q" data-n="' + q.n + '"><p class="p1-eyebrow p1-cat">' + esc(secName(q.section)) + '</p><h1 class="p1-qtext" lang="en">' + esc(q.q) + '</h1>' + listenBar(q.q, true) + '<p class="p1-hint">' + T('Marka hore cod dheer isku day.', 'Try saying it aloud first.') + '</p>'
+    h += '<article class="p1-q" data-n="' + q.n + '"><p class="p1-eyebrow p1-cat">' + esc(secName(q.section)) + '</p><h1 class="p1-qtext" lang="en">' + pronHTML(q.q, q.pron) + '</h1>' + listenBar(q.q, true) + '<p class="p1-hint">' + T('Marka hore cod dheer isku day.', 'Try saying it aloud first.') + '</p>'
       + (s.show ? answerCard(q) + '<div class="p1-rate"><button type="button" class="p1-outline" id="czAgain">' + T('Weli waan baranayaa', 'Still learning') + '</button><button type="button" class="p1-primary" id="czKnow">' + T('Waan aqaan', 'I know it') + ic('check') + '</button></div>'
         : '<button type="button" class="p1-reveal" id="czShow"><span class="p1-reveal-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span>' + T('Muuji jawaabta', 'Show the answer') + '</span></button>')
       + '</article><div class="p1-next"><button type="button" class="simple-text-button" id="czNext">' + T('Xiga', 'Next') + ic('arrow') + '</button></div></div>';
-    app.innerHTML = h; wireClips(app); wireBack();
+    app.innerHTML = h; wireClips(app); wirePicks(app); wireBack();
     var advance = function () { s.i++; s.show = false; paint(); window.scrollTo({ top: 0, behavior: 'instant' }); };
     var sh = document.getElementById('czShow'); if (sh) sh.onclick = function () { s.show = true; st.seen[q.n] = 1; save(); paint(); var a = document.querySelector('.p1-answer'); if (a) a.scrollIntoView({ block: 'nearest' }); };
     var kn = document.getElementById('czKnow'); if (kn) kn.onclick = function () { st.known[q.n] = 1; s.rated[q.n] = 'k'; save(); advance(); };
@@ -259,12 +341,12 @@
     if (!l.length) h += '<div class="card empty cz-done">' + ic('award') + '<h2>' + T('Dhammaantood waad taqaan!', 'You know them all') + '</h2><p>' + T('Shaqo qurux badan. Hadda isku day imtixaanka tijaabada ah, ama dib u eeg dhammaan kaararka.', 'Beautiful work. Try the mock test now, or review every card again.') + '</p><p><button type="button" class="btn" id="czToMock">' + T('Imtixaan tijaabo ah', 'Take the mock test') + '</button></p></div>';
     else {
       var q = l[C.idx];
-      h += '<article class="cz-card" data-n="' + q.n + '"><p class="hero-eyebrow">' + T('Su’aasha ', 'Question ') + q.n + (q.star65 ? ' · 65/20 '+uiIcon("star") : '') + ' · ' + esc(secName(q.section)) + '</p><div class="cz-qrow"><h2 class="cz-q" lang="en">' + esc(q.q) + '</h2></div>' + listenBar(q.q, true);
+      h += '<article class="cz-card" data-n="' + q.n + '"><p class="hero-eyebrow">' + T('Su’aasha ', 'Question ') + q.n + (q.star65 ? ' · 65/20 ' + uiIcon("star") : '') + ' · ' + esc(secName(q.section)) + '</p><div class="cz-qrow"><h2 class="cz-q" lang="en">' + pronHTML(q.q, q.pron) + '</h2></div>' + listenBar(q.q, true);
       if (!C.show) h += '<p class="muted">' + T('Marka hore cod dheer isku day, kadibna eeg jawaabta.', 'Try to answer aloud first, then look.') + '</p><button type="button" class="btn cz-wide" id="czShow">' + T('Muuji jawaabta', 'Show the answer') + '</button>';
       else h += '<div class="cz-reveal">' + answersHTML(q) + '<div class="cz-two"><button type="button" class="btn secondary" id="czAgain">' + T('Wali waan baranayaa', 'Still learning') + '</button><button type="button" class="btn" id="czKnow">' + ic('check') + T('Waan aqaan', 'I know it') + '</button></div></div>';
       h += '</article><div class="cz-pager"><button type="button" class="simple-text-button" id="czPrev"' + (C.idx ? '' : ' disabled') + '>' + ic('back') + T('Hore', 'Previous') + '</button><span>' + (C.idx + 1) + ' / ' + l.length + '</span><button type="button" class="simple-text-button" id="czNext">' + T('Xiga', 'Next') + ic('arrow') + '</button></div>';
     }
-    app.innerHTML = h + '</div>'; wireClips(app);
+    app.innerHTML = h + '</div>'; wireClips(app); wirePicks(app);
     wireBack(function () { if (C.topic) { C.topic = null; go('topics'); } else go('hub'); });
     app.querySelectorAll('[data-f]').forEach(function (b) { b.onclick = function () { C.filter = b.dataset.f; C.idx = 0; C.show = false; paint(); }; });
     var m = document.getElementById('czToMock'); if (m) m.onclick = function () { C.run = null; go('mock'); };
@@ -291,12 +373,12 @@
       else h += '<h1>' + T('Imtixaanka civics-ka', 'The civics test') + '</h1><div class="cz-brief"><p>' + T('Imtixaanka dhabta ahi waa <strong>hadal</strong>: sarkaalku wuxuu ku weydiinayaa ilaa <strong>' + r.asked + '</strong> su’aalood, adiguna cod ayaad kaga jawaabaysaa. Waxaad u baahan tahay <strong>' + r.pass + '</strong> sax ah.', 'The real test is <strong>spoken</strong>: the officer asks up to <strong>' + r.asked + '</strong> questions and you answer aloud. You need <strong>' + r.pass + '</strong> correct.') + '</p><p>' + T('Halkan: su’aasha dhegeyso, cod dheer uga jawaab, kadibna jawaabaha rasmiga ah isku eeg oo naftaada si daacad ah u calaamadee.', 'Here: listen, answer aloud, then compare with the official answers and mark yourself honestly.') + '</p></div><button type="button" class="btn cz-wide" id="czStart">' + T('Bilow', 'Begin') + ic('arrow') + '</button>';
     } else if (!r.done) {
       var q = r.qs[r.i];
-      h += '<div class="cz-meter"><span>' + T('Su’aasha ', 'Question ') + (r.i + 1) + ' / ' + r.asked + '</span><span class="cz-tally">' + ic('check') + r.right + '</span>' + bar(r.i, r.asked, '') + '</div><article class="cz-card cz-officer"><p class="hero-eyebrow">' + (fam ? 'For the helper · read this aloud' : T('Sarkaalku wuxuu ku weydiinayaa', 'The officer asks')) + '</p><div class="cz-qrow"><h2 class="cz-q" lang="en">' + esc(q.q) + '</h2>' + speakBtn(q.q) + '</div>';
+      h += '<div class="cz-meter"><span>' + T('Su’aasha ', 'Question ') + (r.i + 1) + ' / ' + r.asked + '</span><span class="cz-tally">' + ic('check') + r.right + '</span>' + bar(r.i, r.asked, '') + '</div><article class="cz-card cz-officer"><p class="hero-eyebrow">' + (fam ? 'For the helper · read this aloud' : T('Sarkaalku wuxuu ku weydiinayaa', 'The officer asks')) + '</p><div class="cz-qrow"><h2 class="cz-q" lang="en">' + pronHTML(q.q, q.pron) + '</h2>' + speakBtn(q.q) + '</div>';
       if (!r.show) h += '<p class="muted">' + T('Cod dheer uga jawaab — sidii adigoo sarkaalka hor fadhiya.', 'Answer aloud — as if you were sitting with the officer.') + '</p><button type="button" class="btn cz-wide" id="czShow">' + T('Waan jawaabay — i tus jawaabaha', 'I answered — show the answers') + '</button>';
       else h += '<div class="cz-reveal">' + answersHTML(q) + '<p class="cz-ask">' + (fam ? 'Did she or he give one of these answers?' : T('Jawaabtaadu ma ku jirtay kuwa kor ku qoran?', 'Was your answer one of these?')) + '</p><div class="cz-two"><button type="button" class="btn secondary" id="czNo">' + (fam ? 'Not yet' : T('Maya, wali', 'Not yet')) + '</button><button type="button" class="btn" id="czYes">' + ic('check') + (fam ? 'Correct' : T('Haa, waan saxay', 'Yes, I got it')) + '</button></div></div>';
       h += '</article>';
     } else h += mockResult(r);
-    app.innerHTML = h + '</div>'; bindSpeak(app); wireBack(inIv ? ivQuit : null);
+    app.innerHTML = h + '</div>'; bindSpeak(app); wirePicks(app); wireBack(inIv ? ivQuit : null);
     var s = document.getElementById('czStart'); if (s) s.onclick = function () { r.started = true; paint(); if (!fam) speak(r.qs[0].q); };
     var sh = document.getElementById('czShow'); if (sh) sh.onclick = function () { r.show = true; paint(); };
     function mark(ok) {
@@ -479,7 +561,7 @@
     else {
       var q = e.qs[e.i]; if (!e.opts) e.opts = earOpts(q);
       h += '<p class="simple-intro">' + T('Su’aasha lama qorin — sida wareysiga dhabta ah. Dhegeyso, kadibna dooro jawaabta saxda ah.', 'The question is not written — just like the real interview. Listen, then choose the correct answer.') + '</p><div class="cz-meter"><span>' + (e.i + 1) + ' / ' + e.qs.length + '</span><span class="cz-tally">' + ic('check') + e.right + '</span>' + bar(e.i, e.qs.length, '') + '</div><article class="cz-card cz-officer"><div class="cz-ear"><button type="button" class="cz-earbtn" id="czEarPlay" aria-label="' + T('Dhegeyso su’aasha', 'Listen to the question') + '">' + ic('speaker') + '</button><div><b>' + T('Dhegeyso su’aasha', 'Listen to the question') + '</b><button type="button" class="simple-text-button" id="czEarSlow">' + T('Tartiib ku celi', 'Repeat slowly') + '</button></div></div>'
-        + (e.text || e.pick !== null ? '<p class="cz-q" lang="en">' + esc(q.q) + '</p>' : '<button type="button" class="simple-text-button" id="czEarText">' + T('Ma maqli karo — i tus qoraalka', 'I cannot catch it — show the text') + '</button>')
+        + (e.text || e.pick !== null ? '<p class="cz-q" lang="en">' + pronHTML(q.q, q.pron) + '</p>' : '<button type="button" class="simple-text-button" id="czEarText">' + T('Ma maqli karo — i tus qoraalka', 'I cannot catch it — show the text') + '</button>')
         + '<div class="opts">' + e.opts.map(function (o, i) { var cls = e.pick === null ? '' : plain(o) === plain(q.answers[0]) ? ' correct' : e.pick === i ? ' wrong' : ''; return '<button type="button" class="opt keep-emoji' + cls + '" lang="en" data-o="' + i + '"' + (e.pick !== null ? ' disabled' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div>'
         + (e.pick !== null ? '<div class="cz-reveal"><p class="u-mt-4 cz-so" lang="so">' + esc(q.explain_so) + '</p><button type="button" class="btn cz-wide" id="czEarNext">' + T('Xiga', 'Next') + ic('arrow') + '</button></div>' : '') + '</article>';
     }
@@ -502,9 +584,13 @@
   function lisPrefs() { var c = cz(); if (!c.listen) c.listen = { explain: true, twice: true, pos: {} }; if (!c.listen.pos) c.listen.pos = {}; return c.listen; }
   function lisKey() { var c = cz(); return c.edition + (c.senior ? '-65' : ''); }
   function lisParts(q) {
-    var o = lisPrefs(), a = [{ t: q.q, k: 'q' }];
+    var o = lisPrefs(), a = [{ t: q.q, k: 'q' }], seenPr = {};
     if (o.twice) a.push({ t: q.q, k: 'q' });
-    q.answers.forEach(function (x) { a.push({ t: x, k: 'a' }); });
+    pronList(q.q, q.pron).forEach(function (sp) { if (!seenPr[sp]) { seenPr[sp] = 1; a.push({ t: sp, k: 'pr' }); } });
+    pickedAnswers(q).forEach(function (x) {
+      a.push({ t: x, k: 'a' });
+      pronList(x, q.pron).forEach(function (sp) { if (!seenPr[sp]) { seenPr[sp] = 1; a.push({ t: sp, k: 'pr' }); } });
+    });
     if (o.explain && q.explain_so) a.push({ t: q.explain_so, k: 'so' });
     return a;
   }
@@ -557,13 +643,13 @@
   }
   function audio() {
     var L = lisState(), o = lisPrefs(), q = L.list[Math.min(L.i, L.list.length - 1)], tot = L.list.length, n = Math.min(L.i + 1, tot);
-    var now = !L.playing ? '' : L.kind === 'q' ? T('Su’aasha', 'The question') : L.kind === 'a' ? T('Jawaabta', 'The answer') : T('Sharaxa Soomaaliga', 'Somali explanation');
+    var now = !L.playing ? '' : L.kind === 'q' ? T('Su’aasha', 'The question') : L.kind === 'a' ? T('Jawaabta', 'The answer') : L.kind === 'pr' ? T('Ku dhawaaq', 'Pronunciation') : T('Sharaxa Soomaaliga', 'Somali explanation');
     var sw = function (id, on, so, en) { return '<label class="simple-toggle p1-lis-sw"><span>' + T(so, en) + '</span><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '></label>'; };
     app.innerHTML = '<div class="cz p1-cz p1-lis"><div class="p1-cz-top"><button type="button" class="p1-back" id="czBack">' + ic('back') + '<span>' + T('Jinsiyadda', 'Citizenship') + '</span></button><span class="p1-count" id="lisCount">' + T('Su’aasha ', 'Question ') + n + ' / ' + tot + '</span></div>'
       + '<h1 class="p1-cz-title">' + T('Dhegeyso', 'Listen') + '</h1><p class="p1-lis-intro">' + T('Dhammaan su’aalaha ayaa si toos ah loo akhrinayaa, midba midka kale: su’aasha, jawaabta, kadibna sharaxa Soomaaliga.', 'Every question plays by itself, one after another: the question, the answer, then the Somali explanation.') + '</p>'
       + '<section class="p1-lis-card' + (L.playing ? ' is-playing' : '') + '" aria-live="polite"><p class="p1-eyebrow">' + esc(secName(q.section)) + (now ? ' · ' + now : '') + '</p>'
-      + '<h2 class="p1-lis-q" lang="en">' + esc(q.q) + '</h2>'
-      + (L.playing && L.kind !== 'q' ? '<p class="p1-lis-now"' + (L.kind === 'so' ? ' lang="so"' : ' lang="en"') + '>' + esc(L.text) + '</p>' : '')
+      + '<h2 class="p1-lis-q" lang="en">' + pronHTML(q.q, q.pron) + '</h2>'
+      + (L.playing && L.kind !== 'q' ? '<p class="p1-lis-now"' + (L.kind === 'so' || L.kind === 'pr' ? ' lang="so"' : ' lang="en"') + '>' + esc(L.text) + '</p>' : '')
       + '<div class="p1-lis-ctrl"><button type="button" class="p1-lis-skip" id="lisPrev" aria-label="' + T('Su’aashii hore', 'Previous question') + '"' + (L.i <= 0 ? ' disabled' : '') + '>' + skipIc('prev') + '</button>'
       + '<button type="button" class="p1-lis-play" id="lisPlay" aria-pressed="' + L.playing + '" aria-label="' + (L.playing ? T('Jooji', 'Pause') : T('Dhegeyso', 'Listen')) + '">' + ic(L.playing ? 'pause' : 'play') + '</button>'
       + '<button type="button" class="p1-lis-skip" id="lisNext" aria-label="' + T('Su’aasha xigta', 'Next question') + '"' + (L.i >= tot - 1 ? ' disabled' : '') + '>' + skipIc('next') + '</button></div>'
@@ -571,7 +657,8 @@
       + (L.err ? '<p class="p1-lis-msg" role="alert">' + T('Codka lama shidi karin. Mar kale taabo Dhegeyso.', 'The audio could not play. Tap Listen again.') + '</p>' : '')
       + (L.done ? '<p class="p1-lis-msg">' + T('Waad dhegeysatay dhammaan su’aalaha. Mar kale taabo si aad bilowga uga bilowdo.', 'You listened to every question. Tap again to start from the beginning.') + '</p>' : '')
       + '<div class="p1-lis-set">' + sw('lisExplain', o.explain, 'Sharaxa Soomaaliga', 'Somali explanation') + sw('lisTwice', o.twice, 'Su’aasha laba jeer', 'Question twice') + '</div>'
-      + '<p class="p1-lis-note">' + T('Shaashadda waad demin kartaa; codku wuu socdaa inta taleefanku u oggol yahay.', 'You can turn the screen off; the audio keeps going as far as your phone allows.') + '</p></div>';
+      + '<p class="p1-lis-note">' + T('Shaashadda waad demin kartaa; codku wuu socdaa inta taleefanku u oggol yahay.', 'You can turn the screen off; the audio keeps going as far as your phone allows.') + '</p>'
+      + '<p class="p1-lis-note">' + T('Jawaabaha aad ka dooratay kaararka ayaa la akhrinayaa; haddii aadan wax dooran, dhammaan jawaabaha ayaa la akhrinayaa. Erayada adag waxaa ku xiga ku dhawaaqooda.', 'The answers you picked on the cards are the ones read aloud; if you picked none, every answer is read. Hard words are followed by their pronunciation.') + '</p></div>';
     wireBack(function () { stopLoop(); C.route = 'hub'; paint(); });
     document.getElementById('lisPlay').onclick = function () { lisToggle(!L.playing); };
     document.getElementById('lisPrev').onclick = function () { lisJump(-1); };
@@ -588,6 +675,7 @@
   }
   function family() { if (!C.run || !C.run.family) startMock(null, true); mock(); }
   function paint() {
+    czUpgStyle();
     document.body.classList.add('view-cit'); if (C.route !== 'audio') stopLoop();
     ({ hub: hub, cards: cards, topics: topics, mock: mock, read: function () { rw('read'); }, write: function () { rw('write'); }, n400: n400, interview: interview, report: report, mine: mine, ear: ear, audio: audio, wall: wall, family: family, session: session }[C.route] || hub)();
     app.querySelectorAll('[data-mine]').forEach(function (b) { b.onclick = function () { go('mine'); }; });
