@@ -318,7 +318,7 @@
     h += '<article class="p1-q" data-n="' + q.n + '"><p class="p1-eyebrow p1-cat">' + esc(secName(q.section)) + '</p><h1 class="p1-qtext" lang="en">' + pronHTML(q.q, q.pron) + '</h1>' + listenBar(q.q, true) + '<p class="p1-hint">' + T('Marka hore cod dheer isku day.', 'Try saying it aloud first.') + '</p>'
       + (s.show ? answerCard(q) + '<div class="p1-rate"><button type="button" class="p1-outline" id="czAgain">' + T('Weli waan baranayaa', 'Still learning') + '</button><button type="button" class="p1-primary" id="czKnow">' + T('Waan aqaan', 'I know it') + ic('check') + '</button></div>'
         : '<button type="button" class="p1-reveal" id="czShow"><span class="p1-reveal-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span>' + T('Muuji jawaabta', 'Show the answer') + '</span></button>')
-      + '</article><div class="p1-next"><button type="button" class="simple-text-button" id="czNext">' + T('Xiga', 'Next') + ic('arrow') + '</button></div></div>';
+      + '</article><div class="cz-next-row"><button type="button" class="simple-text-button" id="czNext">' + T('Xiga', 'Next') + ic('arrow') + '</button></div></div>';
     app.innerHTML = h; wireClips(app); wirePicks(app); wireBack();
     var advance = function () { s.i++; s.show = false; paint(); window.scrollTo({ top: 0, behavior: 'instant' }); };
     var sh = document.getElementById('czShow'); if (sh) sh.onclick = function () { s.show = true; st.seen[q.n] = 1; save(); paint(); var a = document.querySelector('.p1-answer'); if (a) a.scrollIntoView({ block: 'nearest' }); };

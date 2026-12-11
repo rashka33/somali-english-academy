@@ -170,7 +170,7 @@
           ['p1Forms', 'form', t('Foomamka', 'Forms'), t('Nolosha dhabta ah', 'Real life')],
           ['p1Ged', 'ged', 'GED', t('Xisaab iyo diyaargarow', 'Math and test prep')]
         ].map(function (x) { return '<button type="button" class="p1-tile" id="' + x[0] + '">' + art(x[1], 'p1-tile-art') + '<span class="p1-tile-t"><b>' + x[2] + '</b><small>' + x[3] + '</small></span>' + icon('chevron') + '</button>'; }).join('') + '</div>'
-      + '<nav class="p1-strip" aria-label="' + t('Xiriirro degdeg ah', 'Quick links') + '"><button type="button" id="p1Watch">' + icon('video') + t('Muuqaallo', 'Videos') + '</button><button type="button" id="p1Dict">' + icon('az') + t('Qaamuus', 'Dictionary') + '</button><button type="button" id="p1Tutor">' + icon('sparkle') + t('Macallinka AI', 'AI tutor') + '</button></nav></div>';
+      + '<nav class="p1-strip" aria-label="' + t('Xiriirro degdeg ah', 'Quick links') + '"><button type="button" id="p1Watch">' + icon('video') + t('Muuqaallo', 'Videos') + '</button><button type="button" id="p1Dict">' + icon('az') + t('Qaamuus', 'Dictionary') + '</button></nav></div>';
     var on = function (id, fn) { document.getElementById(id).onclick = fn; };
     on('p1Next', function () { openLesson(lesson.n); });
     on('p1Today', function () { openCit('session'); });
@@ -182,7 +182,6 @@
     on('p1Ged', function () { acadTab = 'ged'; gedView = 'home'; gedSubj = null; go('acad'); });
     on('p1Watch', function () { go('watch'); });
     on('p1Dict', function () { go('dict'); });
-    on('p1Tutor', function () { if (window.__seaTutor) window.__seaTutor(); });
   };
   function renderLessons() {
     var lesson = nextLesson(), mine = Math.floor((lesson.n - 1) / 10), first = (unit === null ? mine : unit) * 10, here = first / 10 === mine;
@@ -393,10 +392,10 @@
     if (ROOT && profileId !== ROOT.activeId) { profileId = ROOT.activeId; profilePage = ''; unit = null; }
     if (view === 'path') view = 'simpleLessons';
     var allowed = S && S.profile && (S.profile.onboarded || guestSection) && !pickerPending && !pinGate;
-    if (allowed && ['home', 'dict', 'profile', 'simpleLessons', 'cit', 'ai', 'play', 'about', 'tutor', 'map', 'acad', 'more'].includes(view)) {
+    if (allowed && ['home', 'dict', 'profile', 'simpleLessons', 'cit', 'ai', 'play', 'about', 'map', 'acad', 'more'].includes(view)) {
       applyPrefs(); document.body.classList.remove('inLesson', 'view-home', 'view-profile', 'view-practice');
       var lessonNav = document.getElementById('lesNav'); if (lessonNav) lessonNav.remove(); if (typeof hCloseSheet === 'function') hCloseSheet(); app.classList.remove('wide');
-      if (view === 'home') renderHome(); else if (view === 'cit' && typeof renderCitizenship === 'function') renderCitizenship(); else if (view === 'ai' && typeof renderBaroAI === 'function') renderBaroAI(); else if (view === 'play' && typeof renderPlay === 'function') renderPlay(); else if (view === 'about' && typeof renderAbout === 'function') renderAbout(); else if (view === 'tutor' && typeof renderTutor === 'function') renderTutor(); else if (view === 'map' && typeof renderMap === 'function') renderMap(); else if (view === 'dict') renderDict(); else if (view === 'simpleLessons') renderLessons(); else if (view === 'acad') renderAcad(); else if (view === 'more' && window.renderMore) window.renderMore(); else renderProfile();
+      if (view === 'home') renderHome(); else if (view === 'cit' && typeof renderCitizenship === 'function') renderCitizenship(); else if (view === 'ai' && typeof renderBaroAI === 'function') renderBaroAI(); else if (view === 'play' && typeof renderPlay === 'function') renderPlay(); else if (view === 'about' && typeof renderAbout === 'function') renderAbout(); else if (view === 'map' && typeof renderMap === 'function') renderMap(); else if (view === 'dict') renderDict(); else if (view === 'simpleLessons') renderLessons(); else if (view === 'acad') renderAcad(); else if (view === 'more' && window.renderMore) window.renderMore(); else renderProfile();
     } else { legacyRender(); if (allowed && ['watch', 'review', 'practice', 'acad'].includes(view)) legacyBack(); }
     if (S) shell();
     if (render._lv !== view) { render._lv = view; window.scrollTo(0, 0); }
@@ -410,55 +409,8 @@
   }, true);
   if (S && S.profile) render();
 })();
-window.ACADEMY_TUTOR_URL = 'https://somali-academy-tutor.rashkaa33.workers.dev';
-(function () {
-  var original = renderLesson;
-  renderLesson = function () {
-    original();
-    if (document.getElementById('academyTutor')) return;
-    var en = S.profile.ui === 'en';
-    var back = document.getElementById('backPath');
-    if (back && !document.getElementById('lesTutor') && !guestMode) {
-      var ask = document.createElement('button'); ask.type = 'button'; ask.id = 'lesTutor'; ask.className = 'btn ghost les-tutor';
-      ask.textContent = en ? 'Ask your tutor' : 'Weydii macallinka';
-      ask.onclick = function () { var p = document.getElementById('academyTutor'); if (!p) return; p.open = true; p.scrollIntoView({ behavior: 'smooth', block: 'center' }); var ta = p.querySelector('textarea'); if (ta) ta.focus({ preventScroll: true }); };
-      var row = document.createElement('div'); row.className = 'les-top'; back.parentNode.insertBefore(row, back); row.appendChild(back); row.appendChild(ask);
-    }
-    var panel = document.createElement('details'); panel.id = 'academyTutor'; panel.className = 'simple-details';
-    var summary = document.createElement('summary'); summary.textContent = en ? 'Help me understand' : 'Iga caawi fahamka'; panel.appendChild(summary);
-    tutorForm(panel, en, function () { return cur; }); app.appendChild(panel);
-  };
-  // the tutor's notice, question box and answer, sent with a lesson for context; used in a lesson and on its own page
-  function tutorForm(panel, en, lessonFor) {
-    var note = document.createElement('p'); note.textContent = en ? 'AI help can make mistakes. Your question and lesson context are sent to Google. Do not include personal details.' : 'Caawinta AI way qaldami kartaa. Su’aasha iyo casharka waxaa loo diraa Google. Ha gelin xog gaar ah.'; panel.appendChild(note);
-    var form = document.createElement('form');
-    var input = document.createElement('textarea'); input.maxLength = 500; input.required = true; input.setAttribute('aria-label', en ? 'Your learning question' : 'Su’aashaada'); input.placeholder = en ? 'What would you like explained?' : 'Maxaad rabtaa in laguu sharaxo?'; form.appendChild(input);
-    var button = document.createElement('button'); button.type = 'submit'; button.textContent = en ? 'Ask tutor' : 'Weydii macallinka'; form.appendChild(button);
-    var output = document.createElement('p'); output.setAttribute('role', 'status'); output.style.whiteSpace = 'pre-wrap';
-    form.onsubmit = async function (event) {
-      event.preventDefault();
-      if (!window.ACADEMY_TUTOR_URL) { output.textContent = en ? 'The tutor is awaiting secure setup.' : 'Macallinku wuxuu sugayaa habaynta amniga.'; return; }
-      button.disabled = true; output.textContent = en ? 'Thinking…' : 'Waan ka fikirayaa…';
-      try {
-        var response = await fetch(window.ACADEMY_TUTOR_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: input.value, lesson: JSON.stringify(lessonFor()).slice(0, 2500), language: en ? 'en' : 'so' }), signal: AbortSignal.timeout(25000) });
-        var data = await response.json(); if (!response.ok) throw new Error(); output.textContent = data.answer;
-      } catch { output.textContent = en ? 'Tutor unavailable. Please try again later.' : 'Macallinka lama heli karo. Mar kale isku day.'; }
-      finally { button.disabled = false; }
-    };
-    panel.appendChild(form); panel.appendChild(output);
-  }
-  // Item 7c: "Macallinka AI" opens the tutor itself (its own page), not a lesson's help panel.
-  // Answers are grounded in the learner's next lesson, as they were when the link opened that lesson.
-  function nextLessonForTutor() { var n = 1; while (n < LESSONS.length && S.completed['L' + n]) n++; return LESSONS[n - 1]; }
-  window.renderTutor = function () {
-    var en = S.profile.ui === 'en';
-    app.innerHTML = '<button type="button" class="simple-back" id="tutorBack"><svg class="simple-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>' + (en ? 'Home' : 'Hoyga') + '</button><h1>' + (en ? 'AI tutor' : 'Macallinka AI') + '</h1>';
-    var page = document.createElement('section'); page.id = 'academyTutor'; page.className = 'tutor-page';
-    tutorForm(page, en, nextLessonForTutor); app.appendChild(page);
-    document.getElementById('tutorBack').onclick = function () { setNav('home'); render(); };
-  };
-  window.__seaTutor = function () { setNav('tutor'); render(); var ta = document.querySelector('#academyTutor textarea'); if (ta) ta.focus({ preventScroll: true }); };
-})();
+// AI teacher stopped for v1 (owner decision Dec 11, 2026): no tutor URL, no lesson panel, no tutor page, no entry points.
+// The old code is in git history (before this commit). Bring it back only with a privacy-policy update first.
 (function () {
   var home = renderHome, profile = renderProfile;
   function en() { return S.profile.ui === 'en'; }
@@ -467,7 +419,6 @@ window.ACADEMY_TUTOR_URL = 'https://somali-academy-tutor.rashkaa33.workers.dev';
     box.innerHTML = '<summary>' + (en() ? 'Daily practice & learning tools' : 'Tababar maalinle ah') + '</summary>';
     function action(label, fn) { var b = document.createElement('button'); b.className = 'simple-text-button'; b.textContent = label; b.onclick = fn; box.appendChild(b); }
     action(en() ? 'Find my level · Placement test' : 'Ogow heerkayga · Imtixaan', function () { plBegin('profile'); });
-    action(en() ? 'Ask the AI tutor' : 'Weydii macallinka AI', function () { window.__seaTutor(); });
     action(en() ? 'Review words due today' : 'Ku celceli erayada maanta', function () { setNav('review'); render(); });
     var day = Math.floor(Date.now() / 86400000), words = LESSONS.flatMap(function (lesson) { return lesson.vocab; }).filter(function (entry) { return /^[A-Za-z]+(?:[-’'][A-Za-z]+)*$/.test(entry.en) && entry.so; });
     var word = words[day % words.length];
@@ -1969,7 +1920,7 @@ window.ACADEMY_TUTOR_URL = 'https://somali-academy-tutor.rashkaa33.workers.dev';
     study();
   }
   var home=renderHome,profile=renderProfile;
-  function add(){var rows=app.querySelector('.simple-home-content')||app.querySelector('.simple-profile-rows');if(!rows)return;var tutor=document.createElement('button');tutor.id='homeAiTutor';tutor.className='simple-row';tutor.textContent=lng('Macallinka AI','AI Tutor · Ask a question');tutor.onclick=window.__seaTutor;rows.insertBefore(tutor,rows.querySelector('.simple-next')||rows.firstChild);var b=document.createElement('button');b.className='simple-row';b.id='communicationLessons';b.textContent=lng('100 cashar wada hadal ah','Real-life English · 100 conversation lessons');b.onclick=window.__seaComm;rows.appendChild(b)}
+  function add(){var rows=app.querySelector('.simple-home-content')||app.querySelector('.simple-profile-rows');if(!rows)return;var b=document.createElement('button');b.className='simple-row';b.id='communicationLessons';b.textContent=lng('100 cashar wada hadal ah','Real-life English · 100 conversation lessons');b.onclick=window.__seaComm;rows.appendChild(b)}
   // Phase 1: Home no longer carries these rows, so the shared entry points exist from load, not from the first row render.
   window.__seaComm=showList;
   renderHome=function(){home();add()};renderProfile=function(){profile();add()};
@@ -2290,15 +2241,13 @@ window.ACADEMY_TUTOR_URL = 'https://somali-academy-tutor.rashkaa33.workers.dev';
   function layout(box) {
     var hero = box.querySelector('.simple-next'); if (!hero || box.querySelector('.home-doors')) return;
     var doors = document.createElement('section'); doors.className = 'home-doors';
-    doors.innerHTML = '<div class="home-door-list">' + door('homeReview', 'repeat', T('Ku celceli erayada', 'Review your words'), T('Erayada aad baratay mar kale ku celceli', 'Go over the words you have learned'))
-      + door('homeTutor', 'chat', T('Weydii macallinka', 'Ask your tutor'), T('Caawinta AI way qaldami kartaa.', 'AI help can make mistakes.')) + '</div>';
+    doors.innerHTML = '<div class="home-door-list">' + door('homeReview', 'repeat', T('Ku celceli erayada', 'Review your words'), T('Erayada aad baratay mar kale ku celceli', 'Go over the words you have learned')) + '</div>';
     var journey = box.querySelector('.journey'), foot = document.getElementById('simpleFoot');
     var more = document.createElement('p'); more.className = 'home-more-link';
     more.innerHTML = '<button type="button" class="simple-text-button" id="homeMoreLink">' + T('Wax kale: jinsiyadda, foomamka, GED, muuqaallo', 'More: citizenship, forms, GED, videos') + ic('chevron') + '</button>';
     Array.prototype.slice.call(box.children).forEach(function (el) { if (el !== hero && !/^H1$/.test(el.tagName) && !el.classList.contains('simple-intro') && el !== journey && el !== foot) el.remove(); });
     [doors, journey, more, foot].forEach(function (el) { if (el) box.appendChild(el); });
     document.getElementById('homeReview').onclick = function () { goTo('review'); };
-    document.getElementById('homeTutor').onclick = function () { if (window.__seaTutor) window.__seaTutor(); };
     document.getElementById('homeMoreLink').onclick = function () { goTo('more', 'nav'); };
   }
   var home = renderHome;
@@ -2440,7 +2389,6 @@ window.ACADEMY_TUTOR_URL = 'https://somali-academy-tutor.rashkaa33.workers.dev';
         row('morePractice', 'mic', T('Tababar hadal iyo qoraal', 'Speaking and writing practice'), T('Doorka-ciyaar iyo tababarro gaagaaban', 'Role-plays and short drills'), status('practice')),
         row('moreDict', 'book', T('Qaamuus', 'Dictionary'), T('Ingiriisi iyo Soomaali, erayo cod leh', 'English and Somali, with audio'), '')])
       + group(T('Caawimaad', 'Help'), [
-        row('moreTutor', 'sparkle', T('Macallinka AI', 'AI Tutor'), T('Caawinta AI way qaldami kartaa.', 'AI help can make mistakes.'), ''),
         row('morePlacement', 'target', T('Imtixaanka meelaynta', 'Placement test'), T('Ogaaw heerkaaga: imtixaan gaaban', 'Find your level with a short test'), ''),
         row('moreAbout', 'info', T('Ku saabsan', 'About'), T('Yaa sameeyay iyo sababta', 'Who made it and why'), '')]) + '</div>';
     var on = function (id, fn) { var b = document.getElementById(id); if (b) b.onclick = fn; };
@@ -2452,7 +2400,6 @@ window.ACADEMY_TUTOR_URL = 'https://somali-academy-tutor.rashkaa33.workers.dev';
     on('moreGed', function () { acadTab = 'ged'; gedView = 'home'; gedSubj = null; go('acad'); });
     on('morePractice', function () { go('practice'); });
     on('moreDict', function () { go('dict'); });
-    on('moreTutor', function () { if (window.__seaTutor) window.__seaTutor(); });
     on('morePlacement', function () { plBegin('profile'); });
     on('moreAbout', function () { location.href = 'about.html'; });
   };

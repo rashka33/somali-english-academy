@@ -724,7 +724,7 @@ h1 .ui-ic,h2 .ui-ic{width:24px;height:24px;vertical-align:-3px;color:var(--ink-2
 .cz-two .btn{min-height:56px;width:100%;line-height:var(--lh-snug)}
 .cz-ask{font-weight:600;margin:var(--s-4) 0 0}
 .cz-pager{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);margin-top:var(--s-4);font-size:var(--t-sm);color:var(--ink-2);font-variant-numeric:tabular-nums}
-.cz-pager button:disabled{opacity:.35}
+.cz-pager button:disabled{opacity:1;color:#6f6a62;cursor:default}
 .cz-brief{background:var(--soft);border-radius:var(--r-lg);padding:var(--s-5);margin:0 0 var(--s-4)}
 .cz-brief h2{font-size:var(--t-lg);margin:0 0 var(--s-2)}
 .cz-say{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);font-weight:600;font-size:var(--t-lg);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s-2) var(--s-2) var(--s-2) var(--s-4);margin:var(--s-2) 0 0}
@@ -1682,8 +1682,8 @@ header.about-top{display:flex;flex-wrap:nowrap}.about-brand{min-width:0;font-siz
 .p1-note .cz-check{margin:0}
 .p1-rate{display:grid;grid-template-columns:1fr;gap:10px}
 @media (min-width:600px){.p1-rate{grid-template-columns:1fr 1fr}}
-.p1-next{display:flex;justify-content:flex-end}
-.p1-next .simple-text-button{min-height:48px;font-weight:700;color:var(--p1-teal)}
+.cz-next-row{display:flex;justify-content:flex-end}
+.cz-next-row .simple-text-button{min-height:48px;font-weight:700;color:var(--p1-teal)}
 .p1-done{display:flex;flex-direction:column;align-items:center;gap:8px;padding:32px 20px;border-radius:var(--p1-r);background:var(--surface);border:1px solid var(--line);text-align:center}
 .p1-done>.ui-ic{width:48px;height:48px;color:var(--p1-teal)}
 .p1-done h1{margin:4px 0 0;font-size:1.5rem!important}
