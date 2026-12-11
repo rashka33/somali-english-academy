@@ -8,7 +8,7 @@ var SND_EN="No sound? Check that your phone is not on silent mode, and turn the 
 function sndDismiss(){if(S&&S.profile){S.profile.sndNote=true;save()}var b=document.getElementById("sndNoteBar");if(b)b.remove();var n=document.getElementById("sndNote");if(n)n.remove()}
 var sndShownFor=null;
 var _spkM=speak;
-speak=function(text,slow,btn){_spkM(text,slow,btn);hSafe(function(){
+speak=function(text,slow,btn,lang){_spkM(text,slow,btn,lang);hSafe(function(){
  if(guestMode||view!=="lesson"||!S||!S.profile||!S.profile.onboarded||S.profile.sndNote)return;
  var pid=ROOT?ROOT.activeId:"p1";if(sndShownFor===pid)return;sndShownFor=pid;
  var bar=document.createElement("div");bar.id="sndNoteBar";bar.setAttribute("role","status");

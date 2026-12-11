@@ -78,7 +78,7 @@ function noClip(btn,text){try{window.__audioRegistry.lastRoute="none";window.__a
 // One sound at a time: stop whatever plays or is about to start; the epoch lets delayed callers notice a screen change.
 function stopAllAudio(){try{if(window.__dictionaryAudio)window.__dictionaryAudio.pause()}catch(e){}_audioEpoch++;++_spkSeq;_recOpts=null;try{stopRecorded()}catch(e){}try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}if(_spkBtn){_spkBtn.classList.remove("speaking");_spkBtn=null}hideAudioNotice()}
 function audioEpoch(){return _audioEpoch}
-var _audioReg={loaded:false,failed:false,loading:null,bundles:[],map:{},normMap:{},clips:0};
+var _audioReg={loaded:false,failed:false,loading:null,bundles:[],map:{},normMap:{},mapEn:{},normMapEn:{},clips:0};
 var _audioCtx=null,_audioBuffers={},_audioBufferPromises={},_audioCurrent=null;
 var _mediaEl=null,_mediaState=null,_mediaSrc=null;
 window.__audioRegistry={loaded:false,clips:0,lastPlayed:null,lastFallback:null,lastRoute:null,lastError:null,mediaElementId:"seaAudioEl"};
@@ -94,13 +94,21 @@ function loadAudioRegistry(){
   _audioReg.bundles=(data.bundles&&data.bundles.length)?Array.prototype.slice.call(data.bundles):[];
   _audioReg.map={};_audioReg.normMap={};var n=0;
   Object.keys(data.clips).forEach(function(k){var v=data.clips[k];if(v&&typeof v.length==="number"&&v.length>=3){_audioReg.map[k]=v;var nk=audioNormKey(k);if(!Object.prototype.hasOwnProperty.call(_audioReg.normMap,nk))_audioReg.normMap[nk]=v;n++}});
+  // clips_en (Fix 1): English-voice overrides for texts whose main entry is the Somali voice; optional.
+  _audioReg.mapEn={};_audioReg.normMapEn={};
+  if(data.clips_en&&typeof data.clips_en==="object")Object.keys(data.clips_en).forEach(function(k){var v=data.clips_en[k];if(v&&typeof v.length==="number"&&v.length>=3){_audioReg.mapEn[k]=v;var nk=audioNormKey(k);if(!Object.prototype.hasOwnProperty.call(_audioReg.normMapEn,nk))_audioReg.normMapEn[nk]=v}});
   _audioReg.clips=n;_audioReg.loaded=true;_audioReg.failed=false;audioDiag();return true;
  }).catch(function(){_audioReg.loaded=false;_audioReg.failed=true;_audioReg.loading=null;audioDiag();return false});
  }catch(e){_audioReg.failed=true;audioDiag();return Promise.resolve(false)}
  return _audioReg.loading;
 }
-function lookupAudioClip(text){
+function lookupAudioClip(text,lang){
  if(!_audioReg.loaded)return null;
+ if(lang==="en"){
+  if(Object.prototype.hasOwnProperty.call(_audioReg.mapEn,text))return _audioReg.mapEn[text];
+  var nke=audioNormKey(text);
+  if(Object.prototype.hasOwnProperty.call(_audioReg.normMapEn,nke))return _audioReg.normMapEn[nke];
+ }
  if(Object.prototype.hasOwnProperty.call(_audioReg.map,text))return _audioReg.map[text];
  var nk=audioNormKey(text);
  if(Object.prototype.hasOwnProperty.call(_audioReg.normMap,nk))return _audioReg.normMap[nk];
@@ -254,14 +262,14 @@ function playRecorded(text,clip,slow,btn,strict,opts){
  _spkBtn=btn||null;if(_spkBtn)_spkBtn.classList.add("speaking");
  playMediaClip(text,clip,slow,btn,seq);
 }
-function speak(text,slow,btn){
+function speak(text,slow,btn,lang){
  text=String(text==null?"":text).trim();if(!text)return;
- var clip=null;try{clip=lookupAudioClip(text)}catch(e){clip=null}
+ var clip=null;try{clip=lookupAudioClip(text,lang)}catch(e){clip=null}
  if(clip){playRecorded(text,clip,slow,btn);return}
  var seq=++_spkSeq,ep=_audioEpoch;stopRecorded();
  if(!_audioReg.loaded&&!_audioReg.failed){
   // the clip list is still loading: play once it arrives, unless something else started or the screen changed
-  try{loadAudioRegistry().then(function(){if(seq!==_spkSeq||ep!==_audioEpoch)return;var c2=null;try{c2=lookupAudioClip(text)}catch(e){}if(c2)playRecorded(text,c2,slow,btn);else noClip(btn,text)})}catch(e){noClip(btn,text)}
+  try{loadAudioRegistry().then(function(){if(seq!==_spkSeq||ep!==_audioEpoch)return;var c2=null;try{c2=lookupAudioClip(text,lang)}catch(e){}if(c2)playRecorded(text,c2,slow,btn);else noClip(btn,text)})}catch(e){noClip(btn,text)}
   return;
  }
  noClip(btn,text);

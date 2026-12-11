@@ -77,7 +77,7 @@ function watchSheetHTML(){
   var saved=inDeck(hit.en);
   h+='<div class="wsheet-row"><div class="u-minw-0"><div class="wsheet-en" lang="en">'+esc(hit.en)+(norm(hit.en)!==norm(w)?' <span class="small muted">('+esc(w)+')</span>':"")+'</div><div class="wsheet-so" lang="so">'+esc(hit.so)+'</div>'
    +(hit.exEn?'<p class="u-mt-2 u-mb-0 small" lang="en">'+esc(hit.exEn)+(hit.exSo?'<br><span class="muted" lang="so">'+esc(hit.exSo)+"</span>":"")+"</p>":"")+'</div>'
-   +'<div class="u-row u-a-start u-fixed">'+speakBtn(hit.en)+'<button type="button" class="iconbtn" id="wsheetClose" aria-label="Xir / Close">'+uiIcon("close")+'</button></div></div>'
+   +'<div class="u-row u-a-start u-fixed">'+speakBtnEn(hit.en)+'<button type="button" class="iconbtn" id="wsheetClose" aria-label="Xir / Close">'+uiIcon("close")+'</button></div></div>'
    +'<div class="u-row u-wrap u-mt-3"><button type="button" class="btn" id="wsheetSave"'+(saved?" disabled":"")+'>'+(saved?uiIcon("check")+lng("Kaararkaaga ayuu ku jiraa","In your review deck"):uiIcon("plus")+lng("Kaydi dib-u-eegis","Save to review"))+'</button></div>';
  }else{
   h+='<div class="wsheet-row"><div><div class="wsheet-en" lang="en">'+esc(w)+'</div><p class="u-mt-1 u-mb-0 muted" lang="so">'+lng('Eraygan wali qaamuuska kuma jiro.','This word is not in the dictionary yet.')+'</p></div><div class="u-row u-fixed">'+speakBtn(w)+'<button type="button" class="iconbtn" id="wsheetClose" aria-label="Xir / Close">'+uiIcon("close")+'</button></div></div>';

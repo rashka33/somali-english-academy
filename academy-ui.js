@@ -54,6 +54,8 @@
     return '<button type="button" class="simple-icon-button dict-save' + (selected ? ' selected' : '') + '" data-save-word="' + esc(word) + '" aria-pressed="' + selected + '" aria-label="' + esc(t(selected ? 'Ka saar kaydka' : 'Kaydi erayga', selected ? 'Unsave word' : 'Save word')) + '">' + icon('bookmark') + '</button>';
   }
   function listenButton(word) { return '<button type="button" class="simple-icon-button" data-speak="' + esc(word) + '" aria-label="' + t('Dhegeyso', 'Listen') + '">' + icon('speaker') + '</button>'; }
+  // EN variant (Fix 1): English-word buttons check the clips_en override first
+  function listenButtonEn(word) { return listenButton(word).replace('<button ', '<button data-speak-lang="en" '); }
   var featureLoads = {};
   function loadScript(src) {
     if (featureLoads[src]) return featureLoads[src];
@@ -224,13 +226,13 @@
   }
   // a local dictionary word in the same entry layout as a live definition
   function localEntryHTML(e) {
-    return '<article class="live-entry local-entry">' + picOr(e.en, '', 'vp-lg') + '<div class="dictionary-entry-head"><div><h2 lang="en">' + esc(e.en) + '</h2>' + (e.lesson ? '<p class="phonetic">' + t('Casharka ', 'Lesson ') + e.lesson + '</p>' : '') + '</div><div class="dictionary-actions">' + saveButton(e.en) + listenButton(e.en) + '</div></div>'
+    return '<article class="live-entry local-entry">' + picOr(e.en, '', 'vp-lg') + '<div class="dictionary-entry-head"><div><h2 lang="en">' + esc(e.en) + '</h2>' + (e.lesson ? '<p class="phonetic">' + t('Casharka ', 'Lesson ') + e.lesson + '</p>' : '') + '</div><div class="dictionary-actions">' + saveButton(e.en) + listenButtonEn(e.en) + '</div></div>'
       + '<p class="dictionary-translation" lang="so">' + esc(e.so) + '</p>'
       + (e.exEn ? '<blockquote lang="en">' + esc(e.exEn) + (e.exSo ? '<br><span class="muted" lang="so">' + esc(e.exSo) + '</span>' : '') + '</blockquote>' : '') + '</article>';
   }
   function courseHTML(entries) {
     return '<div class="dictionary-course-list">' + entries.slice(0, 8).map(function (e) {
-      return '<div class="dictionary-course-row">' + picOr(e.en, '', 'vp-sm') + '<button type="button" class="dictionary-course-word" data-define="' + esc(e.en) + '"><strong lang="en">' + esc(e.en) + '</strong><span lang="so">' + esc(e.so) + '</span></button>' + listenButton(e.en) + saveButton(e.en) + '</div>';
+      return '<div class="dictionary-course-row">' + picOr(e.en, '', 'vp-sm') + '<button type="button" class="dictionary-course-word" data-define="' + esc(e.en) + '"><strong lang="en">' + esc(e.en) + '</strong><span lang="so">' + esc(e.so) + '</span></button>' + listenButtonEn(e.en) + saveButton(e.en) + '</div>';
     }).join('') + '</div>';
   }
   function discoverHTML() {
@@ -238,7 +240,7 @@
     var lesson = nextLesson(), words = (lesson && lesson.vocab || []).filter(function (v) { return v && v.en; }).slice(0, 8);
     var html = '';
     if (words.length) html += '<section class="dict-discover" aria-labelledby="dictLessonWords"><div class="dict-discover-head"><h2 id="dictLessonWords">' + t('Erayada casharrada', 'Course matches') + '</h2><span>' + esc(title(lesson)) + '</span></div><div class="dict-tiles">'
-      + words.map(function (v) { return '<div class="dict-tile">' + picOr(v.en, '', 'vp-sm') + '<button type="button" class="dict-tile-word" data-define="' + esc(v.en) + '"><strong lang="en">' + esc(v.en) + '</strong><span lang="so">' + esc(v.so || '') + '</span></button>' + listenButton(v.en) + '</div>'; }).join('') + '</div></section>';
+      + words.map(function (v) { return '<div class="dict-tile">' + picOr(v.en, '', 'vp-sm') + '<button type="button" class="dict-tile-word" data-define="' + esc(v.en) + '"><strong lang="en">' + esc(v.en) + '</strong><span lang="so">' + esc(v.so || '') + '</span></button>' + listenButtonEn(v.en) + '</div>'; }).join('') + '</div></section>';
     var mine = saved().slice(-6).reverse();
     if (mine.length) html += '<section class="dict-discover" aria-labelledby="dictSavedWords"><div class="dict-discover-head"><h2 id="dictSavedWords">' + t('Erayada kaydsan', 'Saved words') + '</h2></div>' + courseHTML(mine) + '</section>';
     return html;
@@ -268,7 +270,7 @@
   }
   function wireWords(root) {
     root.querySelectorAll('[data-define]').forEach(function (b) { b.onclick = function () { query = b.dataset.define; live = null; go('dict'); searchLive(); }; });
-    root.querySelectorAll('[data-speak]').forEach(function (b) { b.onclick = function () { speak(b.dataset.speak, false, b); }; });
+    root.querySelectorAll('[data-speak]').forEach(function (b) { b.onclick = function () { speak(b.dataset.speak, false, b, b.dataset.speakLang); }; });
     root.querySelectorAll('[data-save-word]').forEach(function (b) { b.onclick = function () {
       var word = b.dataset.saveWord;
       if (isSaved(word)) S.dictionarySaved = saved().filter(function (e) { return norm(e.en) !== norm(word); });
@@ -1891,7 +1893,7 @@
     function button(id,label,fn){var b=document.createElement('button');b.id=id;b.className='simple-primary';b.textContent=label;b.onclick=fn;app.appendChild(b)}
     function study(){
       frame('Wadahadal / Conversation');
-      app.insertAdjacentHTML('beforeend','<p lang="so">Akhri oo dhegeyso wada hadalka. Faham macnaha Soomaaliga, dabadeed ku celi Ingiriisiga. Markaad diyaar tahay, bilow imtixaanka.</p><p>'+esc(l[1])+'</p><div id="commDialogue">'+conversations[i].map(function(line,lineIndex){return '<p lang="en">'+esc(line)+'</p><p lang="so" class="conversation-translation">'+esc(conversationsSo[i][lineIndex])+'</p><div class="conversation-audio"><button type="button" class="simple-text-button" data-speak="'+esc(line.slice(3))+'" aria-label="Listen to line '+(conversations[i].indexOf(line)+1)+'">'+uiIcon("wave")+' Listen</button><button type="button" class="simple-text-button" data-speak="'+esc(line.slice(3))+'" data-slow="1" aria-label="Listen slowly to line '+(conversations[i].indexOf(line)+1)+'">Slow listen</button></div>'}).join('')+'</div>');
+      app.insertAdjacentHTML('beforeend','<p lang="so">Akhri oo dhegeyso wada hadalka. Faham macnaha Soomaaliga, dabadeed ku celi Ingiriisiga. Markaad diyaar tahay, bilow imtixaanka.</p><p>'+esc(l[1])+'</p><div id="commDialogue">'+conversations[i].map(function(line,lineIndex){return '<p lang="en">'+esc(line)+'</p><p lang="so" class="conversation-translation">'+esc(conversationsSo[i][lineIndex])+'</p><div class="conversation-audio"><button type="button" class="simple-text-button" data-speak="'+esc(line)+'" aria-label="Listen to line '+(conversations[i].indexOf(line)+1)+'">'+uiIcon("wave")+' Listen</button><button type="button" class="simple-text-button" data-speak="'+esc(line)+'" data-slow="1" aria-label="Listen slowly to line '+(conversations[i].indexOf(line)+1)+'">Slow listen</button></div>'}).join('')+'</div>');
       bindSpeak(document.getElementById('commDialogue'));
       button('commListen','Dhegeyso wada hadalka / Listen to conversation',function(){speak(conversations[i].map(function(line){return line.slice(3)}).join(' '))});
       button('commListenSlow','Si tartiib ah u dhegeyso / Listen slowly',function(){speak(conversations[i].map(function(line){return line.slice(3)}).join(' '),true)});
