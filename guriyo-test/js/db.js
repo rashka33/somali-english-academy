@@ -57,6 +57,13 @@ export async function listPacks() {
   const packs = await result(db.transaction("packs").objectStore("packs").getAll());
   return packs.sort((a, b) => b.created - a.created);
 }
+// Only packs added from this faces home belong to the same child.
+export const FACE_LIMIT = 6;
+export async function facePacks(pack) {
+  const home = pack.homeId || pack.id;
+  return (await listPacks()).reverse().filter(p => (p.homeId || p.id) === home);
+}
+
 export async function getPack(id) {
   const db = await open();
   return result(db.transaction("packs").objectStore("packs").get(id));

@@ -4,7 +4,7 @@
 // A picture-only HOME button sits in the same spot on every child screen; holding it for
 // two seconds is the grown-up way out (back to the pack).
 
-import { getPack, listItems } from "../db.js";
+import { FACE_LIMIT, facePacks, getPack, listItems } from "../db.js";
 import { playStored, stopPlayback, photoUrl } from "../media.js";
 import { iconSvg } from "../icons.js";
 import { pop, chime, fanfare, setMusic, musicOn, burst, burstAt, floatNotes, starShower } from "../fun.js";
@@ -37,8 +37,8 @@ export async function render(root, { packId, teacherId, mode }) {
   function hush() { token++; stopPlayback(); }
 
   /* ---- per-teacher view of the pack ---- */
-  function voice(tid) {
-    const mine = items.filter(i => i.teacherId === tid && i.clipId);
+  function voice(tid, entries = items) {
+    const mine = entries.filter(i => i.teacherId === tid && i.clipId);
     const kit = Object.fromEntries(mine.filter(i => i.kit).map(i => [i.kit, i.clipId]));
     return {
       words: mine.filter(i => i.kind === "word").sort((a, b) => a.order - b.order),
@@ -91,8 +91,12 @@ export async function render(root, { packId, teacherId, mode }) {
     screen.classList.add("c1");
     const grid = h("div", { class: "faces" });
     let i = 0;
-    for (const t of teachers) {
-      const v = voice(t.id);
+    const slots = (await facePacks(pack)).flatMap(p =>
+      p.teachers.map(t => ({ t, owner: p.id }))).slice(0, FACE_LIMIT);
+    const byPack = new Map([[packId, items]]);
+    for (const { t, owner } of slots) {
+      if (!byPack.has(owner)) byPack.set(owner, await listItems(owner));
+      const v = voice(t.id, byPack.get(owner));
       const face = await faceEl(t, "face-kid" + (v.any ? "" : " quiet"));
       face.style.animationDelay = (i++ * 0.4) + "s";
       const btn = h("button", { class: "face-btn-kid", "aria-label": t.name, "data-teacher": t.id }, face);
@@ -100,14 +104,21 @@ export async function render(root, { packId, teacherId, mode }) {
       btn.addEventListener("click", async e => {
         pop(); burst(e.clientX, e.clientY);
         if (!v.any) { face.classList.remove("wobble"); void face.offsetWidth; face.classList.add("wobble"); return; }
-        if (going) { go(`#/play/${packId}/${t.id}`); return; }   // second tap: straight in
+        if (going) { go(`#/play/${owner}/${t.id}`); return; }   // second tap: straight in
         going = true;
         face.classList.add("speaking");
         // Hear that person immediately: their greeting, then their cards.
         await say(v.kit.greeting);
-        if (alive) go(`#/play/${packId}/${t.id}`);
+        if (alive) go(`#/play/${owner}/${t.id}`);
       });
       grid.append(btn);
+    }
+    if (slots.length < FACE_LIMIT) {
+      grid.append(h("button", {
+        class: "face face-kid add-face", "aria-label": "Add a teacher",
+        onclick: () => go("#/new/" + packId),
+        html: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 26v48M26 50h48" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg>',
+      }));
     }
     const anyBed = teachers.some(t => voice(t.id).bedtime.length || voice(t.id).kit.bye_tomorrow);
     screen.append(grid,

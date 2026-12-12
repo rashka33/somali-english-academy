@@ -11,6 +11,7 @@ import * as play from "./screens/play.js";
 const LAST_KEY = "guriyo.lastRoute";
 const routes = [
   [/^#\/$/, home, () => ({})],
+  [/^#\/new\/([\w]+)$/, create, m => ({ fromPack: m[1] })],
   [/^#\/new$/, create, () => ({})],
   [/^#\/pack\/([\w]+)$/, packview, m => ({ packId: m[1] })],
   [/^#\/rec\/([\w]+)\/([\w]+)$/, recorder, m => ({ packId: m[1], teacherId: m[2] })],

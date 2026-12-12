@@ -159,6 +159,8 @@ input[type=text]:focus { outline: none; border-color: var(--teal); }
 .face-btn-kid { background: none; border: none; padding: 0; cursor: pointer; }
 .face-btn-kid.top { display: block; margin: -70px auto 4px; }
 .face-kid { width: 150px; height: 150px; border-width: 6px; animation: floaty 3.4s ease-in-out infinite; box-shadow: 0 6px 18px rgba(10,92,76,.18); }
+.faces .face-kid { width: min(150px, 40vw); height: min(150px, 40vw); }
+.add-face { padding: 0; color: var(--deep); cursor: pointer; animation: none; touch-action: manipulation; }
 .face-kid.quiet { opacity: .45; animation: none; }
 .face-top { width: 112px; height: 112px; }
 .face-small { width: 64px; height: 64px; border-width: 4px; animation: none; }
