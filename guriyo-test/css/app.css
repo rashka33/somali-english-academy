@@ -208,3 +208,9 @@ body.bedtime { background: #12241f; }
 .demo[hidden] { display: none; }
 .demo strong { color: var(--deep); font-size: 19px; }
 .demo-card { width: 170px; align-self: center; }
+
+/* Keep the whole square illustration visible, including on wide cards. */
+img.starter-art { object-fit: contain; background: var(--paper); pointer-events: none; }
+.choice-icons .starter-art { width: 40px; height: 40px; }
+.kid-card .starter-art { width: 100%; min-width: 0; height: 122px; border-radius: 14px; }
+.kid-card:has(.starter-art) { min-width: 0; background: var(--paper); }

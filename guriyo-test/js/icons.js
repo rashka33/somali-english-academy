@@ -1,6 +1,6 @@
-// Built-in picture set. Every picture is inline SVG (viewBox 0 0 100 100): no image files,
-// tiny on the wire, crisp on any screen. Ids are English so no Somali text enters the build
-// through the icon set. The first 10 drawings are ported from the prototypes.
+import { pictures } from "./pictures.js";
+
+const silhouette = `<g fill="#8a7c5f"><circle cx="50" cy="32" r="20"/><path d="M14 92a36 36 0 0 1 72 0Z"/></g>`;
 
 const SKIN = "#c98d5e", SKIN2 = "#a8714a", HAIR = "#2b2b2b", GREY = "#b9b4aa";
 const INK = "#1d2b26", GOLD = "#E9B44C", TEAL = "#0E7C66", DEEP = "#0A5C4C", BLUE = "#3E92CC", RED = "#d43a2f", WOOD = "#a9743f", WOOD2 = "#8a5a2e";
@@ -59,14 +59,14 @@ const HEART = `<path d="M50 86 C20 64 12 48 12 34 a18 18 0 0 1 38 -6 a18 18 0 0 
 
 export const ICONS = {
   /* family */
-  mother: person({ scarf: "#7a4fa0" }),
-  father: person({ shirt: TEAL }),
-  grandmother: person({ scarf: GOLD, glasses: true }),
-  grandfather: person({ hair: GREY, beard: GREY, cap: true, shirt: "#5c6b64", cane: true }),
-  sibling: person({ scale: 0.72, dx: -18, shirt: BLUE }) + person({ scale: 0.62, dx: 20, scarf: "#e07a5f" }),
-  uncle: person({ shirt: BLUE, beard: HAIR }),
-  aunt: person({ scarf: RED }),
-  child: person({ scale: 0.8, shirt: GOLD }),
+  mother: silhouette,
+  father: silhouette,
+  grandmother: silhouette,
+  grandfather: silhouette,
+  sibling: silhouette,
+  uncle: silhouette,
+  aunt: silhouette,
+  child: silhouette,
 
   /* food & drink */
   water: `<path d="M50 6 C50 6 22 40 22 58 a28 28 0 0 0 56 0 C78 40 50 6 50 6z" fill="${BLUE}"/>`,
@@ -143,6 +143,8 @@ export const ICONS = {
 };
 
 export function iconSvg(id, cls = "") {
+  const src = pictures.get(id);
+  if (src) return `<img class="starter-art ${cls}" src="${src}" alt="" draggable="false">`;
   const body = ICONS[id] || ICONS.custom;
   return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${body}</svg>`;
 }
