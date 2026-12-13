@@ -73,7 +73,26 @@ body:not(.lobby) #preview{display:none}
 @media(max-width:1040px){#guide{top:62px}}
 @media(max-width:590px){#guide{top:118px;left:60%;font-size:11px}}
 </style>
+<style>
+#msg.arrival{display:block;text-align:center;white-space:pre-line;line-height:1.6}
+#msg.arrival:empty{display:none}
+#msg.arrival:first-line{font-size:20px;color:#ffda85}
+#radar{pointer-events:auto;cursor:pointer}
+#atlas:not([hidden]){display:flex;position:fixed;inset:0;z-index:10;background:#091c25f7;align-items:center;justify-content:center;gap:3vw}
+#plan{position:static;width:min(44vw,60vh);height:auto;border-radius:18px}
+#atlas section{display:grid;gap:min(1vh,8px);width:min(47vw,235px)}
+#atlas button{text-align:left;height:clamp(30px,10vh,48px);padding:0 8px;background:#23404a}
+#atlas .chosen,#atlas button:active{color:#182f34;background:#ffcf68}
+#atlas strong{color:#56efcd}
+#atlasKey{color:#ffda85}
+@media(max-width:410px){aside button{padding:0 4px;font-size:10px}}
+</style>
 <body class=lobby>
+<div id=atlas hidden role=dialog aria-label="Xamar">
+<canvas id=plan width=760 height=1120></canvas>
+<section><strong>● You &nbsp; / &nbsp; XAMAR</strong>
+<button id=place0>Liido</button><button id=place1>Bakaaro</button><button id=place2>Maka Al-Mukarama</button><button id=place3>Arba'a Rukun</button><button id=place4>Jaziira</button>
+<button id=clearMap>Clear destination</button><button id=closeMap>× Close</button></section></div>
 <img id=preview alt="" hidden>
 <main id=show>
 <section><strong>★</strong>Mogadishu &nbsp; / &nbsp; Somalia</section>
@@ -84,6 +103,6 @@ body:not(.lobby) #preview{display:none}
 </main>
 <canvas id=radar width=216 height=216 aria-label="Street map"></canvas><div id=timer></div><div id=marker hidden></div><div id=pointer hidden>↑</div>
 <div id=guide hidden><span id=bearing>↑</span><span id=destination></span></div><header><b id=speed>0</b><small>KM/H</small><div><span id=road></span><i><em id=health></em></i></div><span id=cash></span></header>
-<aside><button id=menu aria-label="Garage">☰</button><button id=race>Liido Loop</button><button id=fps>FPS</button><button id=horn>Horn</button><button id=reset>Reset</button><button id=swap>Exit</button></aside>
+<aside><button id=atlasKey>Map</button><button id=menu aria-label="Garage">☰</button><button id=race>Liido Loop</button><button id=fps>FPS</button><button id=horn>Horn</button><button id=reset>Reset</button><button id=swap>Exit</button></aside>
 <footer><button id=left>❮</button><button id=right>❯</button><div style="flex:1"></div><button id=slide>DRIFT</button><button id=brake>▼</button><button id=gas>▲</button></footer><div id=msg></div>
-<script src=three.min.js></script><script src=art-data.js?v=2></script><script>const poster=document.getElementById('preview');poster.src=window.garageViews[0];poster.hidden=false</script><script src=game.js?v=18></script></html>
+<script src=three.min.js></script><script src=art-data.js?v=2></script><script>const poster=document.getElementById('preview');poster.src=window.garageViews[0];poster.hidden=false</script><script src=game.js?v=20></script></html>
