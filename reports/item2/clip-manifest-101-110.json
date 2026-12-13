@@ -1,0 +1,4380 @@
+{
+  "soStatus": "zamzam-checked",
+  "totals": {
+    "en": {
+      "lines": 234,
+      "registered": 234,
+      "missing": 0,
+      "newWords": 0,
+      "newTexts": 0
+    },
+    "so": {
+      "lines": 246,
+      "registered": 246,
+      "missing": 0,
+      "newWords": 0,
+      "newTexts": 0
+    },
+    "all": {
+      "lines": 480,
+      "registered": 480,
+      "missing": 0,
+      "newWords": 0,
+      "newTexts": 0
+    }
+  },
+  "lines": [
+    {
+      "lang": "en",
+      "text": "phone",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "My phone is my alarm.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "alarm",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "The alarm rings at six.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "get up",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        101,
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I get up at six.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        101,
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "early",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I wake up early every day.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "window",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I open the window.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "pray",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I pray at five o'clock.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "late",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I am not late today.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "o'clock",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "School starts at eight o'clock.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "It is six o'clock now. Get up, Ayaan.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I am tired. Five more minutes, please.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "You get up early every day. You can do it.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "OK. I get up and open the window.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Good. School starts at eight o'clock.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I am never late!",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Ayaan gets up early every day. Her phone is her alarm. The alarm rings at six. She opens the window. She is never late for school.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "What time do you get up?",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I get up at six",
+      "kind": "builder",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "telefoon",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Telefoonkaygu waa alaarmkayga.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "alaarm / saacad toosis",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Alaarmku wuxuu dhawaaqaa lixda.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "kac",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        101,
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Waxaan kacaa lixda.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        101,
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "goor hore",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Maalin kasta goor hore ayaan toosaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "daaqad",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Daaqadda waan furaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "tukasho",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Shanta ayaan tukadaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "daahid",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Maanta ma daahin.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "saacadda",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Dugsigu wuxuu bilaabmaa siddeedda.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Hadda waa lixdii. Kac, Ayaan.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Waan daallanahay. Shan daqiiqo oo kale, fadlan.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Maalin kasta goor hore ayaad kacdaa. Waad awooddaa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Hagaag. Waan kacayaa oo daaqadda ayaan furayaa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Wacan. Dugsigu wuxuu bilaabmaa siddeedda.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Weligay ma daaho!",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Ayaan maalin kasta goor hore ayay kacdaa. Telefoonkeedu waa alaarmkeeda. Alaarmku wuxuu dhawaaqaa lixda. Daaqadda ayay furtaa. Weligeed dugsiga kama daahdo.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Saacaddee baad kacdaa?",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Inaad sheegto saacadda aad kacdo iyo waxa aad subaxii marka hore samayso.",
+      "kind": "goal",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Wax aad maalin kasta samayso waxa loo isticmaalaa present simple. I iyo you, falku isma beddelo: I get up, you get up. Su'aal: What time do you get up?",
+      "kind": "explanation",
+      "registered": true,
+      "lessons": [
+        101
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "bathroom",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "The bathroom is next to my room.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "wash",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I wash my face.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "soap",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I wash my hands with soap.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "brush",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        102,
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I brush my teeth every morning.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        102,
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "towel",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "My towel is on the door.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "shower",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I take a shower at night.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "mirror",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I look in the mirror.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "wayso",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I make wayso before prayer.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Ayaan, is the bathroom free?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Not yet. Two minutes, please.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Where is my towel?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Your towel is on the door.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Thank you. Is there soap?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Yes. The soap is next to the mirror.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Every morning Cabdi goes to the bathroom. He washes his face and hands with soap. He brushes his teeth. Then he makes wayso for the dawn prayer. He takes a shower at night.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "He washes his face with soap.",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I brush my teeth every morning",
+      "kind": "builder",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "musqul / suuli",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Musqushu waxay ku xigtaa qolkayga.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "dhaq",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Wejigayga waan dhaqaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "saabuun",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Gacmahayga saabuun ayaan ku dhaqaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "cadayso / burush",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        102,
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Subax kasta ilkahayga waan cadaystaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        102,
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "tuwaal / shukumaan",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Tuwaalkaygu albaabka ayuu ku sudhan yahay.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "qubays",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Habeenkii ayaan qubaystaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "muraayad",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Muraayadda ayaan iska eegaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "wayso",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Salaadda ka hor ayaan waysaystaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Ayaan, musqushu ma bannaan tahay?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Weli maya. Laba daqiiqo, fadlan.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Tuwaalkaygu xaggee buu yaal?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Tuwaalkaagu albaabka ayuu ku sudhan yahay.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Mahadsanid. Saabuun ma jirtaa?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Haa. Saabuuntu waxay ku xigtaa muraayadda.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Subax kasta Cabdi musqusha ayuu aadaa. Wejigiisa iyo gacmihiisa saabuun ayuu ku dhaqaa. Ilkihiisa wuu cadaystaa. Kadib salaadda subax ayuu u waysaystaa. Habeenkii ayuu qubaystaa.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Wejigiisa saabuun ayuu ku dhaqaa.",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Inaad magacowdo waxyaabaha musqusha oo aad sheegto sida aad subaxii isu dhaqdo.",
+      "kind": "goal",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Marka uu falku ka dambeeyo he ama she, waxaa lagu daraa -s. Falka ku dhammaada sh, ch ama s waxaa lagu daraa -es: wash → washes, brush → brushes.",
+      "kind": "explanation",
+      "registered": true,
+      "lessons": [
+        102
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "cheese",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I eat bread and cheese.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "breakfast",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        103,
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "We eat breakfast at seven.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        103,
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "honey",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I put honey on my bread.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "cook",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I cook eggs for my family.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "juice",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I drink orange juice.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "cup",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I drink tea from a cup.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "plate",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Put the plate on the table.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "pancake",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Mother makes a pancake for me.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Come and eat breakfast now.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Thank you, Hooyo. What do we have?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Bread, cheese, eggs and tea.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Can I have some honey, please?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Yes. And a cup of juice for you.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I wash the plates after breakfast.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "The family eats breakfast at seven. Mother cooks eggs. Ayaan puts honey on her bread. Cabdi drinks a cup of tea with milk. On Friday they eat pancakes.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "My mother cooks eggs for us.",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "We eat breakfast at seven",
+      "kind": "builder",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "farmaajo",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Waxaan cunaa rooti iyo farmaajo.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "quraac",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        103,
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Quraacda waxaan cunnaa toddobada.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        103,
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "malab",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Malab ayaan rootigayga marsadaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "kari",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Qoyskayga ukun ayaan u kariyaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "casiir / cabitaan miro",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Casiir liin ayaan cabbaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "koob",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Shaah ayaan koob ka cabbaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "saxan",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Saxanka miiska saar.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "malawax",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Hooyo malawax ayay ii samaysaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Kaalay oo hadda quraac cun.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Mahadsanid, Hooyo. Maxaa jira?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Rooti, farmaajo, ukun iyo shaah.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Malab ma heli karaa, fadlan?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Haa. Koob casiir ahna adiga.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Quraacda kadib saxannada ayaan dhaqaa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Qoysku quraacda waxay cunaan toddobada. Hooyo ukun ayay karisaa. Ayaan malab ayay rootigeeda marsataa. Cabdi koob shaah ah oo caano leh ayuu cabbaa. Jimcaha malawax ayay cunaan.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Hooyaday ukun ayay noo kartaa.",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Inaad magacowdo cuntooyinka quraacda oo aad sheegto waxa qoyskaagu sameeyo oo cuno.",
+      "kind": "goal",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "I, you, we iyo they falku isma beddelo: we eat. He, she iyo it waxaa lagu daraa -s: she cooks, he drinks.",
+      "kind": "explanation",
+      "registered": true,
+      "lessons": [
+        103
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "floor",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I sweep the floor every day.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "sweep",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104,
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I sweep the kitchen.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104,
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "dust",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "There is dust on the table.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "wipe",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I wipe the table after dinner.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "wall",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "The wall is white.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "vacuum",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "We vacuum the carpet on Saturday.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "trash",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I take out the trash.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "mop",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I mop the bathroom floor.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "kitchen",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "We cook in the kitchen.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "We clean the kitchen first.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "OK. I sweep the floor.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Good. Cabdi wipes the table.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Who takes out the trash?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I do. Then I vacuum the living room.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "The house is clean. Good job, everyone!",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "On Saturday the family cleans the house. Ayaan sweeps the floor. Cabdi wipes the table and the walls. Father vacuums the living room. Mother takes out the trash.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I sweep the floor every day",
+      "kind": "builder",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "sagxad",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Maalin kasta sagxadda waan xaaqaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "xaaq",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104,
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Jikada waan xaaqaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104,
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "boodh",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Miiska boodh baa saaran.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "tirtir",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Casho kadib miiska waan tirtiraa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "derbi",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Derbigu waa cad yahay.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "faakyuum (mashiinka boodhka)",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Sabtida rooga ayaan faakyuum ku nadiifinnaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "qashin",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Qashinka ayaan dibadda u saaraa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "masax / mob",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Sagxadda musqusha waan masaxaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "jiko",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Jikada ayaan wax ku karinnaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Marka hore jikada ayaan nadiifinaynaa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Hagaag. Anigu sagxadda ayaan xaaqayaa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Wacan. Cabdi miiska ayuu tirtirayaa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Yaa qashinka dibadda u saaraya?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Anigaa. Kadib qolka fadhiga ayaan faakyuumayaa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Gurigu waa nadiif. Shaqo wanaagsan, dhammaantiin!",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Sabtida qoysku guriga ayay nadiifiyaan. Ayaan sagxadda ayay xaaqdaa. Cabdi miiska iyo derbiyada ayuu tirtiraa. Aabbe qolka fadhiga ayuu faakyuumaa. Hooyo qashinka ayay dibadda u saartaa.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Inaad sheegto shaqada nadiifinta ee aad qol kasta ka qabato iyo inta jeer.",
+      "kind": "goal",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Si aad u sheegto inta jeer ee aad wax samayso, present simple ku dar erayada every day, on Saturday ama once a week. Badanaa waxay yimaadaan dhammaadka jumladda.",
+      "kind": "explanation",
+      "registered": true,
+      "lessons": [
+        104
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "laundry",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I do the laundry on Sunday.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "dry",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "We dry the clothes outside.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "fold",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I fold my clothes.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "washing machine",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "The washing machine is in the basement.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "shirt",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "This shirt is clean now.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "iron",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I iron my clothes for school.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "dirty",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "My socks are dirty.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "basket",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Put dirty clothes in the basket.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I do the laundry today.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Thank you! My clothes are in the basket.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "First I wash them. Then I dry them.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I can fold them after that.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Good. Can you iron my shirt too?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Yes, no problem.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Hodan does the laundry on Sunday. First she puts the dirty clothes in the washing machine. Then she dries them. After that Ayaan folds the clothes. Father irons his shirt for work.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "First I wash the clothes. Then I dry them.",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "After that I fold them.",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "First I wash the clothes",
+      "kind": "builder",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "dhar-dhaqid",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Axadda ayaan dharka dhaqaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "qallaji",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Dharka dibadda ayaan ku qallajinnaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "laab",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Dharkayga waan laabaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "mashiinka dhar-dhaqa",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Mashiinka dhar-dhaqu wuxuu yaal qolka hoose.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "shaati",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Shaatigan hadda waa nadiif.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "feer",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Dharka dugsiga ayaan feereeyaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "wasakh ah",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Sharabaadyadaydu way wasakh yihiin.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "dambiil",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Dharka wasakhda ah dambiisha ku rid.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Maanta anigaa dharka dhaqaya.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Mahadsanid! Dharkaygu dambiisha ayuu ku jiraa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Marka hore waan dhaqayaa. Kadib waan qallajinayaa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Taas kadib anigaa laabi kara.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Wacan. Shaatigayga ma ii feerayn kartaa sidoo kale?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Haa, dhib ma leh.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Hodan Axadda ayay dharka dhaqdaa. Marka hore dharka wasakhda ah mashiinka dhar-dhaqa ayay gelisaa. Kadib way qallajisaa. Taas kadib Ayaan dharka ayay laabtaa. Aabbe shaatigiisa shaqada ayuu feereeyaa.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Marka hore dharka waan dhaqaa. Kadib waan qallajiyaa.",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Taas kadib waan laabaa.",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Inaad sheegto tallaabooyinka dhar-dhaqidda si isku xigta adoo isticmaalaya first, then iyo after that.",
+      "kind": "goal",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Marka aad hawl tallaabo tallaabo u sharraxayso, ku bilow first, ku sii wad then, kuna dhammee after that. Falku waa present simple.",
+      "kind": "explanation",
+      "registered": true,
+      "lessons": [
+        105
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "soup",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        106,
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "We have soup for dinner.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        106,
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "dinner",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "We eat dinner at eight.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "homework",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        106,
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I do my homework after dinner.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        106,
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "watch",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "We watch the news on TV.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "key",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Father has the door key.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "relax",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I relax on the sofa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "story",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Grandmother tells us a story.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "lock",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I lock the door at night.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Ayaan, do your homework now.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "OK. Dinner is soup and bread.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Very nice! After that, can you tell a story?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Yes. First we eat, then we relax.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "And Father locks the door at night.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "In the evening the family is at home. They eat dinner at eight. Ayaan does her homework. Father watches the news. Grandmother tells a story. At ten o'clock Father locks the door.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "In the evening we watch the news.",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "In the evening we watch the news",
+      "kind": "builder",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "maraq",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        106,
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Cashada maraq ayaan cunnaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        106,
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "casho",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Cashada waxaan cunnaa siddeedda.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "shaqo-guri",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        106,
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Casho kadib shaqada guriga ayaan qabtaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        106,
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "daawo",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Wararka TV-ga ayaan daawannaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "fure",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Aabbe ayaa haya furaha albaabka.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "naso",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Fadhiga ayaan ku nastaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "sheeko",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Ayeeyo sheeko ayay noo sheegtaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "xir / quful",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Habeenkii albaabka ayaan xiraa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Ayaan, hadda shaqada guriga samee.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Shaqada guriga casho kadib ayaan qabtaa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Hagaag. Cashadu waa maraq iyo rooti.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Aad u fiican! Taas kadib, ma sheeko noo sheegi kartaa?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Haa. Marka hore waan wada cunaynaa, kadib waan nasanaynaa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Aabbena habeenkii albaabka ayuu xiraa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Fiidkii qoysku guriga ayay joogaan. Cashada waxay cunaan siddeedda. Ayaan shaqada guriga ayay qabataa. Aabbe wararka ayuu daawadaa. Ayeeyo sheeko ayay sheegtaa. Tobanka Aabbe albaabka ayuu xiraa.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Fiidkii wararka ayaan daawannaa.",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Inaad sheegto waxa qoyskaagu sameeyo fiidkii iyo habeenkii.",
+      "kind": "goal",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "In the evening = fiidkii, at night = habeenkii, after dinner = casho kadib. Waxay iman karaan bilowga ama dhammaadka jumladda.",
+      "kind": "explanation",
+      "registered": true,
+      "lessons": [
+        106
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "bedroom",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        107,
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "My bedroom is small and quiet.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        107,
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "blanket",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "My blanket is warm.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "pillow",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "My pillow is soft.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "under",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "My shoes are under the bed.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "bag",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "My school bag is on the chair.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "lamp",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I turn off the lamp.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "closet",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "My clothes are in the closet.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "share",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I share my room with my sister.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Is my bag under the bed?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "No. Your bag is on the chair.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Thanks. Where is my blanket?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "It is in the closet, next to my clothes.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I like our room. We share everything!",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Yes. Now please turn off the lamp.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Ayaan shares a bedroom with her sister Hodan. The room is small and quiet. There are two beds. Their clothes are in the closet. Their school bags are on the chair. At night Ayaan turns off the lamp.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "My school bag is on the chair",
+      "kind": "builder",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "qol jiif",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        107,
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Qolkayga jiifku waa yar yahay oo waa deggan yahay.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        107,
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "buste",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Bustahaygu waa diirran yahay.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "barkin",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Barkintaydu waa jilicsan tahay.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "hoos",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Kabahaygu sariirta hoosteeda ayay yaallaan.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "boorso",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Boorsadayda dugsigu kursiga ayay saaran tahay.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "nal / laambad",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Nalka waan demiyaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "armaajo",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Dharkaygu armaajada ayuu ku jiraa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "wadaag",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Qolkayga waxaan la wadaagaa walaashay.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Boorsadaydu ma sariirta hoosteeda ayay ku jirtaa?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Maya. Boorsadaadu kursiga ayay saaran tahay.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Mahadsanid. Bustahaygu xaggee buu yaal?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Armaajada ayuu ku jiraa, dharkayga agtiisa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Qolkayaga waan jeclahay. Wax walba waan wadaagnaa!",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Haa. Hadda fadlan nalka demi.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Ayaan qol jiif ayay la wadaagtaa walaasheed Hodan. Qolku waa yar yahay oo waa deggan yahay. Laba sariirood ayaa ku jira. Dharkoodu armaajada ayuu ku jiraa. Boorsooyinkooda dugsigu kursiga ayay saaran yihiin. Habeenkii Ayaan nalka ayay demisaa.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Inaad qeexdo qolkaaga jiifka oo aad sheegto meesha waxyaabuhu yaallaan adoo isticmaalaya in, on, under iyo next to.",
+      "kind": "goal",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "In = gudaha, on = korka, under = hoosta, next to = agta. Somali ahaan erayadani badanaa magaca kadib ayay yimaadaan, Ingiriisiga se magaca ka hor.",
+      "kind": "explanation",
+      "registered": true,
+      "lessons": [
+        107
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "onion",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I cut an onion.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "knife",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "The knife is sharp.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "stove",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Turn off the stove after cooking.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "careful",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Be careful in the kitchen.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "oil",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "We cook with oil.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "cut",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I cut the vegetables.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "fire",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Do not leave the fire alone.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "dangerous",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Hot oil is dangerous for children.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Cabdi, wash the onion first.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "OK. Now I cut it with the knife.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Be careful. The knife is sharp.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Can I put oil in the pan?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Yes, but don't touch the stove. It is hot.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "And I turn off the stove after cooking.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Cabdi helps in the kitchen. He washes and cuts the vegetables. He is careful with the knife. Hot oil is dangerous, so Mother cooks on the stove. After cooking she turns off the fire.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Don't touch the knife.",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Turn off the stove after cooking",
+      "kind": "builder",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "basal",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Basal ayaan jaraa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "mindi",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Mindidu way fiiqan tahay.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "shoolad / burjiko",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Karinta kadib shoolada demi.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "taxaddar",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Jikada ka taxaddar.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "saliid",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Saliid ayaan wax ku karinnaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "jar",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Khudaarta ayaan jaraa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "dab",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Dabka keligiis ha uga tagin.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "khatar ah",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Saliidda kulul waa khatar carruurta.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Cabdi, marka hore basasha dhaq.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Hagaag. Hadda mindida ayaan ku jarayaa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Taxaddar. Mindidu way fiiqan tahay.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Saliid ma ku shubi karaa digsiga?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Haa, laakiin shoolada ha taaban. Way kulushahay.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Karinta kadibna shoolada ayaan demiyaa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Cabdi jikada ayuu ka caawiyaa. Khudaarta wuu dhaqaa oo wuu jaraa. Mindida wuu ka taxaddaraa. Saliidda kulul waa khatar, sidaas darteed Hooyo ayaa shoolada wax ku karisa. Karinta kadib dabka way demisaa.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Mindida ha taaban.",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Inaad fahanto oo aad bixiso xeerar fudud oo badbaadada jikada ah adoo isticmaalaya Do iyo Don't.",
+      "kind": "goal",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Amar ama xeer, falka ayaa lagu bilaabaa: Turn off the stove. Si aad u diiddo, ku bilow Don't: Don't touch the knife. Somali ahaan Don't waa ha... (ha taaban).",
+      "kind": "explanation",
+      "registered": true,
+      "lessons": [
+        108
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "gift",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Our guest brings a gift.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "guest",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        109,
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "We have a guest today.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        109,
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "visit",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "My aunt and uncle visit us.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "sit down",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Please come in and sit down.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "aunt",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "My aunt lives in Minneapolis.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "neighbour",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Our neighbour visits too.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "sweets",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "The children like sweets.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "come in",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Hello. Please come in.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "We have a guest today! It is Aunt Faadumo.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Welcome! Please come in and sit down.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Thank you. This gift is for you.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Thank you! Would you like some tea?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Yes, please. With milk and sugar.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "And here are some sweets for you.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "On Friday Aunt Faadumo visits the family. She brings a gift. Mother says, come in and sit down. Ayaan offers her tea and sweets. Our neighbour visits too. The house is full and happy.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Would you like some tea?",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "hadiyad",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Martidayadu hadiyad ayay keentaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "marti",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        109,
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Maanta marti baan leennahay.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        109,
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "booqo",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Eeddo iyo adeer ayaa na soo booqda.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "fadhiiso",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Fadlan soo gal oo fadhiiso.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "eeddo / habaryar",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Eeddaday waxay ku nooshahay Minneapolis.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "deris",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Deriskayaguna wuu na soo booqdaa.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "macmacaan",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Carruurtu macmacaanka way jecel yihiin.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "soo gal",
+      "kind": "word",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Salaan. Fadlan soo gal.",
+      "kind": "example",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Maanta marti baan leennahay! Waa Eeddo Faadumo.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Soo dhowow! Fadlan soo gal oo fadhiiso.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Mahadsanid. Hadiyaddan adigaa leh.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Mahadsanid! Shaah ma doonaysaa?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Haa, fadlan. Caano iyo sonkor leh.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Waana kuwan macmacaan adiga kuu ah.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Jimcaha Eeddo Faadumo ayaa qoyska soo booqata. Hadiyad ayay keentaa. Hooyo waxay tiraahdaa, soo gal oo fadhiiso. Ayaan shaah iyo macmacaan ayay u keentaa. Deriskayaguna wuu soo booqdaa. Gurigu waa buuxaa oo waa faraxsan yahay.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Shaah ma doonaysaa?",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Inaad marti soo dhowayso oo aad si edeb leh cunto iyo cabitaan ugu bandhigto.",
+      "kind": "goal",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Would you like...? waa habka edebta leh ee wax loogu bandhigo qof: Would you like some tea? Please + fal waa codsi edeb leh: Please sit down.",
+      "kind": "explanation",
+      "registered": true,
+      "lessons": [
+        109
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Do you eat breakfast at home?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Yes. I get up at six and eat at seven.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "What do you do after school?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I help at home. I sweep and fold the laundry.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "And in the evening?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "I do my homework. Then I go to my bedroom.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Ayaan gets up at six. She washes, brushes her teeth and prays. The family eats breakfast at seven. After school she sweeps the floor and folds the laundry. In the evening she does her homework. At ten o'clock she goes to bed.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Does Ayaan get up early? Yes, she does.",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Do you help at home?",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "en",
+      "text": "Does Ayaan get up early? Yes, she does",
+      "kind": "builder",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Quraacda guriga ma ku cuntaa?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Haa. Lixda ayaan kacaa, toddobadana waan quraacdaa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Maxaad samaysaa dugsiga kadib?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Guriga ayaan ka caawiyaa. Waan xaaqaa, dharkana waan laabaa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Fiidkiina?",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Shaqada guriga ayaan qabtaa. Kadib qolkayga jiifka ayaan aadaa.",
+      "kind": "dialogue",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Ayaan lixda ayay kacdaa. Way isdhaqdaa, ilkaheeda way cadaysataa, wayna tukataa. Qoysku quraacda waxay cunaan toddobada. Dugsiga kadib sagxadda ayay xaaqdaa, dharkana way laabtaa. Fiidkii shaqada guriga ayay qabataa. Tobanka ayay seexataa.",
+      "kind": "reading",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Ayaan goor hore ma kacdaa? Haa, way kacdaa.",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Guriga ma ka caawisaa?",
+      "kind": "grammar",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Inaad qeexdo maalin buuxda oo guriga ah, subax ilaa habeen, adoo isticmaalaya erayadii cashirrada 101 ilaa 109.",
+      "kind": "goal",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    },
+    {
+      "lang": "so",
+      "text": "Su'aasha present simple: Do + I/you/we/they, Does + he/she. Does kadib falku -s ma qaato: Does Ayaan get up early? Yes, she does.",
+      "kind": "explanation",
+      "registered": true,
+      "lessons": [
+        110
+      ]
+    }
+  ]
+}
