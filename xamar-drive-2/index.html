@@ -2,6 +2,12 @@
 <style>
 *{touch-action:none;user-select:none;-webkit-user-select:none;box-sizing:border-box}body{margin:0;overflow:hidden;color:white;background:#95c2dc;font:700 13px Arial}canvas{display:block}header,footer,aside,#msg{position:absolute;display:flex;gap:9px;align-items:center}header{top:14px;left:max(16px,env(safe-area-inset-left));background:#102531d9;padding:9px 15px;border-radius:14px}b{font:italic 900 29px Arial}small{font-size:10px;letter-spacing:1px;color:#bde4fa}i{display:block;background:#ffffff40;margin-top:5px;height:4px}em{display:block;height:100%;background:#6ee2bf}aside{right:16px;top:14px}button{color:white;background:#102531af;border:1px solid #ffffff60;border-radius:16px;height:46px;padding:0 14px;font:bold 12px Arial}footer{bottom:max(15px,env(safe-area-inset-bottom));left:max(20px,env(safe-area-inset-left));right:max(20px,env(safe-area-inset-right))}footer button{height:clamp(60px,18vh,92px);width:clamp(60px,10vw,98px);font-size:34px;border-radius:26px;padding:0}#gas{background:#086756ca;height:clamp(75px,23vh,118px)}#slide{font-size:12px;height:54px}button.on{background:#eeb757!important;color:#182e38}#msg{left:50%;transform:translateX(-50%);top:22%;border-radius:22px;background:#102531df;padding:10px 18px;white-space:nowrap}#msg:empty{display:none}@media(max-width:555px){footer{left:5px;right:5px;gap:4px}aside{top:76px;right:6px}#msg{top:25%}}
 header,aside button,#msg{background:rgba(12,20,24,.74);backdrop-filter:blur(8px);box-shadow:0 2px 6px #0002}header{border-radius:10px;border-left:3px solid #80c7fa;padding:6px 12px}#road{letter-spacing:.4px}aside button{border-radius:12px;height:42px}footer button{border:1px solid #ffffff96;background:linear-gradient(#17222b80,#08131ed6);box-shadow:inset 0 0 0 3px #ffffff12,0 3px 8px #0002;border-radius:24px}#gas{background:linear-gradient(#236957ad,#154134dd);border-radius:24px}button.on{transform:scale(.95);background:#faf4decc!important}#msg{top:19%;font-size:12px;letter-spacing:.4px}#health{border-radius:3px}canvas{position:fixed;inset:0;z-index:0}
+#cash{color:#ffda83;font-size:11px}
+#guide{position:fixed;z-index:2;top:13px;left:50%;transform:translateX(-50%);background:#10202cec;border-radius:18px;padding:6px 12px;pointer-events:none;white-space:nowrap;font-size:12px}
+#bearing{display:inline-block;color:#ffd268;font-size:20px;line-height:22px;vertical-align:middle;margin-right:8px}
+.lobby #guide{display:none}
+@media(max-width:1040px){#guide{top:62px}}
+@media(max-width:590px){#guide{top:118px;left:60%;font-size:11px}}
 </style>
 <style>
 body{font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}
@@ -22,6 +28,12 @@ footer button{border-radius:50%;width:clamp(58px,18vh,88px);height:clamp(58px,18
 #slide{height:58px;width:58px}#gas,#brake{border-radius:20px;width:clamp(57px,9vw,85px)}
 @media(max-width:850px){#timer{top:61px;left:auto;right:13px;transform:none;font-size:12px}#msg{top:28%}aside button{padding:0 9px}}
 @media(max-width:590px){aside{top:66px;right:7px;gap:3px}#radar{top:119px;width:74px}#timer{top:115px}aside button{padding:0 7px;font-size:11px}#msg{top:31%}footer button{width:56px;height:56px}#slide{width:48px;height:48px;font-size:10px}}
+#cash{color:#ffda83;font-size:11px}
+#guide{position:fixed;z-index:2;top:13px;left:50%;transform:translateX(-50%);background:#10202cec;border-radius:18px;padding:6px 12px;pointer-events:none;white-space:nowrap;font-size:12px}
+#bearing{display:inline-block;color:#ffd268;font-size:20px;line-height:22px;vertical-align:middle;margin-right:8px}
+.lobby #guide{display:none}
+@media(max-width:1040px){#guide{top:62px}}
+@media(max-width:590px){#guide{top:118px;left:60%;font-size:11px}}
 </style>
 <style>
 body{background:#10212a}
@@ -54,6 +66,12 @@ body:not(.lobby) #preview{display:none}
 @media(max-width:680px){aside{gap:3px}aside button{padding:0 6px;font-size:11px}}
 @media(max-aspect-ratio:1/1){#show{padding:8vh 6vw 5vh;justify-content:start;background:linear-gradient(180deg,#071523bb,transparent 53%,#061421dd)}
 #show h1{font-size:16vw}#garage,#show #drive{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%)}#garage{bottom:13vh}#model{font-size:17px;min-width:158px}#show #record{bottom:1vh}#show #light{top:2vh}#show button:active{transform:none}}
+#cash{color:#ffda83;font-size:11px}
+#guide{position:fixed;z-index:2;top:13px;left:50%;transform:translateX(-50%);background:#10202cec;border-radius:18px;padding:6px 12px;pointer-events:none;white-space:nowrap;font-size:12px}
+#bearing{display:inline-block;color:#ffd268;font-size:20px;line-height:22px;vertical-align:middle;margin-right:8px}
+.lobby #guide{display:none}
+@media(max-width:1040px){#guide{top:62px}}
+@media(max-width:590px){#guide{top:118px;left:60%;font-size:11px}}
 </style>
 <body class=lobby>
 <img id=preview alt="" hidden>
@@ -65,7 +83,7 @@ body:not(.lobby) #preview{display:none}
 <button id=light></button><div id=record></div>
 </main>
 <canvas id=radar width=216 height=216 aria-label="Street map"></canvas><div id=timer></div><div id=marker hidden></div><div id=pointer hidden>↑</div>
-<header><b id=speed>0</b><small>KM/H</small><div><span id=road></span><i><em id=health></em></i></div></header>
+<div id=guide hidden><span id=bearing>↑</span><span id=destination></span></div><header><b id=speed>0</b><small>KM/H</small><div><span id=road></span><i><em id=health></em></i></div><span id=cash></span></header>
 <aside><button id=menu aria-label="Garage">☰</button><button id=race>Liido Loop</button><button id=fps>FPS</button><button id=horn>Horn</button><button id=reset>Reset</button><button id=swap>Exit</button></aside>
 <footer><button id=left>❮</button><button id=right>❯</button><div style="flex:1"></div><button id=slide>DRIFT</button><button id=brake>▼</button><button id=gas>▲</button></footer><div id=msg></div>
-<script src=three.min.js></script><script src=art-data.js?v=2></script><script>const poster=document.getElementById('preview');poster.src=window.garageViews[0];poster.hidden=false</script><script src=game.js?v=16></script></html>
+<script src=three.min.js></script><script src=art-data.js?v=2></script><script>const poster=document.getElementById('preview');poster.src=window.garageViews[0];poster.hidden=false</script><script src=game.js?v=18></script></html>
