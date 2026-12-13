@@ -328,6 +328,41 @@ for(let z of [155,55,-45,-145]){
  let mesh=box(S,-8.17,8.85,z,2.95,1.85,1,new T.MeshLambertMaterial({map:flag,side:T.DoubleSide}),new T.PlaneGeometry(1,1,16,2));flags.push(mesh)
 }
 
+// Overhead directions face approaching drivers.
+function direction(x,z,text,a=0){
+ let across=a===Math.PI/2
+ label(trim,x,4.9,z,8,1.65,text,a, '#07584c','#fff9df').name='Bakaaro'
+ box(trim,x,5.8,z,across?.12:16,.13,across?16:.12,0x616969)
+ for(let side of [-8,8])box(trim,x+(across?0:side),2.9,z+(across?side:0),.13,5.8,.13,0x616969)
+}
+direction(0,116,'↑ Bakaaro')
+direction(0,16,'↑ Bakaaro')
+direction(0,-82,'← Bakaaro')
+direction(-83,-100,'↑ Bakaaro',Math.PI/2)
+direction(-182,-100,'← Bakaaro',Math.PI/2)
+direction(-200,-82,'Bakaaro',Math.PI)
+// Keep produce and counters on the shop side of the walking strip.
+function fruitStand(x,z,sideways=false){
+ function piece(u,y,v,w,h,d,color){
+ box(trim,x+(sideways?v:u),y,z+(sideways?u:v),sideways?d:w,h,sideways?w:d,color)
+ }
+ piece(0,.65,0,1.2,1,4,0x90512e)
+ for(let i=-3;i<=3;i++){
+ piece(0,1.32,i*.53,.98,.38,.49,i%2?0xffac22:0xc94626)
+ piece(0,2.58,i*.65,2,.13,.65,i%2?white:0x14867b)
+ }
+ for(let v of [-2,2])piece(-.5,1.38,v,.08,2.5,.08,dark)
+ solid(x,z,sideways?4:1.2,sideways?1.2:4)
+}
+for(let z of [-150,50,150])for(let j of [-20,20])fruitStand(-9.65,z+j)
+for(let z of [-150,-50,50,150])fruitStand(-109.65,z-20)
+const avenues=[]
+for(let z of [-100,0,100])for(let x of [-50,-150,-250]){
+ if(z===0&&x===-50)continue
+ avenues.push([x,z])
+ box(trim,x,.08,z-8,82,.16,2,0xc7b69e)
+ for(let j of [-20,20])fruitStand(x+j,z-9.65,true)
+}
 batch(trim)
 greenery()
 R.shadowMap.autoUpdate=false;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap
@@ -376,10 +411,10 @@ function chat(x,z,tea=false){
 for(let z of [-150,-50,50,150]){
  // Reserve individual walking ranges between corners and shop entrances.
  for(let i=-32;i<=32;i+=16){
- resident(9.85,z+i,6,0,i===16?'kid':'',i===0?0:1)
+ resident(9.85,z+i,6,0,i===16?'kid':'',i%32?1:0)
  if(z!==-50)resident(-7.95,z+i,6,0,'',i%32?1:0)
  if(z<0||i%32===0)resident(-207.56,z+i,6,0,'',i%32?1:0)
- if(!i||i===32)resident(-108,z+i,6,0,'',i?2:0)
+ resident(-108,z+i,6,0,'',i%32?1:0)
  }
  if(z!==-50)chat(-9.35,z+10,true)
  chat(-109.45,z+12)
@@ -387,6 +422,22 @@ for(let z of [-150,-50,50,150]){
  for(let i of [-25,-5,15,25])chat(-209.36,z+i)
  for(let i of [-30,-10,10,30])resident(-210.59,z+i,0,-Math.PI/2,'seller',1)
  }else chat(-209.45,z+10,true)
+}
+// Additional groups stay on the pavement, outside junction traffic.
+const junctionPeople=people.slice()
+for(let z of [-150,-50,50,150]){
+ for(let j of [-29,-9,30]){
+ if(z!==-50)chat(-9.25,z+j)
+ chat(-109.3,z+j)
+ }
+}
+for(let [x,z] of avenues){
+ for(let j of [-30,-9,9,30])for(let side of [-1,1])
+ resident(x+j+side*.69,z-9.35,0,side*Math.PI/2,'chat')
+ for(let j of [-32,-16,0,16,32]){
+ resident(x+j,z-7.75,6)
+ people[people.length-1].across=true
+ }
 }
 function head(y,z,skin,nod,look,cap){
  part(look*.38,y,z,.238,.30,.248,skin,nod)
@@ -397,7 +448,7 @@ function head(y,z,skin,nod,look,cap){
 function pedestrian(o){
  let {x,z,span,phase,role,tint,skin,style}=o
  let wave=span?time*o.pace/span+phase:0
- z+=span*sin(wave)
+ if(o.across)x+=span*sin(wave);else z+=span*sin(wave)
  
  let d=hypot(x-p.x,z-p.z)
  if(d>36-economy*6||o.tier>2-economy&&d>10||lobby)return
@@ -419,7 +470,7 @@ function pedestrian(o){
  o.px=x;o.pz=z;visiblePeople.push(o)
  let seated=role==='tea',kid=role==='kid',scale=kid?.7:1
  let step=span?sin(5.6*span*sin(wave))*min(1,abs(cos(wave))*3):0
- let angle=span?Math.PI/2+Math.atan(16*cos(wave)):o.face
+ let angle=span?(o.across?0:Math.PI/2)+Math.atan(16*cos(wave)):o.face
  let talk=!span?max(0,sin(time*2.4+phase)):0
  base.position.set(x,role==='load'?0:.16,z)
  base.rotation.set(0,angle,0);base.scale.setScalar(scale);base.updateMatrix()
@@ -509,13 +560,16 @@ const visiblePeople=[]
 function street(){
  visiblePeople.length=0
  for(let mesh of parts)mesh.count=0
- for(let o of people)if(abs(o.x-p.x)<37&&abs(o.z-p.z)<45)pedestrian(o)
+ for(let o of people)if(abs(o.x-p.x)<43&&abs(o.z-p.z)<45)pedestrian(o)
  if(!lobby&&economy<2)extras()
  for(let o of cars)if(o.g.visible&&o.occupied)cabin(o)
  for(let mesh of parts){
  mesh.visible=mesh.count>0
  if(!mesh.visible)continue
- mesh.instanceMatrix.needsUpdate=mesh.instanceColor.needsUpdate=true
+ // Upload only live actors, even if the previous frame skipped rendering.
+ for(let attr of [mesh.instanceMatrix,mesh.instanceColor]){
+ attr.clearUpdateRanges();attr.addUpdateRange(0,mesh.count*attr.itemSize);attr.needsUpdate=true
+ }
  mesh.castShadow=economy===0
  }
 }
@@ -541,7 +595,7 @@ function traffic(o){
  }
  if(p===foot&&abs(p[cross]-o.home)<3&&abs(p[along]-road)<12)target=0
  if(!vertical&&junction<18){
- for(let t of people)if(abs(t.x-o.x)<12&&abs(t.z-o.z)<10){target=min(target,6);break}
+ for(let t of junctionPeople)if(abs(t.x-o.x)<12&&abs(t.z-o.z)<10){target=min(target,6);break}
  }
  if(o.id%5===2&&vertical&&junction>35&&time>(o.nextStop||0)&&!avoid&&!o.until){
  o.until=time+5;o.nextStop=time+33
@@ -724,6 +778,7 @@ function selectCar(){
  $('record').textContent=best?'LIIDO LOOP   •   '+fmt(best):''
 }
 function garage(){
+ brakeTouches.clear();$('brake').classList.remove('on')
  lobby=true;racing=false;stage=started=0;$('race').textContent='Liido Loop'
  document.body.classList.add('lobby')
  Object.keys(keys).forEach(k=>keys[k]=0)
@@ -750,7 +805,7 @@ function garageAction(id){
  if(!lobby)return false
  if(id==='light'){dusk=!dusk;lighting();return true}
  if(['prev','next','left','right'].includes(id)){choice=(choice+(['prev','left'].includes(id)?4:1))%5;selectCar();return true}
- if(id==='drive'||id==='gas'||id==='race'){launch();return id==='drive'}
+ if(id==='drive'||id==='brake'||id==='gas'||id==='race'){launch();return id==='drive'}
  return true
 }
 
@@ -778,12 +833,25 @@ function action(id){
  foot.goal=closest;if(closest)foot.a=Math.atan2(closest.x-foot.x,foot.z-closest.z)
  enter(foot);if(closest)say('Hold ▲ toward gold · Take within 6 m',3)}
  }}
+// Keep a held pedal active across capture loss until the finger lifts or cancels.
+const brakeTouches=new Set()
+function releaseBrake(e){
+ if(brakeTouches.delete(e.pointerId)&&!brakeTouches.size){
+ keys.brake=0;$('brake').classList.remove('on')
+ }
+}
+document.addEventListener('pointerup',releaseBrake,true)
+document.addEventListener('pointercancel',releaseBrake,true)
 for(let el of document.querySelectorAll('button')){
+ if(el.id==='brake'){
+ el.onpointerdown=e=>{brakeTouches.add(e.pointerId);action('brake');el.classList.add('on')}
+ continue
+ }
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);action(el.id);el.classList.add('on')}
  el.onlostpointercapture=()=>{keys[el.id]=0;el.classList.remove('on')}}
 let bindings={enter:'drive',escape:'menu',l:'race',w:'gas',s:'brake',a:'left',d:'right',' ':'slide',e:'swap',r:'reset',h:'horn',f:'fps',arrowup:'gas',arrowdown:'brake',arrowleft:'left',arrowright:'right'}
 onkeydown=e=>{if(!e.repeat)action(bindings[e.key.toLowerCase()])};onkeyup=e=>keys[bindings[e.key.toLowerCase()]]=0
-onblur=()=>{Object.keys(keys).forEach(k=>keys[k]=0);if(ac)ac.suspend()};onfocus=()=>ac?.resume()
+onblur=()=>{brakeTouches.clear();$('brake').classList.remove('on');Object.keys(keys).forEach(k=>keys[k]=0);if(ac)ac.suspend()};onfocus=()=>ac?.resume()
 function hit(v){
  if(time<(p.cool||0)||v<3||!p.hp)return
  p.cool=time+.55
@@ -799,8 +867,9 @@ function tick(render){
 p.a+=steer*dt*2.9;p.v=keys.gas?5:keys.brake?-3:0}
  else if(p.hp){
  let old=p.v
- p.v+=dt*((keys.brake?(p.v>.2?-19:-6):keys.gas?10:0)-p.v*(drift?1.2:.045)-.006*p.v*abs(p.v))
+ p.v+=dt*((keys.brake?(p.v>0?-19:-6):keys.gas?10:0)-p.v*(drift?1.2:.045)-.006*p.v*abs(p.v))
  if(!keys.gas&&!keys.brake)p.v=Math.sign(p.v)*max(0,abs(p.v)-dt*1.45);p.v=clamp(p.v,-9,39)
+ if(keys.brake&&old>0)p.v=max(0,p.v)
  let yaw=steer*clamp(p.v/6,-1,1)*(drift?2.45:1.72)/(1+abs(p.v)*.025)
  p.a+=yaw*dt;lateral=(lateral-yaw*p.v*dt)*exp(-(drift?1.65:9)*dt)
  p.shell.rotation.z=smooth(p.shell.rotation.z,steer*min(.09,abs(p.v)*.005),6)
@@ -883,7 +952,11 @@ p.a+=steer*dt*2.9;p.v=keys.gas?5:keys.brake?-3:0}
  let fov=smooth(C.fov,walk?52:54+min(10,abs(p.v)*.33),4)
  if(abs(fov-C.fov)>.015){C.fov=fov;C.updateProjectionMatrix()}
  let length=walk?3.35:5.95+abs(p.v)*.043
- for(let i=.3;i<length;i+=.2)if(walls.some(([x,z,w,h])=>abs(p.x-sin(camA)*i-x)<w+.5&&abs(p.z+cos(camA)*i-z)<h+.5)){length=i;break}
+ let backX=-sin(camA),backZ=cos(camA)
+ for(let [x,z,w,h] of walls){
+ if(abs(p.x-x)>w+length+.5||abs(p.z-z)>h+length+.5)continue
+ for(let i=.3;i<length;i+=.2)if(abs(p.x+backX*i-x)<w+.5&&abs(p.z+backZ*i-z)<h+.5){length=i;break}
+ }
  kick*=exp(-10*dt)
  cameraReach=length<cameraReach?length:smooth(cameraReach,length,5)
  length=cameraReach
@@ -907,11 +980,11 @@ let cameraReach=6.35,last=performance.now(),frames=0,elapsed=0,show=false
 lighting();selectCar()
 function frame(now){let d=(now-last)/1000;last=now;if(!lobby){
  slowFrames=d>.019?slowFrames+1:max(0,slowFrames-1)
- steady=d<.018?steady+1:0
- if(slowFrames>=6){economy=min(2,economy+1);slowFrames=0}
- if(steady>=360){economy=max(0,economy-1);steady=0}
+ steady=d<.018?steady+1:max(0,steady-6)
+ if(slowFrames>=6){economy=min(2,economy+1);slowFrames=steady=0}
+ if(steady>=300){economy=max(0,economy-1);steady=0}
  }
- let interval=clamp(d,.001,.1),steps=Math.ceil(interval*60);dt=interval/steps;for(let j=1;j<=steps;j++)tick(j===steps?interval:0);frames++;elapsed+=d
+ let interval=clamp(d,.001,.1),steps=Math.ceil(interval/.018);dt=interval/steps;for(let j=1;j<=steps;j++)tick(j===steps?interval:0);frames++;elapsed+=d
  if(elapsed>=1){let fps=frames/elapsed;$('fps').textContent=show?Math.round(fps)+' FPS':'FPS';if(!R.domElement.hasAttribute("data-fixed")&&(fps<53||fps>57&&!economy)){let q=clamp(quality+(fps<53?-.10:.04),lobby?1:.64,1.35);if(q!==quality){quality=q;size()}}frames=elapsed=0}
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
