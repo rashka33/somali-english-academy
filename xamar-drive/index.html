@@ -1,7 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Xamar Drive</title>
 <style>
 *{touch-action:none;user-select:none;-webkit-user-select:none;box-sizing:border-box}body{margin:0;overflow:hidden;color:white;background:#95c2dc;font:700 13px Arial}canvas{display:block}header,footer,aside,#msg{position:absolute;display:flex;gap:9px;align-items:center}header{top:14px;left:max(16px,env(safe-area-inset-left));background:#102531d9;padding:9px 15px;border-radius:14px}b{font:italic 900 29px Arial}small{font-size:10px;letter-spacing:1px;color:#bde4fa}i{display:block;background:#ffffff40;margin-top:5px;height:4px}em{display:block;height:100%;background:#6ee2bf}aside{right:16px;top:14px}button{color:white;background:#102531af;border:1px solid #ffffff60;border-radius:16px;height:46px;padding:0 14px;font:bold 12px Arial}footer{bottom:max(15px,env(safe-area-inset-bottom));left:max(20px,env(safe-area-inset-left));right:max(20px,env(safe-area-inset-right))}footer button{height:clamp(60px,18vh,92px);width:clamp(60px,10vw,98px);font-size:34px;border-radius:26px;padding:0}#gas{background:#086756ca;height:clamp(75px,23vh,118px)}#slide{font-size:12px;height:54px}button.on{background:#eeb757!important;color:#182e38}#msg{left:50%;transform:translateX(-50%);top:22%;border-radius:22px;background:#102531df;padding:10px 18px;white-space:nowrap}#msg:empty{display:none}@media(max-width:555px){footer{left:5px;right:5px;gap:4px}aside{top:76px;right:6px}#msg{top:25%}}
-header,aside button,#msg{background:rgba(12,20,24,.74);backdrop-filter:blur(8px);box-shadow:0 2px 6px #0002}header{border-radius:10px;border-left:3px solid #80c7fa;padding:6px 12px}#road{letter-spacing:.4px}aside button{border-radius:12px;height:42px}footer button{border:1px solid #ffffff96;background:linear-gradient(#17222b80,#08131ed6);box-shadow:inset 0 0 0 3px #ffffff12,0 3px 8px #0002;border-radius:24px}#gas{background:linear-gradient(#236957ad,#154134dd);border-radius:24px}button.on{transform:scale(.95);background:#faf4decc!important}#msg{top:19%;font-size:12px;letter-spacing:.4px}#health{border-radius:3px}canvas{position:fixed;inset:0;z-index:-1}
+header,aside button,#msg{background:rgba(12,20,24,.74);backdrop-filter:blur(8px);box-shadow:0 2px 6px #0002}header{border-radius:10px;border-left:3px solid #80c7fa;padding:6px 12px}#road{letter-spacing:.4px}aside button{border-radius:12px;height:42px}footer button{border:1px solid #ffffff96;background:linear-gradient(#17222b80,#08131ed6);box-shadow:inset 0 0 0 3px #ffffff12,0 3px 8px #0002;border-radius:24px}#gas{background:linear-gradient(#236957ad,#154134dd);border-radius:24px}button.on{transform:scale(.95);background:#faf4decc!important}#msg{top:19%;font-size:12px;letter-spacing:.4px}#health{border-radius:3px}canvas{position:fixed;inset:0;z-index:0}
 </style>
 <style>
 body{font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}
@@ -25,6 +25,8 @@ footer button{border-radius:50%;width:clamp(58px,18vh,88px);height:clamp(58px,18
 </style>
 <style>
 body{background:#10212a}
+#show,header,aside,footer,#msg,#timer,#marker,#pointer{z-index:2}
+#pointer{margin-left:0}
 body.lobby :is(header,footer,aside,#radar,#timer,#marker,#pointer,#msg){display:none}
 #show{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:start;padding-left:6vw;background:linear-gradient(90deg,#04121eed,rgba(7,18,28,.68) 27%,transparent 64%),linear-gradient(0deg,#08121ba6,transparent 36%);pointer-events:none}
 body:not(.lobby) #show{display:none}
@@ -43,12 +45,18 @@ body:not(.lobby) #show{display:none}
 #show #light{position:absolute;right:4vw;top:5vh;background:#13212dd6;border-radius:24px;display:flex;align-items:center;gap:9px}
 #light span{font-size:22px;color:#ffcb68}
 #show #record{position:absolute;bottom:5vh;right:4vw;letter-spacing:1px;text-shadow:0 2px 5px #000}
+#preview{pointer-events:none;position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:67% center;z-index:1}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){#preview{object-fit:contain}}
+body:not(.lobby) #preview{display:none}
+@media(max-aspect-ratio:1/1){#preview{object-fit:contain;object-position:center;width:145vw;left:-47vw}}
+@media(max-height:380px) and (orientation:landscape){#show h1{font-size:16vh;margin:2vh 0 3vh}}
 #menu{font-size:19px;line-height:1}
 @media(max-width:680px){aside{gap:3px}aside button{padding:0 6px;font-size:11px}}
 @media(max-aspect-ratio:1/1){#show{padding:8vh 6vw 5vh;justify-content:start;background:linear-gradient(180deg,#071523bb,transparent 53%,#061421dd)}
 #show h1{font-size:16vw}#garage,#show #drive{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%)}#garage{bottom:13vh}#model{font-size:17px;min-width:158px}#show #record{bottom:1vh}#show #light{top:2vh}#show button:active{transform:none}}
 </style>
 <body class=lobby>
+<img id=preview alt="" hidden>
 <main id=show>
 <section><strong>★</strong>Mogadishu &nbsp; / &nbsp; Somalia</section>
 <h1>XAMAR<br><span>DRIVE</span></h1>
@@ -60,4 +68,4 @@ body:not(.lobby) #show{display:none}
 <header><b id=speed>0</b><small>KM/H</small><div><span id=road></span><i><em id=health></em></i></div></header>
 <aside><button id=menu aria-label="Garage">☰</button><button id=race>Liido Loop</button><button id=fps>FPS</button><button id=horn>Horn</button><button id=reset>Reset</button><button id=swap>Exit</button></aside>
 <footer><button id=left>❮</button><button id=right>❯</button><div style="flex:1"></div><button id=slide>DRIFT</button><button id=brake>▼</button><button id=gas>▲</button></footer><div id=msg></div>
-<script src=three.min.js></script><script src=art-data.js?v=1></script><script src=game.js?v=13></script></html>
+<script src=three.min.js></script><script src=art-data.js?v=2></script><script>const poster=document.getElementById('preview');poster.src=window.garageViews[0];poster.hidden=false</script><script src=game.js?v=16></script></html>
