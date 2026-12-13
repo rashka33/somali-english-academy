@@ -62,7 +62,7 @@ body:not(.lobby) #show{display:none}
 body:not(.lobby) #preview{display:none}
 @media(max-aspect-ratio:1/1){#preview{object-fit:contain;object-position:center;width:145vw;left:-47vw}}
 @media(max-height:380px) and (orientation:landscape){#show h1{font-size:16vh;margin:2vh 0 3vh}}
-#menu{font-size:19px;line-height:1}
+#pause{font-size:16px;line-height:1;color:#ffda85}
 @media(max-width:680px){aside{gap:3px}aside button{padding:0 6px;font-size:11px}}
 @media(max-aspect-ratio:1/1){#show{padding:8vh 6vw 5vh;justify-content:start;background:linear-gradient(180deg,#071523bb,transparent 53%,#061421dd)}
 #show h1{font-size:16vw}#garage,#show #drive{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%)}#garage{bottom:13vh}#model{font-size:17px;min-width:158px}#show #record{bottom:1vh}#show #light{top:2vh}#show button:active{transform:none}}
@@ -87,7 +87,31 @@ body:not(.lobby) #preview{display:none}
 #atlasKey{color:#ffda85}
 @media(max-width:410px){aside button{padding:0 4px;font-size:10px}}
 </style>
+<style>
+nav{position:absolute;right:4vw;top:calc(5vh + 52px)}
+#show nav button{height:38px;background:#102531e8;color:#ffda85}
+#sheet:not([hidden]){position:fixed;inset:0;z-index:20;background:#04151db3;display:grid;place-items:center}
+#sheet article{width:min(92vw,380px);max-height:94vh;overflow:auto;touch-action:pan-y;background:#102931;padding:20px;border:1px solid #80f3cf50;border-radius:22px;box-shadow:0 12px 48px #0006}
+#sheet h2{font-size:24px;margin:0;color:#ffda85}
+#sheet p{white-space:pre-line;line-height:1.65;font-size:14px}
+#choices{display:grid;gap:6px}
+#choices button{height:clamp(35px,8vh,46px);background:#21404a;touch-action:pan-y;font-size:14px}
+#choices button:first-child{background:#ffce72;color:#102931}
+#choices button:active{background:#42b499}
+#tuning input{width:100%;accent-color:#66e9c7;margin:12px 0}
+#saveWarning{position:fixed;bottom:0;background:#902;z-index:30}
+@media(max-height:440px){#choices{grid-template-columns:1fr 1fr}#sheet article{width:min(94vw,540px);padding:12px}#sheet p{margin:6px 0}}
+@media(max-width:590px){nav{top:auto;bottom:22vh}#guide{top:125px;max-width:74vw;white-space:normal}}
+@media(min-width:591px) and (max-width:810px){aside button{padding:0 5px;font-size:10px}}
+@media(max-width:375px){aside{left:5px;right:5px;justify-content:space-between}aside button{padding:0 3px;font-size:10px}}
+@media(min-width:591px) and (max-width:660px){header{gap:4px;padding:5px}#cash{font-size:9px}aside{gap:2px;right:5px}}
+</style>
 <body class=lobby>
+<div id=saveWarning hidden>Storage unavailable · This session only</div>
+<div id=sheet hidden role=dialog aria-modal=true aria-labelledby=sheetTitle><article>
+<h2 id=sheetTitle></h2><p id=sheetText></p>
+<div id=tuning hidden><label>Steering sensitivity · <span id=percent></span><input id=sensitivity type=range min=60 max=150 step=5></label></div>
+<div id=choices></div></article></div>
 <div id=atlas hidden role=dialog aria-label="Xamar">
 <canvas id=plan width=760 height=1120></canvas>
 <section><strong>● You &nbsp; / &nbsp; XAMAR</strong>
@@ -99,10 +123,10 @@ body:not(.lobby) #preview{display:none}
 <h1>XAMAR<br><span>DRIVE</span></h1>
 <div id=garage><button id=prev aria-label="Previous vehicle">‹</button><div id=model></div><button id=next aria-label="Next vehicle">›</button></div>
 <button id=drive>Start driving <span>→</span></button>
-<button id=light></button><div id=record></div>
+<nav><button id=shift>First shift</button> <button id=shop>Shop</button></nav><button id=light></button><div id=record></div>
 </main>
 <canvas id=radar width=216 height=216 aria-label="Street map"></canvas><div id=timer></div><div id=marker hidden></div><div id=pointer hidden>↑</div>
 <div id=guide hidden><span id=bearing>↑</span><span id=destination></span></div><header><b id=speed>0</b><small>KM/H</small><div><span id=road></span><i><em id=health></em></i></div><span id=cash></span></header>
-<aside><button id=atlasKey>Map</button><button id=menu aria-label="Garage">☰</button><button id=race>Liido Loop</button><button id=fps>FPS</button><button id=horn>Horn</button><button id=reset>Reset</button><button id=swap>Exit</button></aside>
+<aside><button id=atlasKey>Map</button><button id=pause aria-label="Pause">Ⅱ</button><button id=rides>Rides</button><button id=race>Races</button><button id=fps>FPS</button><button id=horn>Horn</button><button id=reset>Reset</button><button id=swap>Exit</button></aside>
 <footer><button id=left>❮</button><button id=right>❯</button><div style="flex:1"></div><button id=slide>DRIFT</button><button id=brake>▼</button><button id=gas>▲</button></footer><div id=msg></div>
-<script src=three.min.js></script><script src=art-data.js?v=2></script><script>const poster=document.getElementById('preview');poster.src=window.garageViews[0];poster.hidden=false</script><script src=game.js?v=20></script></html>
+<script src=three.min.js></script><script src=art-data.js?v=2></script><script>const poster=document.getElementById('preview');poster.src=window.garageViews[0];poster.hidden=false</script><script src=game.js?v=29></script></html>
